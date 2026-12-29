@@ -70,6 +70,7 @@ body.gedreht{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden}
 .flach .blatt>div{padding:12px 18px 14px}
 .blatt{position:absolute;inset:0;background:rgba(4,20,28,.72);display:flex;align-items:flex-end;justify-content:center;z-index:5}
 .blatt>div{background:var(--ink);color:var(--deep);width:100%;max-width:560px;max-height:100%;overflow-y:auto;padding:18px 18px 22px;border-radius:18px 18px 0 0}
+.blatt button{transition:opacity .15s}.blatt.ruht button{opacity:.5}
 .blatt h2{font-size:25px;line-height:1.1;font-weight:700}
 .blatt .klein{font-size:16px;margin:4px 0 12px}
 #frage{font-size:21px;line-height:1.3;margin:0 0 14px;font-weight:600}
@@ -953,16 +954,23 @@ function tipps() {
 
 // ---------- Lernblock ----------
 let taste = {};
-function blatt(html, tasten) { $('inhalt').innerHTML = html; $('inhalt').scrollTop = 0; $('blatt').hidden = false; taste = tasten; }
-const zu = () => { $('blatt').hidden = true; };
+function blatt(html, tasten) { $('inhalt').innerHTML = html; $('inhalt').scrollTop = 0; $('blatt').hidden = false; taste = tasten; sperre(RUHE); }
+// Tippschutz: Nach dem Öffnen eines Fensters zählt nur ein neuer Tipp, der nach kurzer Ruhe beginnt. So wählt der Tipp, der es geöffnet hat, oder ein Doppeltipp nichts aus.
+const RUHE = 500, RUHE_ZU = 250; // Millisekunden nach dem Öffnen und nach dem Schließen
+let sperreBis = 0, unten = false, alterTipp = false, ruheUhr = 0;
+function sperre(ms) { sperreBis = performance.now() + ms; if (unten) alterTipp = true; const auf = !$('blatt').hidden; $('blatt').classList.toggle('ruht', auf); clearTimeout(ruheUhr); if (auf) ruheUhr = setTimeout(() => $('blatt').classList.remove('ruht'), ms); }
+document.addEventListener('pointerdown', e => { unten = true; alterTipp = performance.now() < sperreBis; if (alterTipp) e.stopPropagation(); }, true);
+for (const art of ['pointerup', 'pointercancel']) document.addEventListener(art, () => { unten = false; }, true);
+document.addEventListener('click', e => { if (e.detail && (alterTipp || performance.now() < sperreBis)) { e.stopPropagation(); e.preventDefault(); } }, true); // detail 0 = Tastatur
+const zu = () => { $('blatt').hidden = true; sperre(RUHE_ZU); };
 $('blatt').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) { const f = taste[b.dataset.a]; if (!f) return; zu(); f(); } });
 // ---------- Störung: in der Beta ohne Lernaufgabe, Antippen genügt ----------
 function repariere() {
   G.strom = null; G.stromIn = Math.max(45, 68 - stufe() * 3); netz(); Klang.spiele('lohn');
-  const w = { boot: ['Ein weiteres U-Boot', () => { G.frei++; sag('Zieh es unten links aus dem Vorrat auf eine Linie.', 5, 1); }] };
-  if (G.linien.length < 6) w.linie = ['Eine neue Linie', () => { G.linien.push({ weg: [], ring: false }); wahlLinie = G.linien.length - 1; }];
-  if (K.felsen.length) w.tunnel = ['Zwei Tunnel durch den Fels', () => { G.tunnel += 2; }];
-  if (G.platz < 10) w.platz = ['Mehr Platz an allen Orten', () => { G.platz += 2; }];
+  const w = { boot: ['Ein weiteres U-Boot', () => { G.frei++; sag('Du hast ein weiteres U-Boot. Zieh es unten links aus dem Vorrat auf eine Linie.', 6, 1); }] };
+  if (G.linien.length < 6) w.linie = ['Eine neue Linie', () => { G.linien.push({ weg: [], ring: false }); wahlLinie = G.linien.length - 1; sag('Du hast eine neue Linie. Zieh sie gleich von Ort zu Ort.', 5, 1); }];
+  if (K.felsen.length) w.tunnel = ['Zwei Tunnel durch den Fels', () => { G.tunnel += 2; sag('Du hast zwei Tunnel mehr. Damit kommen Linien durch den Fels.', 5, 1); }];
+  if (G.platz < 10) w.platz = ['Mehr Platz an allen Orten', () => { G.platz += 2; sag('An jedem Ort ist jetzt Platz für 2 Ladungen mehr.', 5, 1); }];
   blatt(`<h2>Strecke repariert!</h2><p class="klein">Such dir eine Belohnung aus.</p><div class="antw">${Object.keys(w).map(k => `<button data-a="${k}">${w[k][0]}</button>`).join('')}</div>`,
     Object.fromEntries(Object.entries(w).map(([k, v]) => [k, () => { v[1](); leiste(); speichern(); }])));
 }
@@ -1220,7 +1228,7 @@ for (const id of ['ton']) { $(id).addEventListener('click', () => { tonAn = !ton
 for (const art of ['pointerup', 'click']) document.addEventListener(art, () => { if (!$('spiel').hidden || !$('brett').hidden) Klang.wecken(); });
 addEventListener('pagehide', speichern); new ResizeObserver(groesse).observe($('feld'));
 
-if (location.hash === '#test') window.TG = { leiste, mitteAuf: (a, b) => { const p = mitteVon(a, b); return { x: p.x * mass + ox, y: p.y * mass + oy }; }, get bahnen() { return bahnen; }, get tafeln() { return tafeln; }, kruemmung, verlauf, sag, leereMeldungen, get meldung() { return jetztDa; }, get wartend() { return wartend; }, ERFOLGE, erfolgBlatt, jagdText, get dist() { return dist; }, erfolgListe, ueberBank, umdrehen, wende, repariere, imZug, faktor, get G() { return G; }, get K() { return K; }, KARTEN, beginne, schritt, aendere, bootDazu, netz, strecken, durchFels, tunnelBelegt, get laeuft() { return laeuft; }, get griffe() { return griffe.map(g => ({ ...g, ...(q => ({ x: q.x * mass + ox, y: q.y * mass + oy }))(griffOrt(g)) })); }, mitte: (li, a, b, t = .5) => { const q = punkt(li, a, b, t); return { x: q.x * mass + ox, y: q.y * mass + oy }; }, AUFTRAEGE, tafeln: () => tafeln, ordne, lage: i => lagen.get(G.boote[i]), fertigSicht() { sicht = sichtZiel(); ausschnitt(); }, stufe, punktAuf: i => ({ x: G.orte[i].x * mass + ox, y: G.orte[i].y * mass + oy }), lage2: i => { const q = lagen.get(G.boote[i]); return { x: q.x * mass + ox, y: q.y * mass + oy }; }, lauf: v => { laeuft = v; } };
+if (location.hash === '#test') window.TG = { leiste, mitteAuf: (a, b) => { const p = mitteVon(a, b); return { x: p.x * mass + ox, y: p.y * mass + oy }; }, get bahnen() { return bahnen; }, get tafeln() { return tafeln; }, kruemmung, verlauf, sag, leereMeldungen, get meldung() { return jetztDa; }, get wartend() { return wartend; }, ERFOLGE, erfolgBlatt, jagdText, get dist() { return dist; }, erfolgListe, ueberBank, umdrehen, wende, repariere, imZug, faktor, blatt, get G() { return G; }, get K() { return K; }, KARTEN, beginne, schritt, aendere, bootDazu, netz, strecken, durchFels, tunnelBelegt, get laeuft() { return laeuft; }, get griffe() { return griffe.map(g => ({ ...g, ...(q => ({ x: q.x * mass + ox, y: q.y * mass + oy }))(griffOrt(g)) })); }, mitte: (li, a, b, t = .5) => { const q = punkt(li, a, b, t); return { x: q.x * mass + ox, y: q.y * mass + oy }; }, AUFTRAEGE, tafeln: () => tafeln, ordne, lage: i => lagen.get(G.boote[i]), fertigSicht() { sicht = sichtZiel(); ausschnitt(); }, stufe, punktAuf: i => ({ x: G.orte[i].x * mass + ox, y: G.orte[i].y * mass + oy }), lage2: i => { const q = lagen.get(G.boote[i]); return { x: q.x * mass + ox, y: q.y * mass + oy }; }, lauf: v => { laeuft = v; } };
 startseite(); requestAnimationFrame(takt);
 }
 </script>
