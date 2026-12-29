@@ -9,6 +9,22 @@
 <meta name="apple-mobile-web-app-title" content="Tiefgang Beta"><meta name="theme-color" content="#07222e">
 <link rel="apple-touch-icon" href="symbol-180.png"><link rel="icon" href="symbol-180.png"><link rel="manifest" href="app.webmanifest">
 <link rel="stylesheet" href="../schrift/schrift.css">
+<script>
+// Startet das Spiel nicht, steht hier der Grund statt einer schwarzen Seite. Absichtlich in einfachem, altem JavaScript
+var startFehler = [], spielBereit = false;
+function zeigeStartfehler() {
+  if (spielBereit || document.getElementById('startfehler') || !document.body) return;
+  var d = document.createElement('div'), v = /Version\/[\d.]+|Chrome\/[\d.]+/.exec(navigator.userAgent), o = /OS [\d_]+|Android [\d.]+/.exec(navigator.userAgent); d.id = 'startfehler';
+  d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99;background:#fffaf0;color:#07222e;padding:18px;font:600 17px/1.4 sans-serif;-webkit-user-select:text;user-select:text;overflow-wrap:anywhere';
+  d.textContent = 'Das Spiel konnte nicht starten. Lade die Seite einmal neu. Hilft das nicht, mach bitte ein Foto von diesem Text: ' + (startFehler.join(' | ') || 'Es kam keine Fehlermeldung, aber das Spiel ist nicht fertig geladen.') + ' [' + (o ? o[0] : '') + ' ' + (v ? v[0] : '') + ']';
+  document.body.appendChild(d);
+}
+window.addEventListener('error', function (e) {
+  if (spielBereit) return; var z = e.target; if (z && z.tagName === 'SCRIPT') startFehler.push('Datei fehlt: ' + z.src.split('/').pop()); else if (e.message) startFehler.push(e.message + ' (' + String(e.filename || '').split('/').pop() + ' ' + e.lineno + ':' + e.colno + ')'); else return;
+  setTimeout(zeigeStartfehler, 300);
+}, true);
+window.addEventListener('load', function () { setTimeout(zeigeStartfehler, 4000); });
+</script>
 <style>
 :root{color-scheme:dark;--ink:#f6efdc;--deep:#07222e;--hot:#ff6a3d}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -192,7 +208,7 @@ h1{font-size:46px;line-height:1;font-weight:700}
 <div class="blatt" id="blatt" hidden role="dialog" aria-modal="true"><div id="inhalt"></div></div>
 <script src="klang.js"></script>
 <script>
-{
+(() => { // Funktion statt bloßem Block: Safari 16 findet sonst in Funktionen die Variablen des Blocks nicht, und die Seite bleibt schwarz
 const $ = id => document.getElementById(id);
 // Beim gezielten Versuch (G.saat) sind Orte, Ladung und Aufträge bei jedem Mal gleich. Jeder Topf (o.z) hat seine eigene feste Zahlenfolge
 let topf = null; const wuerfel = () => topf ? ((topf.z = topf.z * 16807 % 2147483647) - 1) / 2147483646 : Math.random();
@@ -1230,8 +1246,8 @@ for (const art of ['pointerup', 'click']) document.addEventListener(art, () => {
 addEventListener('pagehide', speichern); new ResizeObserver(groesse).observe($('feld'));
 
 if (location.hash === '#test') window.TG = { leiste, mitteAuf: (a, b) => { const p = mitteVon(a, b); return { x: p.x * mass + ox, y: p.y * mass + oy }; }, get bahnen() { return bahnen; }, get tafeln() { return tafeln; }, kruemmung, verlauf, sag, leereMeldungen, get meldung() { return jetztDa; }, get wartend() { return wartend; }, ERFOLGE, erfolgBlatt, jagdText, get dist() { return dist; }, erfolgListe, ueberBank, umdrehen, wende, repariere, imZug, faktor, blatt, get G() { return G; }, get K() { return K; }, KARTEN, beginne, schritt, aendere, bootDazu, netz, strecken, durchFels, tunnelBelegt, get laeuft() { return laeuft; }, get griffe() { return griffe.map(g => ({ ...g, ...(q => ({ x: q.x * mass + ox, y: q.y * mass + oy }))(griffOrt(g)) })); }, mitte: (li, a, b, t = .5) => { const q = punkt(li, a, b, t); return { x: q.x * mass + ox, y: q.y * mass + oy }; }, AUFTRAEGE, tafeln: () => tafeln, ordne, lage: i => lagen.get(G.boote[i]), fertigSicht() { sicht = sichtZiel(); ausschnitt(); }, stufe, punktAuf: i => ({ x: G.orte[i].x * mass + ox, y: G.orte[i].y * mass + oy }), lage2: i => { const q = lagen.get(G.boote[i]); return { x: q.x * mass + ox, y: q.y * mass + oy }; }, lauf: v => { laeuft = v; } };
-startseite(); requestAnimationFrame(takt);
-}
+startseite(); requestAnimationFrame(takt); spielBereit = true;
+})();
 </script>
 </body>
 </html>

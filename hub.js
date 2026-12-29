@@ -21,7 +21,7 @@ function starteHub({ $, blatt, lies, merke, lernblock, startseite, bootBild, ein
     Klang.wasser(0); Klang.musik(null); Klang.ruhe(); spiel = null; zeige('hub');
     const best = lies('best', {}), offen = $('karten').querySelectorAll('button:not(.zu)').length;
     const kachel = (id, name, text, zeile) => `<button class="kachel ${id}" data-s="${id}">${BILD[id]()}<span><b>${name}</b>${text}<i>${zeile}</i></span></button>`;
-    $('spiele').innerHTML = kachel('tiefgang', 'Tiefgang', 'Plane U-Boot-Routen auf dem Meeresgrund.', `${offen} von 4 Karten frei`) + spiele.map(s => { const st = stand(s.id), n = Object.keys(st.sterne).length; return kachel(s.id, s.name, s.text, n ? `${n} von ${s.anzahl} Leveln geschafft` : `${s.anzahl} Level`); }).join('');
+    $('spiele').innerHTML = kachel('tiefgang', 'Tiefgang', 'Plane U-Boot-Routen auf dem Meeresgrund.', `${offen} von ${$('karten').querySelectorAll('button').length} Karten frei`) + spiele.map(s => { const st = stand(s.id), n = Object.keys(st.sterne).length; return kachel(s.id, s.name, s.text, n ? `${n} von ${s.anzahl} Leveln geschafft` : `${s.anzahl} Level`); }).join('');
   }
   $('spiele').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.s === 'tiefgang') { startseite(); return zeige('start'); } spiel = spiele.find(s => s.id === b.dataset.s); auswahl(); });
 
