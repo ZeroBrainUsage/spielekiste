@@ -1,0 +1,23 @@
+{
+ "name": "Tiefgang Beta",
+ "short_name": "Tiefgang Beta",
+ "lang": "de",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "background_color": "#07222e",
+ "theme_color": "#07222e",
+ "icons": [
+  {
+   "src": "symbol-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "symbol-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

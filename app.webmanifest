@@ -2,6 +2,7 @@
  "name": "Spielekiste",
  "short_name": "Spielekiste",
  "lang": "de",
+ "id": "./",
  "start_url": "./",
  "scope": "./",
  "display": "fullscreen",
