@@ -1064,7 +1064,8 @@ function ordne() {
     tafeln[i] = best; belegt.push(best.k);
   });
 }
-function ausschnitt() { mass = basis / sicht; gross = Math.max(1, sicht) ** .9; ox = (RAND.links + feldB) / 2 - W / 2 * mass; oy = RAND.oben + (feldH - RAND.oben - RAND.unten) / 2 - H / 2 * mass; }
+function ausschnitt() { mass = basis / sicht; gross = 1.1 * Math.max(1, sicht) ** .9; // 10 % größer, wie in der Spielekiste
+  ox = (RAND.links + feldB) / 2 - W / 2 * mass; oy = RAND.oben + (feldH - RAND.oben - RAND.unten) / 2 - H / 2 * mass; }
 function zeichen(art, x, y, r, farbe) { cx.save(); cx.translate(x, y); cx.scale(r, r); cx.fillStyle = farbe; cx.fill(P[art]); cx.restore(); }
 function boot(typ, x, y, w, farbe, last, phase = .5) {
   const { l, b, platz, mitte, kammern } = BOOTE[typ], dunkel = '#07222e'; if (kammern) { const m = last.filter(a => a === 'muschel'), x = last.filter(a => a !== 'muschel'); last = [m[0], m[1], x[0], x[1], m[2], m[3], x[2], x[3]]; } cx.save(); cx.translate(x, y); cx.rotate(w); cx.scale(gross * BOOTGROESSE, gross * BOOTGROESSE);

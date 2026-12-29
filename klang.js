@@ -59,6 +59,27 @@ function Klangwerk(ac, ziel) {
       [[62, 69, 74], [60, 67, 72], [62, 65, 69], [57, 64, 69]][n % 4].forEach((m, x) => { ton('triangle', hz(m), t + x * s, .004, .8, .075); ton('sine', hz(m), t + (x + 3) * s, .004, .8, .06); });
       const M = [[], [], [[0, 74, 1.5], [1.5, 76, .5], [2, 77, 1], [3, 76, 1], [4, 74, 2]], [[0, 72, 1], [1, 74, 1], [2, 69, 3]], [[0, 77, 1], [1, 76, 1], [2, 74, 1], [3, 72, 1.5], [4.5, 74, .5], [5, 76, 1]], [[0, 74, 4]], [[0, 69, 1], [1, 71, 1], [2, 72, 1], [3, 74, 1], [4, 72, 1], [5, 71, 1]], [[0, 69, 2], [2, 67, 1], [3, 69, 3]]][i];
       M.forEach(([x, m, l]) => { ton('square', hz(m), t + x * s, .04, l * s * .85, .028); ton('triangle', hz(m), t + x * s, .04, l * s * .9, .09); ton('triangle', hz(m - 5), t + x * s, .04, l * s * .85, .03); });
+    } },
+    meerstrom: { laenge: 3.2, spiel(n, t) { // helles, fließendes Auf und Ab
+      const g = [48, 45, 41, 43][(n >> 1) % 4], s = this.laenge / 16, ak = [0, 7, 12, 16, 19, 24].map(x => g + 12 + (x === 16 && g === 45 ? 15 : x)); flaeche([g, g + 7], t, this.laenge, .045);
+      for (let i = 0; i < 16; i++) { if (i % 4 === 3) continue; const f = hz(ak[i < 8 ? i % 6 : 5 - i % 6]); ton('triangle', f, t + i * s, .01, .3, i % 4 ? .045 : .08); if (i % 4 === 0) ton('sine', f * 2, t + i * s, .01, .3, .03, echoAn); }
+      zisch(t, 1.6, 2, .06, 'bandpass', 400, 900);
+    } },
+    watt: { laenge: 4.2, spiel(n, t) { // ruhige Wellen und ein langsames Glockenspiel
+      const g = [50, 47, 43, 45][n % 4], s = this.laenge / 6; flaeche([g, g + 7, g + 12], t, this.laenge, .035);
+      [0, 2, 3, 5].forEach((x, i) => { if ((n + i) % 5 === 4) return; const f = hz(g + 24 + [0, 7, 4, 2][(i + n) % 4] - (g === 47 && (i + n) % 4 === 2 ? 1 : 0)); ton('sine', f, t + x * s, .008, .9, .08); ton('sine', f * 3, t + x * s, .004, .2, .015, echoAn); });
+      zisch(t, 1.8, 2.6, .1, 'lowpass', 300, 1200);
+    } },
+    werft: { laenge: 2.88, spiel(n, t) { // Maschinentakt: Hammer, Kolben und eine kurze Tonfolge
+      const g = [38, 38, 41, 36][(n >> 1) % 4], s = this.laenge / 8;
+      [0, 3, 4, 6].forEach(x => ton('triangle', hz(g), t + x * s, .006, .26, .16)); for (const x of [2, 6]) { zisch(t + x * s, .002, .06, .06, 'bandpass', 2600); ton('sine', 880, t + x * s, .002, .12, .025, echoAn); }
+      for (let x = 0; x < 8; x += 2) zisch(t + x * s + s / 2, .02, .12, .03, 'lowpass', 900);
+      if (n % 2) [0, 3, 5].forEach((x, i) => { const f = hz(g + 24 + [0, 3, 7, 10][(i + (n >> 1)) % 4]); ton('triangle', f, t + x * s, .01, .3, .08); ton('sine', f, t + x * s, .01, .3, .03, echoAn); });
+    } },
+    finster: { laenge: 4.8, spiel(n, t) { // fast still: tiefer Ton, ferne Tropfen, einzelne Lichter
+      const g = [33, 33, 36, 32][(n >> 1) % 4]; flaeche([g + 12, g + 19], t, this.laenge, .045); ton('sine', hz(g + 12), t, 1.2, this.laenge, .05);
+      for (let i = 0; i < 3; i++) if (Math.random() < .65) ton('sine', hz(g + 48 + wuerfel([0, 3, 7, 10, 14])), t + Math.random() * 4, .02, 1.3, .045, echoAn);
+      if (n % 3 === 1) ton('sine', 90, t + 1, .6, 1.8, .06, echoAn, 60);
     } }
   };
   const EFFEKTE = {
@@ -72,6 +93,7 @@ function Klangwerk(ac, ziel) {
     richtig(t) { [72, 76, 79].forEach((m, i) => ton('triangle', hz(m), t + i * .08, .005, .25, .2, effekt)); },
     falsch(t) { ton('triangle', 196, t, .01, .28, .2, effekt, 165); },
     lohn(t) { [67, 72, 76, 79, 84].forEach((m, i) => ton('square', hz(m), t + i * .09, .005, .22, .06, effekt)); },
+    perle(t) { ton('triangle', hz(84), t, .003, .14, .13, effekt); ton('triangle', hz(91), t + .07, .003, .25, .11, effekt); },
     ende(t) { [64, 60, 57, 52].forEach((m, i) => ton('triangle', hz(m), t + i * .22, .01, .45, .2, effekt)); }
   };
   // Wasserplätschern: Dauerrauschen, dazu viele kleine Tropfen. staerke 0 bis 1

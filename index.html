@@ -39,9 +39,36 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 #menue{position:absolute;left:10px;bottom:8px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 16px)}
 #menue button{padding:0 11px;background:var(--ink);color:var(--deep);font-weight:600}
 #menue button:disabled{opacity:.5}
-#karteFrei{position:absolute;left:62px;right:40px;bottom:14px;z-index:3;background:#ffd75e;color:#08202e;box-shadow:0 4px 14px rgba(0,0,0,.35);padding:12px 14px;border-radius:12px;font-size:20px;font-weight:700;line-height:1.25;text-align:center;pointer-events:none;max-width:420px;margin:0 auto;animation:karteFrei .35s ease-out}
+#karteFrei{position:absolute;left:62px;right:40px;bottom:100px;z-index:3;background:#ffd75e;color:#08202e;box-shadow:0 4px 14px rgba(0,0,0,.35);padding:12px 14px;border-radius:12px;font-size:20px;font-weight:700;line-height:1.25;text-align:center;pointer-events:none;max-width:420px;margin:0 auto;animation:karteFrei .35s ease-out}
 @keyframes karteFrei{from{transform:translateY(24px);opacity:0}}@media (prefers-reduced-motion:reduce){#karteFrei{animation:none}}
-#hinweis{position:absolute;left:10px;right:40px;top:8px;background:var(--deep);padding:9px 13px;border-radius:10px;pointer-events:none}
+#unterLinks{position:absolute;left:8px;bottom:8px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
+#lage,#jagd{background:var(--deep);padding:6px 12px;border-radius:9px;font-weight:700}#jagd{border:2px solid #ffd75e;white-space:pre-line;max-width:calc(100vw - 74px);box-sizing:border-box;line-height:1.25}#jagd.vorbei{border-color:#ff6b5e}
+#startKnoepfe{display:flex;gap:10px;max-width:760px;margin:auto;padding:0 18px 16px}#startKnoepfe button{flex:1;background:#ffd75e;color:#08202e;font-weight:700;font-size:18px;min-height:52px;padding:0 6px}#startKnoepfe #rangKnopf{flex:0 1 38%;background:#12394a;color:var(--ink)}
+.rang{list-style:none;margin:10px 0 14px;padding:0}.rang li{display:flex;gap:12px;align-items:baseline;padding:6px 10px;border-radius:8px}.rang li:nth-child(odd){background:rgba(7,34,46,.07)}.rang li.neu{background:#ffd75e;font-weight:700}.rang b{width:1.2em}.rang span{flex:1;font-variant-numeric:tabular-nums}.rang i{font-style:normal}
+.erfolge{display:flex;flex-direction:column;gap:8px;margin:12px 0}.erfolge button{display:flex;gap:12px;align-items:center;text-align:left;padding:8px;background:rgba(7,34,46,.08);line-height:1.25;font-size:16px}.erfolge button.da{background:#ffe9a3}.erfolge .skizze{width:104px;flex:none}.skizze{display:block;width:100%;height:auto}.paar{display:flex;gap:10px;margin:12px 0}.paar figure{margin:0;flex:1;max-width:260px}.paar figcaption{font-weight:700;text-align:center;padding-top:4px}.gut figcaption{color:#17693a}.schlecht figcaption{color:#b3261e}.lohn{font-weight:700;margin:8px 0}.erfolge b{display:block;font-size:19px}.erfolge i{display:block;font-style:normal;font-weight:700}#lage.bald{background:#ffd75e;color:#08202e}
+#mitte{position:absolute!important;inset:0}
+#oben,#unten{position:absolute;left:0;right:0;z-index:2;background:none;pointer-events:none}#oben button,#unten button,#vorrat,#auftrag button{pointer-events:auto}
+#oben{top:0;gap:5px;padding:4px 6px}#oben button{background:rgba(7,34,46,.62);min-width:44px;padding:0;flex:none}#oben #pause{width:52px}
+#punkte,#mittel{text-shadow:0 1px 4px #07222e,0 0 3px #07222e}#punkte{margin-left:6px}#mittel{font-size:14px;margin-left:4px;line-height:1.05;font-weight:600}
+#auftrag{position:absolute;left:6px;top:51px;z-index:2;height:28px;border-radius:14px;font-size:15px;gap:8px;padding:0 12px;pointer-events:none;max-width:calc(100% - 12px)}#auftrag:empty{display:none}#auftrag span,#auftrag b{pointer-events:auto}#auftrag.fertig{background:#7ee0a1}#auftrag button{position:relative;min-height:28px;padding:0 4px;margin-left:-4px}#auftrag button:before{content:"";position:absolute;inset:-8px -8px -8px -12px}
+#unten{bottom:0;gap:0;padding:0 2px 2px}#linien{display:flex}
+#unten #linien button{width:42px;height:44px;border:0;border-radius:0;background:none;padding:0;display:flex;align-items:center;justify-content:center}
+#linien i{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px rgba(7,34,46,.75);transition:transform .15s}#linien .frei i{background:none!important;border:3px dotted;box-shadow:0 0 0 2px rgba(7,34,46,.45)}#unten #linien button.an{box-shadow:none}#linien .an i{transform:scale(1.2);outline:2.5px solid #fffaf0;outline-offset:2px}
+#unten #vorrat{width:auto;min-width:74px;height:44px;flex-direction:row;gap:5px;padding:0 6px;background:none;border-radius:12px;overflow:visible}#unten #vorrat.an{background:rgba(28,85,104,.9)}#vorrat b{font-size:21px;text-shadow:0 1px 4px #07222e,0 0 3px #07222e}#vorrat.leer{opacity:.55}
+#menue{left:8px!important;bottom:50px!important}#unterLinks{bottom:50px!important}#jagd{max-width:calc(100vw - 16px)!important}#karteFrei{left:20px!important;right:20px!important;bottom:130px!important}
+#hinweis.gold{background:#ffd75e;color:#08202e;font-weight:700}#hinweis{position:absolute;left:6px;top:85px;width:fit-content;max-width:min(calc(100% - 46px),560px);font-size:16px;line-height:1.3;background:var(--deep);padding:9px 13px;border-radius:10px;pointer-events:none}
+#oben{gap:4px}#oben button{min-width:40px;width:40px}#kopfzahl{margin-left:4px;line-height:1}#punkte{margin:0;font-size:24px;line-height:.95}#mittel{margin:0;font-size:13px;white-space:nowrap}
+body.gedreht{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden}
+.flach #auftrag{left:auto;right:6px;top:11px;max-width:calc(100% - 370px);font-size:14px;overflow:hidden}.flach #auftrag [data-tausch]{font-size:0;overflow:visible}.flach #auftrag [data-tausch]:after{content:"⇄";font-size:19px;line-height:1}
+.flach #unten{top:50px;bottom:0;right:auto;width:52px;flex-direction:column;justify-content:flex-start;padding:0 0 0 2px}.flach #linien{flex-direction:column}.flach #unten #linien button{width:50px;height:37px}
+.flach #unten #vorrat{flex-direction:column;min-width:0;width:50px;height:47px;gap:1px;padding:2px 0}.flach #vorrat b{font-size:18px;line-height:1}
+.flach #menue,.flach #unterLinks{left:60px!important;bottom:8px!important}.flach #hinweis{left:60px;top:52px;max-width:min(calc(100% - 80px),420px)}.flach #jagd{max-width:300px!important}
+.schmal #auftrag em{display:none}#auftrag em{font-style:normal;white-space:pre}
+[data-voll] svg{display:block;margin:auto;flex:none}[data-voll] .zu,[data-voll][aria-pressed=true] .auf{display:none}[data-voll][aria-pressed=true] .zu{display:inline}
+#vollGross{display:flex;align-items:center;justify-content:center;gap:10px;width:calc(100% - 36px);max-width:724px;margin:0 auto 10px;min-height:52px;background:#fffaf0;color:#08202e;font-weight:700;font-size:19px}#vollGross svg{margin:0}
+.kannVoll.flach #auftrag{max-width:calc(100% - 414px)}@media (max-width:384px){body:not(.gedreht) #vollKlein{display:none}}
+.flach #tasten{grid-template-columns:repeat(6,1fr)}.flach #tasten button{padding:0}.flach #frage{margin:4px 0 8px}
+.flach .blatt>div{padding:12px 18px 14px}
 .blatt{position:absolute;inset:0;background:rgba(4,20,28,.72);display:flex;align-items:flex-end;justify-content:center;z-index:5}
 .blatt>div{background:var(--ink);color:var(--deep);width:100%;max-width:560px;max-height:100%;overflow-y:auto;padding:18px 18px 22px;border-radius:18px 18px 0 0}
 .blatt button{transition:opacity .15s}.blatt.ruht button{opacity:.5}
@@ -134,21 +161,23 @@ h1{font-size:46px;line-height:1;font-weight:700}
 <body>
 <div id="spiel" hidden>
   <div id="oben">
-    <button id="zurueck" aria-label="Zur Kartenauswahl">Karten</button>
+    <button id="zurueck" aria-label="Zur Kartenauswahl"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button id="pause" aria-pressed="false">Pause</button>
     <button id="tempo" aria-pressed="false">2×</button>
     <button id="ton" aria-label="Ton" aria-pressed="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path class="an" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="aus" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-    <div id="punkte" aria-label="Geliefert">0</div>
-    <div id="mittel" aria-label="Noch frei"></div>
+    <button id="regelKnopf" aria-label="Regel dieser Karte" style="font-weight:700;font-size:20px">?</button>
+    <button id="quer" aria-label="Quer spielen" aria-pressed="false"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><rect x="8.5" y="12.5" width="13" height="8" rx="1.8"/><path d="M8 20.5H4.3A1.8 1.8 0 0 1 2.500 18.700V5.300A1.800 1.800 0 0 1 4.300 3.500H8.700A1.800 1.800 0 0 1 10.500 5.300V9M14 4.500a5 5 0 0 1 5 5M16.700 7.500l2.300 2.300 2.300-2.300"/></svg></button>
+    <button data-voll id="vollKlein" aria-label="Vollbild" aria-pressed="false" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="auf" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="zu" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+    <div id="kopfzahl"><div id="punkte" aria-label="Geliefert">0</div><div id="mittel" aria-label="Noch frei"></div></div>
   </div>
   <div id="auftrag" aria-label="Auftrag"></div>
-  <div id="mitte"><div id="vorrat" role="group" aria-label="Freie U-Boote. Zieh eins auf eine Linie."></div><div id="feld">
+  <div id="mitte" style="position:relative"><div id="feld">
     <canvas id="c" aria-label="Seekarte. Zieh Linien zwischen den Orten."></canvas>
     <div id="hinweis" role="status" hidden></div>
-    <div id="karteFrei" role="status" hidden></div>
+    <div id="unterLinks"><div id="jagd" hidden></div><div id="lage" role="status" hidden></div></div>
     <div id="menue" hidden></div>
   </div></div>
-  <div id="unten"></div>
+  <div id="unten"><div id="vorrat" role="group" aria-label="Freie U-Boote. Zieh eins auf eine Linie."></div><div id="linien"></div></div>
 </div>
 <div id="hand" hidden></div>
 <div id="hub">
@@ -170,6 +199,8 @@ h1{font-size:46px;line-height:1;font-weight:700}
 <div id="start" hidden>
   <div class="leiste"><button class="zuHub">Alle Spiele</button></div>
   <header><h1>Tiefgang</h1><p>Plane Routen auf dem Meeresgrund und bring jede Ladung an den passenden Ort.</p></header>
+  <button data-voll id="vollGross" aria-pressed="false" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="auf" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="zu" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg><span>Im Vollbild spielen</span></button>
+  <div id="startKnoepfe"><button id="erfolgKnopf"></button><button id="rangKnopf">Rangliste</button></div>
   <button id="weiter" class="haupt" style="border-radius:0;margin:0" hidden>Letzte Fahrt fortsetzen</button>
   <div id="karten"></div>
   <footer><button id="standKnopf">Lernstand</button><button id="hilfeKnopf">So geht’s</button><p style="font-size:14px;width:100%">Walgesang: echte Buckelwale vor Kauai, Hawaii. Aufnahme: NOAA Pacific Islands Fisheries Science Center, PIPAN 10kHz Data, NOAA NCEI, doi.org/10.25921/Z787-9Y54, gekürzt und entrauscht.</p></footer>
@@ -193,19 +224,49 @@ const W = 360, H = 430;
 const KARTEN = [
   { auftraege: ['menge', 'ring', 'menge'], id: 'bucht', name: 'Kieselbucht', boot: 'kutter', text: 'Normale U-Boote, ein schmaler Felsrücken. Gut zum Anfangen.',
     farben: ['#1c7a83', '#17697a', '#125a6c', '#0e4b5d', '#0a3d4e'], fels: '#c9a06a', tempo: 52, platz: 6, linien: 3, boote: 4, tunnel: 2, takt: 17, neuerOrt: 42, sicht: [0.88, 1.32], mehr: .1,
-    felsen: [[[[-140, 250], [70, 236], [150, 262], [225, 230]], 11]] },
+    felsen: [[[[-700, 250], [70, 236], [150, 262], [225, 230]], 11]] },
   { frei: ['bucht', 40], auftraege: ['eil'], id: 'graben', name: 'Pfeilgraben', boot: 'pfeil', text: 'Ultraschnelle U-Boote mit 4 Plätzen. Volle Fahrt gibt es nur auf langen Strecken.',
     farben: ['#3b5fa8', '#314f95', '#284181', '#1f346c', '#172758'], fels: '#f08a5d', tempo: 175, anlauf: true, platz: 4, linien: 3, boote: 3, tunnel: 3, takt: 13.5, neuerOrt: 34, sicht: [0.99, 1.49], mehr: .15,
-    felsen: [[[[-140, 150], [90, 162], [190, 135], [330, 150]], 11], [[[60, 318], [110, 310], [190, 290], [290, 305], [520, 285]], 11]] },
+    felsen: [[[[-700, 150], [90, 162], [190, 135], [330, 150]], 11], [[[60, 318], [110, 310], [190, 290], [290, 305], [1060, 285]], 11]] },
   { frei: ['graben', 50], auftraege: ['gross', 'voll'], id: 'eis', name: 'Eiskante', boot: 'riese', text: 'Riesige U-Boote mit 14 Plätzen, aber langsam. Du hast nur zwei davon.',
     farben: ['#4f97b0', '#4086a1', '#327591', '#266480', '#1b536e'], fels: '#eaf5f7', tempo: 34, platz: 14, linien: 3, boote: 2, tunnel: 2, takt: 14.5, neuerOrt: 40, sicht: [0.94, 1.32], mehr: .11,
     felsen: [[[[185, -140], [170, 80], [205, 150]], 14], [[[150, 560], [170, 360], [135, 290]], 14]] },
   { frei: ['eis', 60], auftraege: ['sammel', 'arten'], id: 'hoehlen', name: 'Höhlengewirr', boot: 'winzling', text: 'Winzige U-Boote für 2 Ladungen, dafür sechs Stück. Überall Fels.',
     farben: ['#6d4a7c', '#5f3f6f', '#513562', '#432b54', '#352146'], fels: '#e0b84c', tempo: 72, platz: 2, linien: 4, boote: 6, tunnel: 5, takt: 16, neuerOrt: 38, sicht: [0.94, 1.32], mehr: .11,
-    felsen: [[[[-140, 130], [70, 140], [120, 110]], 10], [[[210, 80], [240, 160], [520, 175]], 10], [[[120, 250], [200, 235], [215, 330]], 10], [[[-140, 330], [80, 345]], 10]] }
+    felsen: [[[[-700, 130], [70, 140], [120, 110]], 10], [[[210, 80], [240, 160], [1060, 175]], 10], [[[120, 250], [200, 235], [215, 330]], 10], [[[-700, 330], [80, 345]], 10]] },
+  { auftraege: ['ring', 'eil', 'menge'], id: 'meerstrom', name: 'Stromstraße', boot: 'gleiter', text: 'Mit der Meeresströmung doppelt so schnell, dagegen halb so schnell.',
+    regel: ['Die hellen Bänder sind Meeresströmungen.', '<b>Mit den Pfeilen</b> fährt ein U-Boot doppelt so schnell, <b>gegen die Pfeile</b> nur halb so schnell.', 'Tipp: Oben zieht das Wasser nach rechts, unten nach links. Bau einen Ring, der beides nutzt. Tippst du ihn an, kannst du ihn <b>umdrehen</b>.'],
+    farben: ['#1f9aa0', '#1a8b95', '#157a88', '#116878', '#0d5567'], fels: '#e3b778', tempo: 40, platz: 6, linien: 3, boote: 4, tunnel: 2, takt: 16, neuerOrt: 40, sicht: [0.9, 1.34], mehr: .11,
+    felsen: [[[[95, 215], [180, 226], [262, 212]], 10]], baender: [[[[-700, 90], [-160, 92], [40, 84], [180, 112], [320, 84], [540, 96], [1060, 90]], 27], [[[1060, 344], [540, 338], [320, 350], [180, 322], [40, 350], [-160, 336], [-700, 344]], 27]] },
+  { auftraege: ['menge', 'eil', 'sammel'], id: 'watt', name: 'Gezeitenwatt', boot: 'flachboot', text: 'Bei Ebbe sind alle Strecken über die Sandbänke gesperrt.',
+    regel: ['Ebbe und Flut wechseln sich ab.', '<b>Bei Ebbe</b> liegen die Sandbänke trocken. Strecken darüber sind dann gesperrt.', 'Tipp: In der Mitte bleibt das Wasser immer tief. Unten links steht, wann es wechselt. Es zählen deine <b>Lieferungen</b>, nicht die Uhr.'],
+    farben: ['#5b9aa3', '#4c8b97', '#3f7b89', '#336a79', '#285968'], fels: '#e8cf96', tempo: 50, platz: 8, linien: 4, boote: 4, tunnel: 0, takt: 17, neuerOrt: 42, sicht: [0.9, 1.32], mehr: .1,
+    felsen: [], baenke: [[[[-700, 226], [-160, 222], [30, 206], [112, 220]], 21], [[[250, 212], [330, 226], [540, 208], [1060, 214]], 21], [[[172, -150], [186, 50], [180, 122]], 19], [[[182, 312], [172, 390], [186, 590]], 19]] },
+  { auftraege: ['perlen', 'eil', 'menge'], id: 'werft', name: 'Perlenwerft', boot: 'schlepper', text: 'Muscheln müssen erst in die Werkstatt. Dort zeigt sich ihr Ziel.',
+    regel: ['In der Mitte steht die <b>Werkstatt</b>.', 'Graue <b>Muscheln</b> müssen zuerst dorthin. Sie gehen auf und zeigen dann, zu welchem Ort sie wollen. Erst diese Lieferung zählt.', 'Tipp: Jedes U-Boot hat zwei Kammern, vorn 4 Plätze für Muscheln, hinten 4 für andere Ladung. Führ mehrere Linien durch die Werkstatt.'],
+    farben: ['#2f7a68', '#286b5d', '#215b50', '#1a4b43', '#143b36'], fels: '#b87948', tempo: 54, platz: 8, linien: 3, boote: 4, tunnel: 2, takt: 19, neuerOrt: 44, sicht: [0.92, 1.32], mehr: .1, werkstatt: [180, 215],
+    felsen: [[[[-700, 330], [40, 318], [105, 345]], 11], [[[258, 92], [330, 112], [1060, 98]], 11]] },
+  { auftraege: ['entdecken', 'eil', 'entdecken'], id: 'finster', name: 'Finsterschlucht', boot: 'laterne', text: 'Neue Orte liegen im Dunkeln, bis ein U-Boot sie entdeckt.',
+    regel: ['Neue Orte leuchten nur schwach. Was dort ist, siehst du erst, wenn ein <b>U-Boot ankommt</b>.', 'Vorher sammelt sich dort nichts an. <b>Du entscheidest</b>, wann du dich weiter hinauswagst.', 'Jeder entdeckte Ort bringt 5 Punkte, jeder dritte dazu ein U-Boot oder zwei Tunnel.'],
+    farben: ['#234a78', '#1e4069', '#19365a', '#142c4b', '#10233d'], fels: '#8d86b8', tempo: 50, platz: 5, linien: 3, boote: 3, tunnel: 3, takt: 12.5, neuerOrt: 22, sicht: [0.94, 1.36], mehr: .16, dunkel: true,
+    felsen: [[[[-700, 140], [50, 152], [110, 128]], 11], [[[250, 300], [330, 282], [1060, 300]], 11]] }
+];
+// Erfolge: Es zählt nur, wie die Linien gesetzt sind. regel() liefert null, wenn alles stimmt, sonst { t: Hinweis, p: Stellen auf der Karte }.
+// Gezählt werden Punkte, solange die Regel gilt. bau() = stattdessen etwas Bestimmtes bauen. saat = feste Orte beim gezielten Versuch
+const ERFOLGE = [
+  { id: 'drehkreuz', karte: 'bucht', name: 'Drehkreuz', text: 'Bau 3 oder mehr Linien, die sich alle an einem einzigen Ort treffen.', ziel: 150, saat: 3, regel: () => treffpunkte(), oeffnet: 'watt', tipp: 'Jeder andere Ort darf nur an einer Linie liegen.' },
+  { id: 'kreise', karte: 'graben', name: 'Alles im Kreis', text: 'Jede Linie muss ein geschlossener Ring sein.', ziel: 200, saat: 3, regel: () => offeneLinien(), oeffnet: 'meerstrom', tipp: 'Zieh das Ende einer Linie zurück zu ihrem Anfang.' },
+  { id: 'kleeblatt', karte: 'eis', name: 'Kleeblatt', text: 'Bau 3 oder mehr Ringe, die sich alle an einem einzigen Ort treffen.', ziel: 200, saat: 9, regel: () => treffpunkte() || offeneLinien(), oeffnet: 'werft', tipp: 'Jeder andere Ort darf nur an einem Ring liegen.' },
+  { id: 'umwege', karte: 'hoehlen', name: 'Nur Umwege', text: 'Keine Linie darf durch den Fels.', ziel: 150, saat: 9, regel: () => stellen(durchFels0, 'Linie geht durch den Fels.'), oeffnet: 'finster', tipp: 'Führ die Linien außen herum oder durch die Lücken.' },
+  { id: 'strom', karte: 'meerstrom', name: 'Mit dem Strom', text: 'Kein U-Boot darf gegen die Strömung fahren.', ziel: 200, saat: 4, regel: () => gegenStrom(), tipp: 'Auf einer offenen Linie fahren die U-Boote hin und zurück. Auf einem Ring fahren sie nur in eine Richtung.' },
+  { id: 'tiefwasser', karte: 'watt', name: 'Tiefes Wasser', text: 'Keine Linie darf über eine Sandbank.', ziel: 200, saat: 11, regel: () => stellen(ueberBank, 'Linie geht über eine Sandbank.'), tipp: 'In der Mitte bleibt immer eine Durchfahrt frei.' },
+  { id: 'nadeloehr', karte: 'werft', name: 'Nadelöhr', text: 'Bau 3 oder mehr Linien. Nur eine davon fährt zur Werkstatt.', ziel: 200, saat: 2, regel: () => werkstattLinien(), tipp: 'Die anderen Linien müssen ihre Muscheln an diese eine Linie übergeben.' },
+  { id: 'grosserring', karte: 'finster', name: 'Großer Ring', text: 'Ein einziger Ring verbindet alle entdeckten Orte.', ziel: 200, saat: 2, regel: () => grosserRing(), tipp: 'Bau neue Orte direkt in den Ring ein. Andere Linien darfst du zusätzlich haben.' },
+  { id: 'schlange', geheim: true, name: 'Seeschlange', text: 'Bau eine einzige Linie mit 15 Orten.', ziel: 15, bau: () => Math.max(0, ...G.linien.map(l => l.weg.length)) },
+  { id: 'stern', geheim: true, name: 'Seestern', text: '6 Linien treffen sich an einem Ort.', ziel: 6, bau: () => Math.max(0, ...G.orte.map((_, i) => G.linien.filter(l => l.weg.length > 1 && l.weg.includes(i)).length)) }
 ];
 const LINIEN = ['#ffc93c', '#ff6a3d', '#7ee0a1', '#ff9ec4', '#9fd3ff', '#d9b3ff'];
-const BOGEN = [.08, -.08, .18, -.18, .3, -.3, .42, -.42]; // mögliche Krümmungen einer Strecke
+const FORMEN = [0, 0, 1.2, 1.2, 4, 4]; // mögliche Verläufe einer Strecke (siehe ecken) und wie ungern sie genommen werden
 
 // Orte: Jede Art hat eine einfache Form und Farbe, ihre Ladung sieht genauso aus (Feld von -1 bis 1)
 const ORTE = {
@@ -215,34 +276,39 @@ const ORTE = {
   station: { farbe: '#0b7285', name: 'Forschungsstation', d: 'M-.36-1H.36V-.36H1V.36H.36V1H-.36V.36H-1V-.36H-.36Z' },
   grotte: { farbe: '#6741d9', name: 'Kristallgrotte', d: 'M0-1.12L.8 0L0 1.12L-.8 0Z' }
 };
-const ARTEN = Object.keys(ORTE);
-const P = {}; for (const k of ARTEN) P[k] = new Path2D(ORTE[k].d);
+const ARTEN = Object.keys(ORTE); // mögliche Ziele fertiger Ladung
+ORTE.muschel = { farbe: '#56646b', name: 'Werkstatt', d: 'M-.3 .9H.3L.42 .55L1 -.05Q.98 -.5 .66 -.62Q.5 -.95 .2 -.88Q0 -1.05 -.2 -.88Q-.5 -.95 -.66 -.62Q-.98 -.5 -1 -.05L-.42 .55Z' };
+const P = {}; for (const k in ORTE) P[k] = new Path2D(ORTE[k].d);
 
 // U-Boote: gerader heller Rumpf mit festen Plätzen. l = Länge, b = halbe Breite, bug = Länge der Spitze,
 // platz = Spalten und Reihen der Plätze (Riese: Form und Anzahl), mitte = Versatz der Plätze zum Heck
 const BOOTE = {
   kutter: { l: 39, b: 12.5, rund: 7, platz: [3, 2], mitte: 0 }, pfeil: { l: 60, b: 8, rund: 3, bug: 14, platz: [4, 1], mitte: -5.5 },
-  riese: { l: 60, b: 12.5, rund: 6, vorn: 12, mitte: -1 }, winzling: { l: 28, b: 8, rund: 7.5, platz: [2, 1], mitte: 0 }
+  riese: { l: 60, b: 12.5, rund: 6, vorn: 12, mitte: -1 }, gleiter: { l: 52, b: 12.5, rund: 8, bug: 13, platz: [3, 2], mitte: -4.5 }, flachboot: { l: 52, b: 12.5, rund: 11, platz: [4, 2], mitte: 0 }, schlepper: { l: 54, b: 12.5, rund: 4, platz: [4, 2], mitte: 0, kammern: true }, laterne: { l: 62, b: 8.5, rund: 8, platz: [5, 1], mitte: 0 },
+  winzling: { l: 28, b: 8, rund: 7.5, platz: [2, 1], mitte: 0 }
 };
 function rumpf({ l, b, rund: r, bug, vorn: v = r }) {
   const x = l / 2; if (bug) return `M${-x + r} ${-b}H${x - bug}L${x} 0L${x - bug} ${b}H${-x + r}Q${-x} ${b} ${-x} ${b - r}V${-b + r}Q${-x} ${-b} ${-x + r} ${-b}Z`;
   return `M${-x + r} ${-b}H${x - v}Q${x} ${-b} ${x} ${-b + v}V${b - v}Q${x} ${b} ${x - v} ${b}H${-x + r}Q${-x} ${b} ${-x} ${b - r}V${-b + r}Q${-x} ${-b} ${-x + r} ${-b}Z`;
 }
+const GROESSE = 1.1; // Orte, Ladung und U-Boote zusammen
 const BOOTGROESSE = .82; // U-Boote auf der Karte, 1 = frühere Größe
 const RUMPF = {}; for (const k in BOOTE) RUMPF[k] = new Path2D(rumpf(BOOTE[k]));
 
 const STUFE = 75; // Sekunden je Stufe: Dann wächst das Gebiet und es kommt mehr Ladung
 const stufe = () => 1 + Math.floor(G.zeit / STUFE);
-function sichtZiel() { // wächst mit jeder Stufe, zeigt aber immer alle Orte
-  const [von, bis] = K.sicht; let s = Math.min(bis, von + (stufe() - 1) * .06);
-  for (const o of G.orte) s = Math.max(s, (Math.abs(o.x - W / 2) + 26) / (W / 2), (Math.abs(o.y - H / 2) + 26) / (H / 2));
+function sichtZiel(hx = HX, hy = HY) { // wächst mit jeder Stufe, zeigt aber immer alle Orte
+  const [von, bis] = K.sicht; let s = Math.max(hx === HX ? 1.08 : 0, Math.min(bis, von + (stufe() - 1) * .06));
+  for (const o of G.orte) s = Math.max(s, (Math.abs(o.x - W / 2) + 26) / hx, (Math.abs(o.y - H / 2) + 26) / hy);
   return s;
 }
 const lies = (k, s) => { try { return JSON.parse(localStorage.getItem('tiefgang-' + k)) ?? s; } catch { return s; } };
 const merke = (k, v) => { try { v === null ? localStorage.removeItem('tiefgang-' + k) : localStorage.setItem('tiefgang-' + k, JSON.stringify(v)); } catch {} };
 
-let G = null, K = null, laeuft = false, pausiert = false, schnell = false, wahlLinie = 0, dist = {};
+let G = null, K = null, laeuft = false, pausiert = false, schnell = false, wahlLinie = 0, hell = false, dist = {}; // hell: nur die gewählte Linie leuchtet, bis man die Karte antippt
+const blass = li => hell && li !== wahlLinie;
 const cv = $('c'), cx = cv.getContext('2d');
+const RAND = { oben: 82, unten: 46, links: 0 }; let HX = 180, HY = 215; // halbe freie Fläche in Weltmaß. Oben und unten liegen die Knöpfe
 let grund = null, mass = 1, ox = 0, oy = 0, basis = 1, sicht = 1, gross = 1, feldB = 0, feldH = 0; // gross: Orte und Boote schrumpfen langsamer als die Karte
 
 // ---------- Geometrie ----------
@@ -251,44 +317,113 @@ function zurStrecke(p, a, b) {
   const dx = b.x - a.x, dy = b.y - a.y, t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1)));
   return Math.hypot(p.x - a.x - dx * t, p.y - a.y - dy * t);
 }
-function imFels(p, rand = 0) {
-  return K.felsen.some(([pts, r]) => pts.slice(1).some((q, i) => zurStrecke(p, { x: pts[i][0], y: pts[i][1] }, { x: q[0], y: q[1] }) < r + rand));
+function imFels(p, rand = 0) { return imZug(K.felsen, p, rand); }
+// Meeresströmung: 2 mit dem Strom, .5 dagegen, quer dazu 1
+function faktor(a, b, t) {
+  if (!K.baender) return 1; const l = Math.min(a, b), h = Math.max(a, b), k = kruemmung(l, h), u = a < b ? t : 1 - t, p = kurve(l, h, k, u), sinn = a < b ? 1 : -1, dx = p.ny * sinn, dy = -p.nx * sinn;
+  for (const [pts, r] of K.baender) for (let i = 1; i < pts.length; i++) { const q = { x: pts[i - 1][0], y: pts[i - 1][1] }, z = { x: pts[i][0], y: pts[i][1] };
+    if (zurStrecke(p, q, z) < r) { const n = Math.hypot(z.x - q.x, z.y - q.y), c = (dx * (z.x - q.x) + dy * (z.y - q.y)) / n; return 2 ** Math.max(-1, Math.min(1, c * 1.5)); } }
+  return 1;
 }
-// Jede Strecke hat eine feste Krümmung (G.bogen), die an anderen Orten vorbeiführt. Linien auf derselben
-// Strecke liegen parallel nebeneinander: spur = seitlicher Platz, gezählt von der Mitte.
+function umdrehen(li) { const l = G.linien[li]; l.dreh = -(l.dreh || 1); Klang.spiele('setzen'); sag('Der Ring dreht um. Die U-Boote wenden am nächsten Ort.', 4); }
+// Gezeiten: Strecken über eine Sandbank sind bei Ebbe gesperrt
+let sandig = {};
+function ueberBank(a, b) {
+  if (!K.baenke) return false; if (a > b) [a, b] = [b, a]; const k = kruemmung(a, b), s = a + '-' + b + ':' + k; if (sandig[s] !== undefined) return sandig[s];
+  for (let t = .06; t < .95; t += .03) if (imZug(K.baenke, kurve(a, b, k, t))) return sandig[s] = true; return sandig[s] = false;
+}
+const FLUT = 15, EBBE = 10, EBBE_ENDE = 45; // Lieferungen bis zum Wechsel. Damit niemand festsitzt, kommt die Flut spätestens nach 45 Sekunden
+function wende() {
+  G.ebbe = !G.ebbe; G.rest = G.ebbe ? EBBE : FLUT; G.ebbeZeit = 0; netz(); Klang.spiele('strom');
+  sag(G.ebbe ? 'Ebbe! Die Sandbänke liegen trocken, Strecken darüber sind gesperrt.' : 'Flut! Alle Strecken sind wieder frei.', 4, 1);
+}
+const platzVon = o => G.platz + (o.art === 'muschel' ? 6 : 0);
+const passt = (s, a) => K.werkstatt ? s.ladung.filter(x => (x === 'muschel') === (a === 'muschel')).length < 4 : s.ladung.length < K.platz;
+function abladen(a, ort) { // Ladung ist am Ziel. Muscheln gehen in der Werkstatt auf und wollen dann weiter
+  if (a !== 'muschel') return geliefert(a);
+  ort.wartet.push(fest(G.topf, () => eins([...new Set(G.orte.map(o => o.art))].filter(x => x !== 'muschel')))); if (G.auftrag && G.auftrag.typ === 'perlen') G.auftrag.stand++;
+}
+function entdecke(o) {
+  o.dunkel = false; o.alter = 0; G.entdeckt = (G.entdeckt || 0) + 1; G.punkte += 5; if (G.auftrag && G.auftrag.typ === 'entdecken') G.auftrag.stand++; Klang.spiele('lohn');
+  let extra = ''; if (G.entdeckt % 3 === 0) { if (G.entdeckt % 6) { G.frei++; extra = ' Dazu ein U-Boot!'; } else { G.tunnel += 2; extra = ' Dazu zwei Tunnel!'; } }
+  sag(`Entdeckt: ${ORTE[o.art].name}! 5 Punkte.${extra}`, 4, extra ? 1 : 0); G.neuNetz = true;
+}
+function imZug(liste, p, rand = 0) {
+  return liste.some(([pts, r]) => pts.slice(1).some((q, i) => zurStrecke(p, { x: pts[i][0], y: pts[i][1] }, { x: q[0], y: q[1] }) < r + rand));
+}
+// Jede Strecke läuft nur waagerecht, senkrecht oder im 45-Grad-Winkel. G.bogen merkt sich je Strecke, welche Form (0 bis 5)
+// sie hat. Laufen mehrere Linien denselben Weg, liegen sie nebeneinander: bahnen = eigener Verlauf je Linie und Strecke.
 const paar = (a, b) => a < b ? a + '-' + b : b + '-' + a;
-let spur = {}, felsig = {}, griffe = [];
-function kurve(a, b, k, t) { // a < b
-  const p = G.orte[a], q = G.orte[b], mx = (p.x + q.x) / 2 - (q.y - p.y) * k * 2, my = (p.y + q.y) / 2 + (q.x - p.x) * k * 2, u = 1 - t;
-  const dx = u * (mx - p.x) + t * (q.x - mx), dy = u * (my - p.y) + t * (q.y - my), n = Math.hypot(dx, dy) || 1;
-  return { x: u * u * p.x + 2 * u * t * mx + t * t * q.x, y: u * u * p.y + 2 * u * t * my + t * t * q.y, nx: -dy / n, ny: dx / n };
+const RASTER = 22, RUND = 15; // Orte liegen auf einem Raster, damit Strecken öfter ohne Knick auskommen
+let bahnen = {}, wege = {}, felsig = {}, griffe = [];
+function ecken(p, q, k) { // Eckpunkte von p nach q
+  const dx = q.x - p.x, dy = q.y - p.y, d = Math.min(Math.abs(dx), Math.abs(dy)), sx = Math.sign(dx) * d, sy = Math.sign(dy) * d, rx = dx - sx, ry = dy - sy;
+  const s = [[[sx, sy], [rx, ry]], [[rx, ry], [sx, sy]], [[rx / 2, ry / 2], [sx, sy], [rx / 2, ry / 2]], [[sx / 2, sy / 2], [rx, ry], [sx / 2, sy / 2]], [[dx, 0], [0, dy]], [[0, dy], [dx, 0]]][k] || [[dx, dy]], e = [{ x: p.x, y: p.y }];
+  for (const [x, y] of s) if (Math.abs(x) + Math.abs(y) > .5) { const l = e[e.length - 1]; e.push({ x: l.x + x, y: l.y + y }); }
+  if (e.length === 1) e.push({ x: q.x, y: q.y }); return e;
 }
+function runden(e) { // Knicke leicht abrunden, gleiche Eckenzahl ergibt immer gleich viele Punkte
+  const r = [e[0]]; for (let i = 1; i < e.length - 1; i++) {
+    const a = e[i - 1], c = e[i], b = e[i + 1], la = abst(a, c) || 1, lb = abst(c, b) || 1, w = Math.min(RUND, la / 2, lb / 2), u = { x: c.x + (a.x - c.x) / la * w, y: c.y + (a.y - c.y) / la * w }, v = { x: c.x + (b.x - c.x) / lb * w, y: c.y + (b.y - c.y) / lb * w };
+    for (let t = 0; t <= 1; t += .25) r.push({ x: (1 - t) ** 2 * u.x + 2 * t * (1 - t) * c.x + t * t * v.x, y: (1 - t) ** 2 * u.y + 2 * t * (1 - t) * c.y + t * t * v.y });
+  }
+  r.push(e[e.length - 1]); return r;
+}
+function verlauf(a, b, k) { // a < b
+  const s = a + '-' + b + ':' + k; if (wege[s]) return wege[s];
+  const p = runden(ecken(G.orte[a], G.orte[b], k)), w = [0]; for (let i = 1; i < p.length; i++) w.push(w[i - 1] + abst(p[i - 1], p[i])); return wege[s] = { p, w, lang: w[w.length - 1] || 1 };
+}
+function auf(v, t, p = v.p) { // Punkt beim Anteil t des Wegs, p = Punkte der eigenen Bahn
+  const d = Math.max(0, Math.min(1, t)) * v.lang; let i = 1; while (i < v.w.length - 1 && v.w[i] < d) i++;
+  const f = (d - v.w[i - 1]) / (v.w[i] - v.w[i - 1] || 1), a = p[i - 1], b = p[i], dx = b.x - a.x, dy = b.y - a.y, n = Math.hypot(dx, dy) || 1; return { x: a.x + dx * f, y: a.y + dy * f, nx: -dy / n, ny: dx / n };
+}
+const kurve = (a, b, k, t) => auf(verlauf(a, b, k), t); // a < b
+const streckenLaenge = (a, b) => { if (a > b) [a, b] = [b, a]; return verlauf(a, b, kruemmung(a, b)).lang; };
 function kruemmung(a, b) { // a < b, wird beim ersten Mal ausgesucht und dann behalten
   const s = paar(a, b), alle = G.bogen || (G.bogen = {}); if (alle[s] !== undefined) return alle[s];
-  let best = 0, wenig = Infinity; const andere = Object.keys(alle).map(k => [...k.split('-').map(Number), alle[k]]);
-  BOGEN.forEach((k, i) => {
-    let m = i * .6; for (let t = .1; t < .95; t += .1) {
-      const p = kurve(a, b, k, t); if (Math.abs(p.x - W / 2) > W / 2 * sichtZiel() - 8 || Math.abs(p.y - H / 2) > H / 2 * sichtZiel() - 8) m += 3;
-      G.orte.forEach((o, j) => { if (j !== a && j !== b && abst(o, p) < 27 * gross) m += 6; }); if (imFels(p)) m += .5;
-      for (const [c, d, k2] of andere) if (t > .25 && t < .8) for (let v = .2; v < .85; v += .1) if (abst(kurve(c, d, k2, v), p) < 8) { m += 1; break; }
+  let best = 0, wenig = Infinity; const andere = Object.keys(alle).map(k => [...k.split('-').map(Number), alle[k]]), z = sichtZiel(), gz = Math.max(1, z) ** .9;
+  const ab = (o, w) => Math.round(Math.atan2(w[1].y - w[0].y, w[1].x - w[0].x) / (Math.PI / 4) + 8) % 8, start = [], ziel = [];
+  for (const [c, d, k] of andere) { const p = verlauf(c, d, k).p; for (const [o, w] of [[c, p], [d, [...p].reverse()]]) { if (o === a) start.push(ab(o, w)); if (o === b) ziel.push(ab(o, w)); } }
+  FORMEN.forEach((grund, k) => {
+    const v = verlauf(a, b, k), nah = new Set(); let m = grund, fels = false; if (start.includes(ab(a, v.p))) m += .8; if (ziel.includes(ab(b, [...v.p].reverse()))) m += .8;
+    for (let t = .04; t < .98; t += .04) {
+      const p = auf(v, t); if (Math.abs(p.x - W / 2) > HX * z - 8 || Math.abs(p.y - H / 2) > HY * z - 8) m += 1;
+      G.orte.forEach((o, j) => { if (j !== a && j !== b && abst(o, p) < 26 * gz) nah.add(j); }); if (imFels(p)) fels = true;
     }
-    if (m < wenig) { wenig = m; best = k; }
+    m += nah.size * 9 + (fels ? 2.5 : 0); // Umweg um den Fels, wenn es ohne großen Bogen geht
+    for (let t = .2; t < .85; t += .08) { const p = auf(v, t); for (const [c, d, k2] of andere) { const u = verlauf(c, d, k2); let da = false; for (let i = .1; i < .95 && !da; i += .06) da = abst(auf(u, i), p) < 9; if (da) { m += .7; break; } } }
+    if (m < wenig - .01) { wenig = m; best = k; }
   });
   return alle[s] = best;
 }
-function punkt(li, a, b, t) {
-  if (a > b) { [a, b] = [b, a]; t = 1 - t; }
-  const p = kurve(a, b, kruemmung(a, b), t), v = (spur[li + ':' + a + '-' + b] || 0) * gross; return { x: p.x + p.nx * v, y: p.y + p.ny * v };
-}
+function punkt(li, a, b, t) { if (a > b) { [a, b] = [b, a]; t = 1 - t; } return auf(verlauf(a, b, kruemmung(a, b)), t, bahnen[li + ':' + a + '-' + b]); }
 function felsKanten(a, b) { // Stellen, an denen die Strecke in den Fels geht oder herauskommt
   if (a > b) [a, b] = [b, a]; const s = paar(a, b); if (felsig[s]) return felsig[s];
   const k = kruemmung(a, b), r = []; for (let t = 0, alt = false; t <= 1; t += .02) { const f = imFels(kurve(a, b, k, t)); if (f !== alt) r.push(t); alt = f; } return felsig[s] = r;
 }
 const durchFels = (li, a, b) => felsKanten(a, b).length > 0;
-function spuren() { // Plätze neu verteilen, unbenutzte Krümmungen vergessen
-  const wer = {}; G.linien.forEach((l, li) => strecken(l).forEach(([a, b]) => (wer[paar(a, b)] ||= []).push(li)));
-  spur = {}; for (const s in wer) { const n = wer[s].length, weit = Math.min(7.5, 27 / n); wer[s].forEach((li, i) => { spur[li + ':' + s] = (i - (n - 1) / 2) * weit; }); }
+function spuren() { // Linien auf demselben Weg nebeneinanderlegen, unbenutzte Formen vergessen
+  const wer = {}, st = []; G.linien.forEach((l, li) => strecken(l).forEach(([a, b]) => { const s = paar(a, b); if (!(wer[s] ||= []).includes(li)) wer[s].push(li); }));
   for (const s of Object.keys(G.bogen || {})) if (!wer[s]) { delete G.bogen[s]; delete felsig[s]; }
+  const alle = []; for (const s in wer) { const [a, b] = s.split('-').map(Number), e = ecken(G.orte[a], G.orte[b], kruemmung(a, b)); for (const li of wer[s]) {
+    const w = { li, s, e, teile: [] }; alle.push(w);
+    for (let i = 1; i < e.length; i++) { const p = e[i - 1], q = e[i], achse = (Math.round(Math.atan2(q.y - p.y, q.x - p.x) / (Math.PI / 4)) + 8) % 4, ux = Math.cos(achse * Math.PI / 4), uy = Math.sin(achse * Math.PI / 4), quer = o => o.y * ux - o.x * uy, u = [p.x * ux + p.y * uy, q.x * ux + q.y * uy];
+      const t = { w, achse, ux, uy, c: quer(p), von: Math.min(...u), bis: Math.max(...u), hang: e.reduce((n, o) => n + quer(o), 0) / e.length, ab: 0, gr: null }; w.teile.push(t); st.push(t); }
+  } }
+  const wurzel = t => { while (t.gr) t = t.gr; return t; };
+  st.forEach((x, i) => { for (let j = 0; j < i; j++) { const y = st[j]; if (x.achse !== y.achse || Math.abs(x.c - y.c) > 8 * gross) continue; const ueber = Math.min(x.bis, y.bis) - Math.max(x.von, y.von); if (ueber > 6 || x.w.li === y.w.li && ueber > -1) { const a = wurzel(x), b = wurzel(y); if (a !== b) a.gr = b; } } });
+  const gruppen = new Map(); for (const t of st) { const g = wurzel(t); gruppen.has(g) ? gruppen.get(g).push(t) : gruppen.set(g, [t]); }
+  for (const g of gruppen.values()) {
+    const plaetze = {}; for (const t of g) (plaetze[t.w.li] ||= []).push(t); const reihe = Object.values(plaetze); if (reihe.length < 2) continue;
+    const mitte = g.reduce((n, t) => n + t.c, 0) / g.length, weit = Math.min(7.5, 22 / (reihe.length - 1)) * gross, hang = r => r.reduce((n, t) => n + t.hang, 0) / r.length; reihe.sort((x, y) => hang(x) - hang(y) || x[0].w.li - y[0].w.li);
+    reihe.forEach((r, i) => r.forEach(t => { t.ab = Math.max(-12 * gross, Math.min(12 * gross, mitte + (i - (reihe.length - 1) / 2) * weit - t.c)); }));
+  }
+  bahnen = {}; for (const w of alle) {
+    const { e, teile } = w, quer = (p, t, ab) => ({ x: p.x - t.uy * ab, y: p.y + t.ux * ab });
+    const lege = abs => { const r = [quer(e[0], teile[0], abs[0])]; for (let i = 1; i < teile.length; i++) { const s = teile[i - 1], t = teile[i], p = quer(e[i], s, abs[i - 1]), q = quer(e[i], t, abs[i]), n = s.ux * t.uy - s.uy * t.ux, f = ((q.x - p.x) * t.uy - (q.y - p.y) * t.ux) / n; r.push({ x: p.x + s.ux * f, y: p.y + s.uy * f }); } r.push(quer(e[e.length - 1], teile[teile.length - 1], abs[abs.length - 1])); return r; };
+    let r = lege(teile.map(t => t.ab)); if (r.some((p, i) => i && (p.x - r[i - 1].x) * (e[i].x - e[i - 1].x) + (p.y - r[i - 1].y) * (e[i].y - e[i - 1].y) <= 0)) r = lege(teile.map(() => 0)); // zu kurz zum Versetzen
+    bahnen[w.li + ':' + w.s] = runden(r);
+  }
 }
 // Endstücke: an jedem offenen Ende eins, bei Ringen ein Verschluss. w = Richtung vom Ort weg
 function setzeGriffe() {
@@ -299,12 +434,12 @@ function setzeGriffe() {
     if (l.weg.length < 2) return; const w = l.weg, n = w.length;
     for (const [o, nb, seite] of l.ring ? [[w[0], w[1], 'ring']] : [[w[0], w[1], 'vorn'], [w[n - 1], w[n - 2], 'hinten']]) {
       const von = richtung(li, o, nb) + Math.PI; let best = 0, hoch = -Infinity;
-      for (let i = 0; i < 24; i++) {
-        const v = i * Math.PI / 12, p = { x: G.orte[o].x + Math.cos(v) * 36 * gross, y: G.orte[o].y + Math.sin(v) * 36 * gross }, z = sichtZiel();
+      for (let i = 0; i < 8; i++) {
+        const v = i * Math.PI / 4, p = { x: G.orte[o].x + Math.cos(v) * 36 * gross, y: G.orte[o].y + Math.sin(v) * 36 * gross }, z = sichtZiel();
         let m = -rest(v, von) * .5; for (const x of weg[o]) m -= Math.max(0, .75 - rest(v, x)) * 5;
         for (const g of griffe) { const d = abst(griffOrt(g), p); if (d < 36 * gross) m -= (36 * gross - d) / 5; }
         G.orte.forEach((q, j) => { if (j !== o && abst(q, p) < 32 * gross) m -= 4; });
-        if (Math.abs(p.x - W / 2) > W / 2 * z - 12 || Math.abs(p.y - H / 2) > H / 2 * z - 10) m -= 9;
+        if (Math.abs(p.x - W / 2) > HX * z - 12 || Math.abs(p.y - H / 2) > HY * z - 10) m -= 9;
         if (m > hoch) { hoch = m; best = v; }
       }
       griffe.push({ li, seite, o, w: best });
@@ -315,7 +450,7 @@ function griffOrt(g) { const o = G.orte[g.o]; return { x: o.x + Math.cos(g.w) * 
 function griffBei(p) { let best = null, d = 21 / mass; for (const g of griffe) { const q = abst(griffOrt(g), p) - (g.li === wahlLinie ? 4 / mass : 0); if (q < d) { d = q; best = g; } } return best; }
 const strecken = l => { const r = l.weg.slice(1).map((b, i) => [l.weg[i], b]); if (l.ring) r.push([l.weg[l.weg.length - 1], l.weg[0]]); return r; };
 const tunnelBelegt = () => G.linien.reduce((n, l, li) => n + strecken(l).filter(([a, b]) => durchFels(li, a, b)).length, 0);
-const gesperrt = (a, b) => !!G.strom && ((G.strom.a === a && G.strom.b === b) || (G.strom.a === b && G.strom.b === a));
+const gesperrt = (a, b) => G.ebbe && ueberBank(a, b) || !!G.strom && ((G.strom.a === a && G.strom.b === b) || (G.strom.a === b && G.strom.b === a));
 
 // ---------- Routen der Ladung ----------
 function netz() { // Entfernung jedes Orts zur nächsten Zielart, in Haltestellen
@@ -323,8 +458,8 @@ function netz() { // Entfernung jedes Orts zur nächsten Zielart, in Haltestelle
   const nach = G.orte.map(() => []);
   for (const l of G.linien) for (const [a, b] of strecken(l)) if (!gesperrt(a, b)) { nach[a].push(b); nach[b].push(a); }
   dist = {};
-  for (const art of ARTEN) {
-    const d = G.orte.map(o => o.art === art ? 0 : Infinity), q = []; d.forEach((v, i) => v === 0 && q.push(i));
+  for (const art in ORTE) {
+    const d = G.orte.map(o => o.art === art && !o.dunkel ? 0 : Infinity), q = []; d.forEach((v, i) => v === 0 && q.push(i));
     for (let i = 0; i < q.length; i++) for (const n of nach[q[i]]) if (d[n] === Infinity) { d[n] = d[q[i]] + 1; q.push(n); }
     dist[art] = d;
   }
@@ -335,139 +470,263 @@ function voraus(l, i, dir) { const r = []; for (let n = 1; n < l.weg.length && o
 
 const sonder = a => a.endsWith('!'), zielArt = a => sonder(a) ? a.slice(0, -1) : a; // 'riff!' ist Auftragsware für ein Riff
 function geliefert(a) {
-  G.punkte++; const j = G.auftrag; if (!j) return;
-  if (sonder(a) || j.typ === 'menge') j.stand++;
-  else if (j.typ === 'arten' && !j.arten.includes(a)) { j.arten.push(a); j.stand++; }
+  G.punkte++; G.lief = (G.lief || 0) + 1; G.rate = (G.rate || 0) + 1 / 40; if (K.baenke) G.rest--; const j = G.auftrag; if (!j) return;
+  if (sonder(a) || j.typ === 'menge' || j.typ === 'ring' && G.linien.some(l => l.ring)) j.stand++;
+  else if (j.typ === 'arten' && j.arten.filter(x => x === a).length < (j.je || 1)) { j.arten.push(a); j.stand++; }
 }
 function anlegen(s, l) {
+  if (K.baender && l.ring) s.dir = l.dreh || 1; // auf Ringen fahren hier alle in dieselbe Richtung
   if (!offen(l, s.i, s.dir) && offen(l, s.i, -s.dir)) s.dir = -s.dir;
   const hier = l.weg[s.i], ort = G.orte[hier], vor = voraus(l, s.i, s.dir);
   const lohnt = a => vor.some(o => dist[zielArt(a)][o] < dist[zielArt(a)][hier]);
-  let n = 0;
+  let n = 0; if (ort.dunkel) entdecke(ort);
   s.ladung = s.ladung.filter(art => {
-    if (zielArt(art) === ort.art) { geliefert(art); n++; return false; }
+    if (zielArt(art) === ort.art) { abladen(art, ort); n++; return false; }
     if (!lohnt(art)) { ort.wartet.push(art); n++; return false; }
     return true;
   });
-  ort.wartet = ort.wartet.filter(art => { if (s.ladung.length < K.platz && lohnt(art)) { s.ladung.push(art); n++; return false; } return true; });
+  ort.wartet = ort.wartet.filter(art => { if (passt(s, art) && lohnt(art)) { s.ladung.push(art); n++; return false; } return true; });
   s.halt = n ? .35 + n * .08 : .05; s.t = 0; // ohne Ladung fast ohne Halt durchfahren
 }
 function fahren(s, dt) {
   const l = G.linien[s.linie];
-  if (s.halt > 0) { s.halt -= dt; if (s.halt > 0) return; anlegenNochmal(s, l); if (!offen(l, s.i, s.dir)) { s.halt = .6; return; } if (G.auftrag && G.auftrag.typ === 'voll' && s.ladung.length >= G.auftrag.voll) G.auftrag.stand = 1; }
+  if (s.halt > 0) { s.halt -= dt; if (s.halt > 0) return; anlegenNochmal(s, l); if (!offen(l, s.i, s.dir)) { s.halt = .6; return; } if (G.auftrag && G.auftrag.typ === 'voll' && s.ladung.length >= G.auftrag.voll) G.auftrag.stand++; }
   const j = naechster(l, s.i, s.dir); if (j === null) { s.halt = .5; s.t = 0; return; }
-  const lang = Math.max(20, abst(G.orte[l.weg[s.i]], G.orte[l.weg[j]])), rand = Math.min(s.t, 1 - s.t) * lang;
-  s.t += dt * K.tempo * (K.anlauf ? Math.min(1, .3 + rand / 60) : 1) / lang;
+  const lang = Math.max(20, streckenLaenge(l.weg[s.i], l.weg[j])), rand = Math.min(s.t, 1 - s.t) * lang;
+  s.t += dt * K.tempo * (K.anlauf ? Math.min(1, .3 + rand / 60) : 1) * faktor(l.weg[s.i], l.weg[j], s.t) / lang;
   if (s.t >= 1) { s.i = j; anlegen(s, l); }
 }
 function anlegenNochmal(s, l) { // kurz vor der Abfahrt noch Wartende mitnehmen
+  if (K.baender && l.ring) s.dir = l.dreh || 1; // auf Ringen fahren hier alle in dieselbe Richtung
   if (!offen(l, s.i, s.dir) && offen(l, s.i, -s.dir)) s.dir = -s.dir;
   const hier = l.weg[s.i], ort = G.orte[hier], vor = voraus(l, s.i, s.dir);
-  ort.wartet = ort.wartet.filter(a => { if (s.ladung.length < K.platz && vor.some(o => dist[zielArt(a)][o] < dist[zielArt(a)][hier])) { s.ladung.push(a); return false; } return true; });
+  ort.wartet = ort.wartet.filter(a => { if (passt(s, a) && vor.some(o => dist[zielArt(a)][o] < dist[zielArt(a)][hier])) { s.ladung.push(a); return false; } return true; });
 }
 
 // ---------- Spielablauf ----------
 function neuerOrt(art) {
+  let bester = null, weit = -1, gefunden = 0; const setze = p => { G.orte.push({ ...p, art, wartet: [], voll: 0, neu: zufall(3, 8), alter: 0, dunkel: !!K.dunkel && G.orte.length > 2 }); return true; };
   for (let v = 0; v < 300; v++) {
-    const z = Math.max(1, sichtZiel()) ** .9, s = Math.min(K.sicht[1], K.sicht[0] + (stufe() - 1) * .06), bx = W / 2 * s, by = H / 2 * s;
-    const p = { x: zufall(W / 2 - bx + 28, W / 2 + bx - 34), y: zufall(H / 2 - by + 32, H / 2 + by - 30) }, eng = (v < 150 ? 74 : 58) * z;
+    const z = Math.max(1, G.saat ? sichtZiel(W / 2, H / 2) : sichtZiel()) ** .9, s = Math.min(K.sicht[1], K.sicht[0] + (stufe() - 1) * .06), bx = (G.saat || G.orte.length < 3 ? W / 2 : Math.min(HX, flach ? 290 : 235)) * s, by = (G.saat || G.orte.length < 3 ? H / 2 : Math.min(HY, 280)) * s; // feste Orte sind auf jedem Gerät gleich
+    const p = { x: W / 2 + Math.round(zufall(28 - bx, bx - 34) / RASTER) * RASTER, y: H / 2 + Math.round(zufall(32 - by, by - 30) / RASTER) * RASTER }, eng = (v < 150 ? 74 : 58) * z;
     if (v < 220 && Object.keys(G.bogen || {}).some(s => { const [a, b] = s.split('-').map(Number); for (let t = .1; t < .95; t += .08) if (abst(kurve(a, b, G.bogen[s], t), p) < 27 * z) return true; return false; })) continue; // nicht auf bestehende Linien
-    if (imFels(p, 25) || G.orte.some(o => abst(o, p) < eng)) continue;
+    if (imFels(p, 25) || K.baenke && imZug(K.baenke, p, 20) || G.orte.some(o => abst(o, p) < eng)) continue;
     if (G.orte.length < 3 && G.orte.length && !G.orte.every(o => abst(o, p) < 190)) continue;
-    G.orte.push({ ...p, art, wartet: [], voll: 0, neu: zufall(3, 8), alter: 0 }); return true;
+    if (G.orte.length < 3) return setze(p);
+    const frei = Math.min(...G.orte.map(o => abst(o, p))); if (frei > weit) { weit = frei; bester = p; } if (++gefunden >= 6) break; // unter mehreren Plätzen den mit der meisten Luft
   }
-  return false;
+  return bester ? setze(bester) : false;
 }
-function beginne(id) {
+const fest = (o, tu) => { if (!G.saat) return tu(); topf = o; try { return tu(); } finally { topf = null; } };
+const neuerTopf = n => { let z = (G.saat * 7919 + n * 104729) % 2147483647 || 1; for (let i = 0; i < 5; i++) z = z * 16807 % 2147483647; return { z }; };
+const naechsteArt = n => n === 3 ? 'station' : n > 5 && wuerfel() < .3 ? 'grotte' : eins(['riff', 'riff', 'schlot', 'wrack', 'station']);
+function plane() { // alle späteren Orte im Voraus festlegen
+  const da = G.orte.length; for (let n = 1; n < 40 && G.orte.length < 17; n++) { G.zeit = n * K.neuerOrt; neuerOrt(naechsteArt(G.orte.length)); }
+  G.zeit = 0; G.orte.forEach((o, i) => { o.z = neuerTopf(i + 1).z; }); G.plan = G.orte.splice(da);
+}
+function geplanterOrt() { // Linien weichen dem neuen Ort aus, wenn sie dafür nicht neu durch Fels oder über Sand müssen
+  const o = G.plan.shift(); if (!o) return false; G.orte.push(o); const z = Math.max(1, sichtZiel()) ** .9;
+  for (const s of Object.keys(G.bogen || {})) { const [a, b] = s.split('-').map(Number), k = G.bogen[s]; let nah = false; for (let t = .1; t < .95; t += .05) nah ||= abst(kurve(a, b, k, t), o) < 27 * z; if (!nah) continue;
+    const fels = durchFels(0, a, b), sand = ueberBank(a, b); delete G.bogen[s]; delete felsig[s]; sandig = {}; if (!fels && durchFels(0, a, b) || !sand && ueberBank(a, b)) { G.bogen[s] = k; delete felsig[s]; sandig = {}; } }
+  return true;
+}
+function beginne(id, jagd) {
+  $('hub').hidden = $('start').hidden = true; $('spiel').hidden = false; messe(); // Orte passen sich der freien Fläche an
   K = KARTEN.find(k => k.id === id);
   G = { karte: id, zeit: 0, punkte: 0, orte: [], linien: Array.from({ length: K.linien }, () => ({ weg: [], ring: false })), boote: [], frei: K.boote, tunnel: K.tunnel,
-    platz: 6, strom: null, stromIn: 60, ortIn: K.neuerOrt, zug: 0, tipp: 0 };
-  ['riff', 'schlot', 'wrack'].forEach(a => neuerOrt(a));
-  oeffne();
+    platz: 6, strom: null, stromIn: 60, ortIn: K.neuerOrt, zug: 0, tipp: 0, rest: FLUT, ebbe: false };
+  if (jagd) { G.jagd = jagd; G.saat = ERFOLGE.find(e => e.id === jagd).saat; G.topf = neuerTopf(0); }
+  if (K.werkstatt) G.orte.push({ x: W / 2 + Math.round((K.werkstatt[0] - W / 2) / RASTER) * RASTER, y: H / 2 + Math.round((K.werkstatt[1] - H / 2) / RASTER) * RASTER, art: 'muschel', wartet: [], voll: 0, neu: 1e9, alter: 0 });
+  wege = {}; felsig = {}; sandig = {}; fest(G.topf, () => { ['riff', 'schlot', 'wrack'].forEach(a => neuerOrt(a)); if (G.saat) plane(); });
+  oeffne(); if (K.regel && !lies('kennt-' + id, false)) { merke('kennt-' + id, true); regel(); }
 }
+function regel() { blatt(`<h2>${K.name}</h2>${(K.regel || [K.text]).map(t => `<p style="margin:10px 0">${t}</p>`).join('')}<button class="haupt" data-a="ok">Los geht’s</button>`, { ok() {} }); }
+$('regelKnopf').addEventListener('click', regel);
 function oeffne() {
-  G.alt ??= lies('best', {})[G.karte] || 0; $('karteFrei').hidden = true;
-  K = KARTEN.find(k => k.id === G.karte); laeuft = true; pausiert = false; schnell = false; wahlLinie = 0;
-  $('hub').hidden = $('start').hidden = true; $('spiel').hidden = false; $('menue').hidden = true; $('punkte').textContent = G.punkte; tafeln = []; felsig = {}; lagen = new WeakMap(); sicht = sichtZiel(); ausschnitt(); tafelZeit = 0; Klang.musik(K.id); Klang.wecken(); netz(); groesse(); leiste(); knopf(); tipps(); hand = null; $('hand').hidden = true; if (lies('kannEs', false) && !lies('kenntVorrat', false)) sag('Neu: Links ist dein Vorrat. Zieh U-Boote von dort auf eine Linie. Auch fahrende kannst du anfassen und umsetzen.', 10);
+  G.alt ??= lies('best', {})[G.karte] || 0; G.nr ??= Date.now(); if (G.alt && !(lies('rang', {})[G.karte] || []).length) merke('rang', { ...lies('rang', {}), [G.karte]: [{ p: G.alt, d: 0, nr: 0 }] }); leereMeldungen();
+  K = KARTEN.find(k => k.id === G.karte); laeuft = true; pausiert = false; schnell = false; wahlLinie = 0; hell = false;
+  $('hub').hidden = $('start').hidden = true; $('spiel').hidden = false; $('menue').hidden = true; $('punkte').textContent = G.punkte; tafeln = []; felsig = {}; sandig = {}; wege = {}; if (!G.gerade) { G.gerade = true; G.bogen = {}; } ebbeSicht = G.ebbe ? 1 : 0; hofArt = ''; lagen = new WeakMap(); sicht = sichtZiel(); ausschnitt(); tafelZeit = 0; Klang.musik(K.musik || K.id); Klang.wecken(); netz(); groesse(); leiste(); knopf(); tipps(); hand = null; $('hand').hidden = true; if (lies('kannEs', false) && !lies('kenntVorrat', false)) sag('Neu: Unten links ist dein Vorrat. Zieh U-Boote von dort auf eine Linie. Auch fahrende kannst du anfassen und umsetzen.', 10);
 }
 function schritt(dt) {
-  G.zeit += dt;
+  G.zeit += dt; G.rate = (G.rate || 0) * (1 - dt / 40);
   const druck = 1 + (stufe() - 1) * K.mehr + Math.max(0, stufe() - 6) ** 2 * .025; // ab Stufe 7 zieht es kräftig an
-  if (stufe() > (G.stufe || 1)) { G.stufe = stufe(); if (!G.strom) sag(`Stufe ${G.stufe}: Das Gebiet wächst!`, 2.5); }
+  if (stufe() > (G.stufe || 1)) { G.stufe = stufe(); if (!G.strom) sag(`Stufe ${G.stufe}: Das Gebiet wächst!`, 2.5, 0); }
+  if (K.baenke) { if (G.ebbe) G.ebbeZeit += dt; if (G.rest <= 0 || G.ebbe && G.ebbeZeit > EBBE_ENDE) wende(); }
   for (const o of G.orte) {
-    o.alter += dt;
+    o.alter += dt; if (o.dunkel) continue;
     if ((o.neu -= dt) <= 0) {
-      o.neu = K.takt * (.65 + Math.random() * .7) / druck;
-      const ziele = [...new Set(G.orte.map(x => x.art))].filter(a => a !== o.art);
-      if (ziele.length) o.wartet.push(eins(ziele));
+      if (G.saat) topf = o; o.neu = K.takt * (.65 + wuerfel() * .7) / druck;
+      const ziele = [...new Set(G.orte.filter(x => !x.dunkel).map(x => x.art))].filter(a => a !== o.art && a !== 'muschel');
+      if (K.werkstatt && wuerfel() < 1 / 3) o.wartet.push('muschel'); else if (ziele.length) o.wartet.push(eins(ziele)); topf = null;
     }
-    o.voll = Math.max(0, Math.min(1, o.voll + (o.wartet.filter(a => !sonder(a)).length > G.platz ? dt / 55 : -dt / 12)));
+    o.voll = Math.max(0, Math.min(1, o.voll + (o.wartet.filter(a => !sonder(a)).length > platzVon(o) ? dt / 55 : -dt / 12)));
     const w = o.voll > .6 ? 2 : o.voll > .15 ? 1 : 0; if (w > (o.warn || 0)) Klang.spiele('warnung'); o.warn = w;
     if (o.voll >= 1) return ende(o);
   }
-  if ((G.ortIn -= dt) <= 0 && G.orte.length < 17) {
+  if ((G.ortIn -= dt) <= 0 && G.orte.length < 17 && G.orte.filter(o => o.dunkel).length < 3) {
     G.ortIn = K.neuerOrt; const n = G.orte.length;
-    neuerOrt(n === 3 ? 'station' : n > 5 && Math.random() < .3 ? 'grotte' : eins(['riff', 'riff', 'schlot', 'wrack', 'station'])) && Klang.spiele('ort'); netz();
+    (G.plan ? geplanterOrt() : neuerOrt(naechsteArt(n))) && Klang.spiele('ort'); netz();
   }
   for (const s of G.boote) fahren(s, dt);
-  auftraege(dt);
+  if (G.neuNetz) { G.neuNetz = false; netz(); leiste(); }
+  auftraege(dt); erfolge(dt);
   if (G.strom && !G.linien.some(hatStoerung)) { G.strom = null; G.stromIn = 0; } // hängt an keiner Linie mehr: kommt an anderer Stelle wieder
   if (!G.strom && (G.stromIn -= dt) <= 0) {
     const alle = G.linien.flatMap(strecken);
     if (alle.length < 2) G.stromIn = 8;
-    else { const [a, b] = eins(alle); G.strom = { a, b }; netz(); Klang.spiele('strom'); sag('Strömung! Tipp auf das orange ?.', 5); }
+    else { const [a, b] = fest(G.topf, () => eins(alle)); G.strom = { a, b }; netz(); Klang.spiele('strom'); sag('Eine Strecke ist gestört. Tipp auf das orange Zeichen und löse die Aufgaben.', 5, 3, { gilt: () => G.strom }); }
   }
 }
 // Der Rekord wird schon während der Fahrt gesichert, damit beim Abbrechen nichts verloren geht. Neue Karte: Meldung ohne Pause
-let karteZeit = 0;
+
 function rekord() {
   const best = lies('best', {}); if (!G.punkte || G.punkte <= (best[G.karte] || 0)) return false;
   const zu = KARTEN.filter(k => !istFrei(k, best)); best[G.karte] = G.punkte; merke('best', best);
   const neu = zu.find(k => istFrei(k, best)); if (!neu) return false;
-  $('karteFrei').textContent = `Neue Karte frei: ${neu.name}!`; $('karteFrei').hidden = false; clearTimeout(karteZeit); karteZeit = setTimeout(() => { $('karteFrei').hidden = true; }, 6000);
-  Klang.spiele('lohn'); return true;
+  melde(`Neue Karte frei: ${neu.name}!`);
+  return true;
 }
+// ---------- Regeln der Erfolge ----------
+const fertige = () => G.linien.filter(l => l.weg.length > 1), KULANZ = 3; // so viele Lieferungen Zeit zum Ausbessern, bevor es neu zählt
+const mitteVon = (a, b, t = .5) => { if (a > b) { [a, b] = [b, a]; t = 1 - t; } return kurve(a, b, kruemmung(a, b), t); };
+const durchFels0 = (a, b) => durchFels(0, a, b), brauche = n => { const f = n - fertige().length; return f > 0 ? { t: f === 1 ? 'Bau noch eine Linie.' : `Bau noch ${f} Linien.`, p: [] } : null; };
+const alsFehler = (p, t) => p.length ? { t, p } : null;
+const stellen = (schlecht, t) => { const p = []; for (const l of fertige()) for (const [a, b] of strecken(l)) if (schlecht(a, b)) p.push(mitteVon(a, b)); return alsFehler(p, t); };
+const offeneLinien = () => fertige().length ? alsFehler(fertige().filter(l => !l.ring).map(l => G.orte[l.weg[l.weg.length - 1]]), 'Eine Linie ist noch kein Ring.') : brauche(1);
+function treffpunkte() {
+  const l = fertige(), t = G.orte.map((o, i) => [o, l.filter(x => x.weg.includes(i)).length]).filter(x => x[1] > 1).sort((a, b) => b[1] - a[1]);
+  return alsFehler(t.slice(1).map(x => x[0]), 'Nur ein Treffpunkt ist erlaubt.') || brauche(3) || (t.length && t[0][1] === l.length ? null : { t: 'Alle Linien müssen zum selben Ort.', p: [] });
+}
+function gegenStrom() {
+  const p = []; for (const l of fertige()) for (const [a, b] of strecken(l)) { const wege = !l.ring ? [[a, b], [b, a]] : (l.dreh || 1) > 0 ? [[a, b]] : [[b, a]];
+    raus: for (const [c, d] of wege) for (let t = .1; t < .95; t += .1) if (faktor(c, d, t) < .7) { p.push(mitteVon(c, d, t)); break raus; } }
+  return alsFehler(p, 'U-Boot fährt gegen die Strömung.') || (fertige().length ? null : brauche(1));
+}
+const werkstattLinien = () => { const n = fertige().filter(l => l.weg.includes(0)).length; return n > 1 ? { t: 'Nur eine Linie darf zur Werkstatt.', p: [G.orte[0]] } : brauche(3) || (n ? null : { t: 'Eine Linie muss zur Werkstatt.', p: [] }); };
+function grosserRing() {
+  const da = G.orte.map((_, i) => i).filter(i => !G.orte[i].dunkel), fehlt = fertige().filter(l => l.ring).map(l => da.filter(i => !l.weg.includes(i))).sort((a, b) => a.length - b.length)[0];
+  return fehlt ? alsFehler(fehlt.map(i => G.orte[i]), 'Ein Ort fehlt noch im Ring.') : { t: 'Schließ eine Linie zu einem Ring.', p: [] };
+}
+
+const gilt = e => !e.karte || e.karte === G.karte, hatErfolg = () => { const h = lies('erfolge2', {}); return Object.fromEntries(ERFOLGE.filter(e => h[e.id]).map(e => [e.id, 1])); };
+let erfolgZeit = 0, netzBild = '';
+function erfolge(dt) {
+  if ((erfolgZeit -= dt) > 0 || zug || hand) return; erfolgZeit = .4; // während der Finger noch zieht, zählt nichts
+  const bild = JSON.stringify([G.nr, G.linien, G.bogen, G.orte.length, G.entdeckt]), anders = bild !== netzBild; netzBild = bild;
+  const hat = hatErfolg(), best = lies('erfolgStand2', {}), stand = G.stand ||= {}; let neu = false;
+  for (const e of ERFOLGE) { if (!gilt(e)) continue; const z = stand[e.id] ||= { ab: 0, fehler: null };
+    if (e.bau) z.n = e.bau(); else {
+      if (anders || !z.war) { z.fehler = e.regel(); z.war = true; }
+      if (!z.fehler) z.bruch = null; else { if (z.bruch == null) { z.bruch = G.punkte; z.lief = G.lief || 0; } if (z.bruch === z.ab || (G.lief || 0) - z.lief >= KULANZ) z.ab = z.bruch = G.punkte; }
+      z.n = (z.bruch ?? G.punkte) - z.ab;
+    }
+    const w = Math.min(e.ziel, z.n); if (w > (best[e.id] || 0)) { best[e.id] = w; neu = true; }
+    if (w >= e.ziel && !(G.erreicht ||= []).includes(e.id)) { G.erreicht.push(e.id); if (!hat[e.id]) { hat[e.id] = 1; merke('erfolge2', hat); melde(`Erfolg: ${e.name}!${e.oeffnet ? ` Neue Karte: ${kartenName(e.oeffnet)}` : ''}`); } }
+  }
+  if (neu) merke('erfolgStand2', best);
+}
+function melde(t) { sag(t, 5, 3, { gold: true }); }
+const jagdStand = () => G.jagd && G.stand && !(G.erreicht || []).includes(G.jagd) ? G.stand[G.jagd] : null;
+function jagdText() {
+  const e = ERFOLGE.find(e => e.id === G.jagd); if (!e) return ''; if ((G.erreicht || []).includes(e.id)) return `${e.name}: geschafft!`; const z = jagdStand(); if (!z) return '';
+  const rest = z.fehler && z.n ? KULANZ - ((G.lief || 0) - z.lief) : 0; return `${e.name}: ${z.n} von ${e.ziel}${z.fehler ? '\n' + z.fehler.t : ''}${rest ? `\nBesser es aus, noch ${rest} Lieferung${rest > 1 ? 'en' : ''} Zeit.` : ''}`;
+}
+function maleFehler() { // beim gezielten Versuch: rotes Kreuz an jeder Stelle, die gegen die Regel ist
+  const z = jagdStand(); if (!z || !z.fehler) return; const r = 11 * gross; // an Orten daneben, damit ihre Form sichtbar bleibt
+  for (const f of z.fehler.p) { const ort = f.art ? 15 * gross : 0, x = f.x + ort, y = f.y - ort; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fillStyle = '#e03131'; cx.fill(); cx.lineWidth = 2.5 * gross; cx.strokeStyle = '#fff'; cx.stroke(); cx.lineCap = 'round'; cx.lineWidth = 3.4 * gross; cx.beginPath(); for (const v of [-1, 1]) { cx.moveTo(x - r * .42, y - r * .42 * v); cx.lineTo(x + r * .42, y + r * .42 * v); } cx.stroke(); }
+}
+// ---------- Zeichnungen zu den Erfolgen: links zählt es, rechts nicht ----------
+const FELS = 'M52 40H122', PF = (x, y, w) => `<path d="M-6 -6L5 0L-6 6Z" transform="translate(${x} ${y}) rotate(${w})" fill="#fff" stroke="#07222e" stroke-width="1.5"/>`, BAND = [[20, 1], [60, -1]].map(([y, v]) => `<path d="M0 ${y}H120" stroke="#fff" stroke-opacity=".22" stroke-width="22"/>` + [8, 38, 82, 112].map(x => `<path d="M${x - 4 * v} ${y - 7}L${x + 3 * v} ${y}L${x - 4 * v} ${y + 7}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5"/>`).join('')).join('');
+const WERK = '<circle cx="60" cy="40" r="12" fill="#c98a55" stroke="#07222e" stroke-width="5" stroke-dasharray="4 3"/>', SPERRE = f => `<path d="${FELS}" stroke="${f}" stroke-width="15" stroke-linecap="round"/>`;
+const BILDER = { // [Linien, Orte, Zusatz unter den Linien, Zusatz darüber, Stelle des roten Kreuzes]
+  kleeblatt: [[['M60 40L16 14L16 52Z', 'M60 40L48 12L96 12Z', 'M60 40L106 34L88 68L44 70Z'], [[16, 14], [16, 52], [48, 12], [96, 12], [106, 34], [88, 68], [44, 70], [60, 40]]], [['M60 40L16 14L16 52Z', 'M60 40L48 12L96 12Z', 'M106 34L60 40L44 70L88 68'], [[16, 14], [16, 52], [48, 12], [96, 12], [106, 34], [88, 68], [44, 70], [60, 40]], '', '', [97, 51]]],
+  kreise: [[['M16 24L58 14L40 66Z', 'M58 14L106 26L90 66Z'], [[16, 24], [58, 14], [40, 66], [106, 26], [90, 66]]], [['M16 24L58 14L40 66Z', 'M58 14L106 26L90 66'], [[16, 24], [58, 14], [40, 66], [106, 26], [90, 66]], '', '', [73, 41]]],
+  drehkreuz: [[['M14 16L60 40L106 64', 'M14 64L60 40L106 16', 'M60 10V70'], [[14, 16], [106, 64], [14, 64], [106, 16], [60, 10], [60, 70], [60, 40]]], [['M14 16L60 40L106 64', 'M14 64L60 40L104 18', 'M60 70V10L104 18'], [[14, 16], [106, 64], [14, 64], [60, 10], [60, 70], [60, 40]], '', '', [104, 18]]],
+  umwege: [[['M90 14H22V66H90'], [[90, 14], [22, 14], [22, 66], [90, 66]], SPERRE('#e0815a')], [['M22 14H86V66'], [[22, 14], [86, 14], [86, 66]], SPERRE('#e0815a'), '', [86, 40]]],
+  tiefwasser: [[['M90 14H22V66H90'], [[90, 14], [22, 14], [22, 66], [90, 66]], SPERRE('#ecd9a4')], [['M22 14H86V66'], [[22, 14], [86, 14], [86, 66]], SPERRE('#ecd9a4'), '', [86, 40]]],
+  strom: [[['M22 20H98V60H22Z'], [[22, 20], [98, 20], [98, 60], [22, 60]], BAND, PF(60, 20, 0) + PF(60, 60, 180) + PF(98, 41, 90) + PF(22, 40, 270)], [['M22 20H98V60'], [[22, 20], [98, 20], [98, 60]], BAND, PF(74, 20, 0) + PF(46, 20, 180), [60, 20]]],
+  nadeloehr: [[['M14 40H106', 'M14 40L32 12H88', 'M106 40L88 68H32'], [[14, 40], [106, 40], [32, 12], [88, 12], [88, 68], [32, 68]], '', WERK], [['M14 40H106', 'M60 40V12H100', 'M106 40L88 68H32'], [[14, 40], [106, 40], [60, 12], [100, 12], [88, 68], [32, 68]], '', WERK, [60, 40]]],
+  grosserring: [[['M16 20L58 12L104 22L98 64L44 68Z'], [[16, 20], [58, 12], [104, 22], [98, 64], [44, 68]], '<circle cx="60" cy="40" r="7" fill="#0b1c33" stroke="#a9dcff" stroke-width="2" stroke-dasharray="3 3"/>'], [['M16 20L58 12L98 64L44 68Z', 'M58 12L104 22'], [[16, 20], [58, 12], [104, 22], [98, 64], [44, 68]], '', '', [104, 22]]],
+  schlange: [[['M12 20L34 14L56 26L80 14L106 22L98 44L72 40L46 48L18 42L24 66L54 68L84 62'], [[12, 20], [34, 14], [56, 26], [80, 14], [106, 22], [98, 44], [72, 40], [46, 48], [18, 42], [24, 66], [54, 68], [84, 62]]]],
+  stern: [[['M60 40L14 40', 'M60 40L30 10', 'M60 40L90 10', 'M60 40L106 40', 'M60 40L90 70', 'M60 40L30 70'], [[14, 40], [30, 10], [90, 10], [106, 40], [90, 70], [30, 70], [60, 40]]]]
+};
+function skizze(e, art) {
+  const [linien, orte, unten = '', oben = '', x] = BILDER[e.id][art], grund = e.karte ? KARTEN.find(k => k.id === e.karte).farben[2] : '#17566c';
+  return `<svg class="skizze" viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" rx="8" fill="${grund}"/>${unten}${linien.map((d, i) => `<path d="${d}" fill="none" stroke="${LINIEN[i]}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`).join('')}${orte.map(([a, b]) => `<circle cx="${a}" cy="${b}" r="6.5" fill="#fffaf0" stroke="#07222e" stroke-width="2.5"/>`).join('')}${oben}${x ? `<g transform="translate(${x})"><circle r="10" fill="#e03131" stroke="#fff" stroke-width="2"/><path d="M-4 -4L4 4M-4 4L4 -4" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>` : ''}</svg>`;
+}
+const zielText = e => e.bau ? '' : `Ziel: ${e.ziel} Punkte`, lohnText = e => e.oeffnet ? `Belohnung: Karte ${kartenName(e.oeffnet)}` : 'Belohnung: Abzeichen';
+const GEHEIM = '<svg class="skizze" viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" rx="8" fill="#5c6b70"/><text x="60" y="56" text-anchor="middle" font-size="46" font-weight="700" fill="#fffaf0">?</text></svg>';
+function erfolgListe() {
+  const hat = hatErfolg(), best = lies('erfolgStand2', {}), zeile = e => { const da = hat[e.id], zu = e.geheim && !da;
+    return `<button data-a="${e.id}"${da ? ' class="da"' : ''}>${zu ? GEHEIM : skizze(e, 0)}<span><b>${zu ? 'Geheim' : e.name}</b>${zu ? 'Finde ihn selbst heraus.' : e.text}<i>${da ? 'Geschafft!' : zu ? '' : best[e.id] ? `Bisher ${best[e.id]} von ${e.ziel} Punkten` : e.oeffnet ? lohnText(e) : ''}</i></span></button>`; };
+  blatt(`<h2>Erfolge</h2><p class="klein">Tipp einen an, dann siehst du, wie er geht.</p><div class="erfolge">${ERFOLGE.map(zeile).join('')}</div><button class="haupt" data-a="ok">Schließen</button>`,
+    { ok() {}, ...Object.fromEntries(ERFOLGE.map(e => [e.id, () => erfolgBlatt(e)])) });
+}
+function erfolgBlatt(e) {
+  const da = hatErfolg()[e.id]; if (e.geheim && !da) return erfolgListe(); const offen = lies('lauf', null);
+  if (e.geheim) return blatt(`<h2>${e.name}</h2><p id="frage">${e.text}</p><div class="paar"><figure>${skizze(e, 0)}</figure></div><button class="haupt" data-a="ok">Zurück</button>`, { ok: erfolgListe });
+  blatt(`<h2>${e.name}</h2><p class="klein">Karte ${kartenName(e.karte)}</p><p id="frage">${e.text}</p><div class="paar"><figure class="gut">${skizze(e, 0)}<figcaption>Das zählt</figcaption></figure><figure class="schlecht">${skizze(e, 1)}<figcaption>Das zählt nicht</figcaption></figure></div>
+    <p class="lohn">${zielText(e)}, solange die Regel gilt.<br>${da ? 'Schon geschafft!' : lohnText(e)}</p><p><b>Tipp:</b> ${e.tipp}</p><p class="klein">Orte und Ladung sind bei jedem Versuch gleich.${offen ? ' Deine angefangene Fahrt wird gelöscht.' : ''}</p>${istFrei(KARTEN.find(k => k.id === e.karte)) ? '<button class="haupt" data-a="los">Jetzt versuchen</button>' : `<p class="lohn">Die Karte ${kartenName(e.karte)} ist noch zu.</p>`}<button class="zweit" data-a="nein">Zurück</button>`,
+    { los() { beginne(e.karte, e.id); }, nein: erfolgListe });
+}
+$('erfolgKnopf').addEventListener('click', erfolgListe);
+// Rangliste: die besten eigenen Fahrten je Karte, nur auf diesem Gerät. Wird während der Fahrt mitgeschrieben, auch beim Abbrechen
+const RANGPLAETZE = 5;
+function rang() { // liefert den Platz der laufenden Fahrt oder 0
+  if (!G.punkte) return 0; const alle = lies('rang', {}); let l = (alle[G.karte] || []).filter(x => x.nr !== G.nr);
+  l.push({ p: G.punkte, d: G.nr, nr: G.nr }); l = l.sort((a, b) => b.p - a.p || a.d - b.d).slice(0, RANGPLAETZE); alle[G.karte] = l; merke('rang', alle); return l.findIndex(x => x.nr === G.nr) + 1;
+}
+function rangTafel(id, nr) {
+  const l = lies('rang', {})[id] || [], tag = d => !d ? 'früher' : new Date(d).toDateString() === new Date().toDateString() ? 'heute' : new Date(d).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
+  return l.length ? `<ol class="rang">${l.map((x, i) => `<li${nr && x.nr === nr ? ' class="neu"' : ''}><b>${i + 1}</b><span>${x.p} Punkte</span><i>${nr && x.nr === nr ? 'diese Fahrt' : tag(x.d)}</i></li>`).join('')}</ol>` : '';
+}
+$('rangKnopf').addEventListener('click', () => { const t = KARTEN.map(k => [k, rangTafel(k.id)]).filter(x => x[1]);
+  blatt(`<h2>Rangliste</h2><p class="klein">${t.length ? 'Deine besten Fahrten auf jeder Karte.' : 'Hier stehen bald deine besten Fahrten. Spiel eine Karte, dann geht es los.'}</p>${t.map(([k, x]) => `<h3 style="margin:14px 0 4px">${k.name}</h3>${x}`).join('')}<button class="haupt" data-a="ok" style="margin-top:14px">Schließen</button>`, { ok() {} }); });
 function ende(o) {
   if (hand) handLeer();
   laeuft = false; merke('lauf', null); Klang.spiele('ende');
-  rekord(); $('karteFrei').hidden = true; const best = lies('best', {}), neu = G.punkte > G.alt, zuVor = KARTEN.filter(k => !istFrei(k, { ...best, [G.karte]: G.alt })); // G.alt = Rekord vor dieser Fahrt
+  erfolgZeit = 0; erfolge(0); leereMeldungen(); const platz = rang(); rekord(); const best = lies('best', {}), neu = G.punkte > G.alt, zuVor = KARTEN.filter(k => !istFrei(k, { ...best, [G.karte]: G.alt })); // G.alt = Rekord vor dieser Fahrt
   const jetzt = zuVor.find(k => istFrei(k, best)), folgt = KARTEN.find(k => k.frei && k.frei[0] === G.karte && !istFrei(k, best));
-  blatt(`<h2>${neu ? 'Neuer Rekord' : 'Fahrt beendet'}: ${G.punkte} geliefert</h2><p class="klein">Beim Ort „${ORTE[o.art].name}“ hat zu lange zu viel Ladung gewartet. ${neu ? '' : `Dein Rekord hier ist ${best[G.karte]}.`}</p>${jetzt ? `<p id="frage">Neue Karte frei: ${jetzt.name}!</p>` : folgt ? `<p class="klein">Ab ${folgt.frei[1]} Punkten ist die Karte „${folgt.name}“ frei.</p>` : ''}
-    <button class="haupt" data-a="nochmal">Nochmal spielen</button><button class="zweit" data-a="karten">Andere Karte</button>`,
-    { nochmal: () => beginne(G.karte), karten: startseite });
+  blatt(`<h2>${neu ? 'Neuer Rekord' : 'Fahrt beendet'}: ${G.punkte} geliefert</h2><p class="klein">Beim Ort „${ORTE[o.art].name}“ hat zu lange zu viel Ladung gewartet. ${neu ? '' : `Dein Rekord hier ist ${best[G.karte]}.`}</p>${(G.erreicht || []).map(id => ERFOLGE.find(e => e.id === id)).map(e => `<p id="frage">Erfolg: ${e.name}!${e.oeffnet ? ` Neue Karte: ${kartenName(e.oeffnet)}` : ''}</p>`).join('')}${jetzt ? `<p id="frage">Neue Karte frei: ${jetzt.name}!</p>` : folgt ? `<p class="klein">Ab ${folgt.frei[1]} Punkten ist die Karte „${folgt.name}“ frei.</p>` : ''}
+    ${rangTafel(G.karte, G.nr)}${platz ? '' : `<p class="klein">Für die besten ${RANGPLAETZE} hat es diesmal nicht gereicht.</p>`}<button class="haupt" data-a="nochmal">Nochmal spielen</button><button class="zweit" data-a="karten">Andere Karte</button>`,
+    { nochmal: () => beginne(G.karte, G.jagd && !(G.erreicht || []).includes(G.jagd) ? G.jagd : undefined), karten: startseite });
 }
 
 // ---------- Aufträge, passend zum U-Boot der Karte, bewusst ohne Zeitlimit ----------
 // neu() liefert { typ, kurz (Zeile oben), text (Ansage), ziel } oder null, wenn der Auftrag gerade nicht geht
 const nett = a => ORTE[a].name;
 function strecke(mind) { // [Ort, Zielart], die im Netz verbunden sind
-  const w = []; G.orte.forEach((o, i) => ARTEN.forEach(a => { if (a !== o.art && dist[a][i] >= mind && dist[a][i] < Infinity) w.push([i, a]); })); return w.length ? eins(w) : null;
+  const w = []; G.orte.forEach((o, i) => o.dunkel || o.art === 'muschel' || ARTEN.forEach(a => { if (a !== o.art && dist[a][i] >= mind && dist[a][i] < Infinity) w.push([i, a]); })); return w.length ? eins(w) : null;
 }
+// Aufträge wachsen mit der Fahrt: G.rate = Lieferungen je Sekunde zuletzt, eine Versorgungsfahrt soll etwa AUFTRAGSDAUER Sekunden beschäftigen
+const AUFTRAGSDAUER = 50, rund = n => n > 12 ? Math.round(n / 5) * 5 : Math.round(n), mal = () => 1 + Math.min(4, Math.floor((stufe() - 1) / 3));
+const lohnFuer = j => Math.max(10, Math.min(30, 5 * Math.round((j.mass || 1) * 2))); // Extrapunkte wachsen mit der Größe
 const AUFTRAEGE = {
-  menge: () => { const n = 5 + stufe(); return { kurz: 'Versorgung: Ladungen liefern', text: `Versorgungsfahrt: Liefere ${n} Ladungen aus.`, ziel: n }; },
-  ring: () => G.linien.some(l => l.ring) || !G.linien.some(l => l.weg.length > 2) ? null : { kurz: 'Rundkurs: Linie zum Ring schließen', text: 'Rundkurs: Verbinde Anfang und Ende einer Linie zu einem Ring.', ziel: 1 },
-  eil: () => { const w = strecke(2) || strecke(1); if (!w) return null; const n = Math.min(3, 1 + (stufe() >> 1)); G.orte[w[0]].wartet.unshift(...Array(n).fill(w[1] + '!'));
-    return { art: w[1], kurz: `Eilfracht: ${nett(w[1])}`, text: `Eilfracht! Bring ${n === 1 ? 'das goldene Paket' : `die ${n} goldenen Pakete`} zu: ${nett(w[1])}.`, ziel: n }; },
-  gross: () => { const w = strecke(1); if (!w) return null; const n = Math.min(14, 8 + stufe()); G.orte[w[0]].wartet.unshift(...Array(n).fill(w[1] + '!'));
-    return { art: w[1], kurz: `Großladung: ${nett(w[1])}`, text: `Großladung! ${n} goldene Kisten warten auf ein U-Boot. Ziel: ${nett(w[1])}.`, ziel: n }; },
-  voll: () => { const n = Math.min(K.platz - 2, 5 + stufe()); return { kurz: `Volle Fahrt: ${n} Ladungen an Bord`, text: `Volle Fahrt: Lass ein U-Boot mit mindestens ${n} Ladungen losfahren.`, voll: n, ziel: 1 }; },
-  sammel: () => { const w = strecke(1); if (!w) return null; const a = w[1], n = Math.min(5, 2 + stufe()), orte = mische(G.orte.map((_, i) => i).filter(i => G.orte[i].art !== a && dist[a][i] < Infinity)).slice(0, n); if (orte.length < 2) return null;
-    orte.forEach(i => G.orte[i].wartet.unshift(a + '!')); return { art: a, kurz: `Sammeltour: ${nett(a)}`, text: `Sammeltour: ${orte.length} goldene Fundstücke liegen verstreut. Bring alle zu: ${nett(a)}.`, ziel: orte.length }; },
-  arten: () => { const a = new Set(G.linien.flatMap(l => l.weg.map(o => G.orte[o].art))); return a.size < 3 ? null : { kurz: `Rundlauf: ${a.size} Arten von Orten`, text: `Rundlauf: Beliefere ${a.size} verschiedene Arten von Orten.`, arten: [], ziel: a.size }; }
+  perlen: () => { const n = rund(Math.max(4 + stufe(), Math.min(30, (G.rate || 0) * AUFTRAGSDAUER / 3))); return { mass: n / 8, kurz: 'Perlen: Muscheln öffnen', text: `Perlensuche: Bring ${n} Muscheln in die Werkstatt.`, ziel: n }; },
+  entdecken: () => { const n = Math.min(2, G.orte.filter(o => o.dunkel).length); return n ? { kurz: 'Expedition: Orte entdecken', text: n > 1 ? 'Expedition: Entdecke 2 unbekannte Orte.' : 'Expedition: Entdecke einen unbekannten Ort.', ziel: n } : null; },
+  menge: () => { const n = rund(Math.max(5 + stufe(), Math.min(80, (G.rate || 0) * AUFTRAGSDAUER))); return { mass: n / 12, kurz: 'Versorgung: Ladungen liefern', text: `Versorgungsfahrt: Liefere ${n} Ladungen aus.`, ziel: n }; },
+  ring: () => G.linien.some(l => l.ring) || !G.linien.some(l => l.weg.length > 2) ? null : (n => ({ mass: n / 10, kurz: 'Rundkurs: Mit Ring liefern', text: `Rundkurs: Schließ eine Linie zum Ring. Dann liefere ${n} Ladungen, solange er steht.`, ziel: n }))(rund(Math.max(4 + stufe(), Math.min(60, (G.rate || 0) * AUFTRAGSDAUER * .7)))),
+  eil: () => { const w = strecke(2) || strecke(1); if (!w) return null; const n = Math.min(14, 1 + (stufe() >> 1) + (G.auftraege || 0)); G.orte[w[0]].wartet.unshift(...Array(n).fill(w[1] + '!'));
+    return { mass: n / 6, art: w[1], kurz: `Eilfracht: ${nett(w[1])}`, text: `Eilfracht! Bring ${n === 1 ? 'das goldene Paket' : `die ${n} goldenen Pakete`} zu: ${nett(w[1])}.`, ziel: n }; },
+  gross: () => { const w = strecke(1); if (!w) return null; const n = Math.min(36, 7 + stufe() + 2 * (G.auftraege || 0)); G.orte[w[0]].wartet.unshift(...Array(n).fill(w[1] + '!'));
+    return { mass: n / 12, art: w[1], kurz: `Großladung: ${nett(w[1])}`, text: `Großladung! ${n} goldene Kisten warten auf ein U-Boot. Ziel: ${nett(w[1])}.`, ziel: n }; },
+  voll: () => { const n = Math.min(K.platz - 2, 5 + stufe()); return { mass: mal(), kurz: `Volle Fahrt: ${n} Ladungen an Bord`, text: `Volle Fahrt: Lass ${mal() === 1 ? 'ein U-Boot' : mal() + '-mal ein U-Boot'} mit mindestens ${n} Ladungen losfahren.`, voll: n, ziel: mal() }; },
+  sammel: () => { const w = strecke(1); if (!w) return null; const a = w[1], n = Math.min(8, 2 + stufe()), je = mal(), orte = mische(G.orte.map((_, i) => i).filter(i => G.orte[i].art !== a && dist[a][i] < Infinity)).slice(0, n); if (orte.length < 2) return null;
+    orte.forEach(i => G.orte[i].wartet.unshift(...Array(je).fill(a + '!'))); return { mass: orte.length * je / 5, art: a, kurz: `Sammeltour: ${nett(a)}`, text: `Sammeltour: ${orte.length * je} goldene Fundstücke liegen verstreut. Bring alle zu: ${nett(a)}.`, ziel: orte.length * je }; },
+  arten: () => { const a = new Set(G.linien.flatMap(l => l.weg.map(o => G.orte[o].art))); return a.size < 3 ? null : { mass: mal(), kurz: `Rundlauf: ${a.size} Arten${mal() > 1 ? `, je ${mal()}-mal` : ' von Orten'}`, text: `Rundlauf: Beliefere ${a.size} verschiedene Arten von Orten${mal() > 1 ? `, jede ${mal()}-mal` : ''}.`, arten: [], je: mal(), ziel: a.size * mal() }; }
 };
 function auftraege(dt) {
   const j = G.auftrag;
   if (!j) {
     if ((G.auftragIn = (G.auftragIn ?? 20) - dt) > 0 || G.strom) return;
-    const nr = G.auftragNr || 0, typ = K.auftraege[nr % K.auftraege.length], neu = AUFTRAEGE[typ](); G.auftragNr = nr + 1;
+    const nr = G.auftragNr || 0, typ = K.auftraege[nr % K.auftraege.length], neu = fest(G.topf, () => AUFTRAEGE[typ]()); G.auftragNr = nr + 1;
     if (!neu) { G.auftragIn = 6; return; }
-    G.auftrag = { typ, stand: 0, ...neu }; Klang.spiele('auftrag'); return sag(neu.text, 6);
+    G.auftrag = { typ, stand: 0, ...neu }; Klang.spiele('auftrag'); if (!lies('auftrag-' + typ, false)) { merke('auftrag-' + typ, true); sag(neu.text, 6, 1); } return; // erklärt wird jede Art nur beim ersten Mal
   }
-  if (j.typ === 'ring' && G.linien.some(l => l.ring)) j.stand = 1;
   if (j.stand >= j.ziel) {
-    G.auftraege = (G.auftraege || 0) + 1; G.auftrag = null; G.auftragIn = 25; G.punkte += 10; Klang.spiele('lohn');
-    if (G.auftraege % 3) return sag('Auftrag geschafft! 10 Punkte extra.', 5);
-    G.frei++; leiste(); return sag('Auftrag geschafft! 10 Punkte und ein U-Boot extra.', 5);
+    G.auftraege = (G.auftraege || 0) + 1; const lohn = lohnFuer(j); G.auftrag = null; G.auftragIn = 35 + Math.min(20, stufe() * 2); G.punkte += lohn; Klang.spiele('lohn');
+    if (G.auftraege % 3) return geschafftSchild(`+${lohn}`);
+    G.frei++; leiste(); return geschafftSchild(`+${lohn} und 1 U-Boot`);
   }
 }
 function tauscheAuftrag() { // ohne Strafe, die goldene Ladung verschwindet
@@ -475,14 +734,20 @@ function tauscheAuftrag() { // ohne Strafe, die goldene Ladung verschwindet
   for (const o of G.orte) o.wartet = o.wartet.filter(a => !sonder(a)); for (const b of G.boote) b.ladung = b.ladung.filter(a => !sonder(a));
   tafelZeit = 0; sag('Gleich kommt ein anderer Auftrag.'); speichern();
 }
-let auftragBild = '';
+let auftragBild = '', fertigBis = 0, fertigText = '';
+function geschafftSchild(t) { fertigText = t; fertigBis = performance.now() + 3500; }
+let lageBild = '';
+function zeigeLage() { // unten links: was auf dieser Karte gerade zählt
+  const t = K.baenke ? (G.ebbe ? `Ebbe, Flut in ${G.rest}` : `Flut, Ebbe in ${G.rest}`) : K.dunkel ? `${G.entdeckt || 0} entdeckt` : '', j = jagdText(); if ($('jagd').textContent !== j) { $('jagd').textContent = j; $('jagd').hidden = !j; $('jagd').classList.toggle('vorbei', !!(jagdStand() || {}).fehler); }
+  if (t !== lageBild) { $('lage').textContent = lageBild = t; $('lage').hidden = !t; $('lage').classList.toggle('bald', !!K.baenke && !G.ebbe && G.rest <= 3); }
+}
 function zeigeAuftrag() {
   const j = G.auftrag;
-  const neu = j ? `<button data-tausch>Tauschen</button><span>${j.kurz}</span><b>${Math.min(j.stand, j.ziel)}/${j.ziel}</b>` : '<span>Der nächste Auftrag kommt gleich</span>';
+  const neu = j ? `<button data-tausch>Tauschen</button><span>${j.kurz.replace(/^[^:]+: /, '<em>$&</em>')}</span><b>${Math.min(j.stand, j.ziel)}/${j.ziel}</b>` : performance.now() < fertigBis ? `<span>✓ Geschafft</span><b>${fertigText}</b>` : ''; $('auftrag').classList.toggle('fertig', !j && !!neu);
   if (neu !== auftragBild) $('auftrag').innerHTML = auftragBild = neu;
 }
 
-$('auftrag').addEventListener('click', e => { if (e.target.closest('[data-tausch]')) tauscheAuftrag(); });
+$('auftrag').addEventListener('click', e => { if (e.target.closest('[data-tausch]')) tauscheAuftrag(); else if (G.auftrag) sag(G.auftrag.text, 5); }); // Schild antippen: Auftrag noch einmal erklärt
 
 // ---------- Linien bearbeiten ----------
 function sichern() { return JSON.stringify([G.linien, G.boote, G.frei]); }
@@ -498,17 +763,17 @@ function nachAenderung(li, alt) { // Boote auf den neuen Weg setzen
   netz(); leiste();
 }
 function bootWeg(s, l) {
-  const o = l.weg[s.i] ?? l.weg[0]; for (const a of s.ladung) if (zielArt(a) === G.orte[o].art) geliefert(a); else G.orte[o].wartet.push(a);
+  const o = l.weg[s.i] ?? l.weg[0]; for (const a of s.ladung) if (zielArt(a) === G.orte[o].art) abladen(a, G.orte[o]); else G.orte[o].wartet.push(a);
   G.boote.splice(G.boote.indexOf(s), 1); G.frei++;
 }
 function bootDazu(li) {
-  if (!G.frei) return sag('Kein U-Boot frei. Löse eine Strömung, um eins zu gewinnen.');
+  if (!G.frei) return sag('Kein U-Boot frei. Mach eine gestörte Strecke frei, um eins zu gewinnen.');
   const l = G.linien[li], n = G.boote.filter(s => s.linie === li).length;
   G.frei--; G.boote.push({ linie: li, i: n % 2 ? l.weg.length - 1 : 0, dir: n % 2 ? -1 : 1, t: 0, halt: .3, ladung: [] }); leiste();
 }
 // Eine gestörte Strecke bleibt, bis sie repariert ist. Sonst ließe sich die Störung einfach wegbauen
 const hatStoerung = l => !!G.strom && strecken(l).some(([a, b]) => paar(a, b) === paar(G.strom.a, G.strom.b));
-const stoerungBleibt = () => { sag('Diese Strecke ist gestört. Tipp auf das orange ?, danach kannst du sie umbauen.', 5); return false; };
+const stoerungBleibt = () => { sag('Diese Strecke ist gestört. Tipp auf das orange Zeichen, danach kannst du sie umbauen.', 5); return false; };
 function aendere(li, tu) { // führt eine Änderung aus, wenn die Tunnel reichen
   const l = G.linien[li], alt = { weg: [...l.weg], ring: l.ring }, vorher = tunnelBelegt(), gestoert = hatStoerung(l); tu(l);
   if (gestoert && !hatStoerung(l)) { l.weg = alt.weg; l.ring = alt.ring; netz(); return stoerungBleibt(); }
@@ -519,16 +784,34 @@ function aendere(li, tu) { // führt eine Änderung aus, wenn die Tunnel reichen
 
 // ---------- Fingerbedienung ----------
 let zug = null;
-const welt = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left - ox) / mass, y: (e.clientY - r.top - oy) / mass }; };
+// Querformat: flach = breiter als hoch und niedrig (Handy quer), gedreht = das Spiel dreht sich selbst, weil die App hochkant bleibt.
+// Gedreht liegt der obere Rand an der linken Handykante, Berührungen und Maße werden zurückgerechnet.
+let gedreht = false, flach = false;
+const zeiger = e => gedreht ? { x: innerHeight - e.clientY, y: e.clientX } : { x: e.clientX, y: e.clientY };
+const kasten = el => { const r = el.getBoundingClientRect(); return gedreht ? { left: innerHeight - r.bottom, right: innerHeight - r.top, top: r.left, bottom: r.right, width: r.height, height: r.width } : r; };
+function drehe() {
+  const da = !$('spiel').hidden, hoch = innerHeight > innerWidth, b = document.body; gedreht = da && hoch && lies('quer', false); const br = gedreht ? innerHeight : innerWidth, ho = gedreht ? innerWidth : innerHeight; flach = da && br > ho && ho < 520;
+  b.classList.toggle('flach', flach); b.classList.toggle('schmal', flach && br < 640); b.classList.toggle('gedreht', gedreht); b.style.width = gedreht ? br + 'px' : ''; b.style.height = gedreht ? ho + 'px' : ''; b.style.transform = gedreht ? `translateY(${innerHeight}px) rotate(-90deg)` : '';
+  $('quer').hidden = !(hoch && innerWidth < 700); $('quer').setAttribute('aria-pressed', gedreht); Object.assign(RAND, flach ? { oben: 50, unten: 8, links: 54 } : { oben: 82, unten: 46, links: 0 });
+}
+// Vollbild: Knöpfe erscheinen nur, wenn der Browser es erlaubt (auf dem iPhone nicht)
+const vollElement = () => document.fullscreenElement || document.webkitFullscreenElement, vollKnoepfe = document.querySelectorAll('[data-voll]'), wurzelSeite = document.documentElement;
+function zeigeVoll(geht) { document.body.classList.toggle('kannVoll', geht); for (const k of vollKnoepfe) { k.hidden = !geht; k.setAttribute('aria-pressed', !!vollElement()); } $('vollGross').lastChild.textContent = vollElement() ? 'Vollbild beenden' : 'Im Vollbild spielen'; }
+const oeffneVoll = wurzelSeite.requestFullscreen || wurzelSeite.webkitRequestFullscreen, schliesseVoll = document.exitFullscreen || document.webkitExitFullscreen;
+for (const k of vollKnoepfe) k.addEventListener('click', async () => { try { await (vollElement() ? schliesseVoll.call(document) : oeffneVoll.call(wurzelSeite, { navigationUI: 'hide' })); } catch { zeigeVoll(false); } });
+for (const n of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(n, () => { zeigeVoll(true); groesse(); });
+zeigeVoll(!!oeffneVoll && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled));
+$('quer').addEventListener('click', () => { merke('quer', !lies('quer', false)); $('menue').hidden = true; groesse(); netz(); });
+const welt = e => { const r = kasten(cv), z = zeiger(e); return { x: (z.x - r.left - ox) / mass, y: (z.y - r.top - oy) / mass }; };
 function ortBei(p, r) { let b = -1, d = r; G.orte.forEach((o, i) => { const q = abst(o, p); if (q < d) { d = q; b = i; } }); return b; }
 function streckeBei(p) {
   let best = null, d = 16 / mass; // die gewählte Linie hat bei Parallelstrecken Vorrang
   G.linien.forEach((l, li) => strecken(l).forEach(([a, b], k) => { for (let t = .1; t < .95; t += .05) { const q = abst(punkt(li, a, b, t), p) - (li === wahlLinie ? 5 / mass : 0); if (q < d) { d = q; best = { li, k }; } } }));
   return best;
 }
-const stromPunkt = () => { const a = G.orte[G.strom.a], b = G.orte[G.strom.b]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+const stromPunkt = () => mitteVon(G.strom.a, G.strom.b); // liegt immer auf der Strecke
 cv.addEventListener('pointerdown', e => {
-  if (!laeuft || zug) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch {}
+  if (!laeuft || zug) return; hell = false; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch {}
   $('menue').hidden = true;
   const p = welt(e), o = ortBei(p, 25 / mass);
   if (hand) { if (hand.gewaehlt) { const z = linieBei(p); z ? setzeBoot(z) : handLeer(); } return; }
@@ -604,17 +887,17 @@ document.addEventListener('gesturestart', e => e.preventDefault());
 // ---------- Vorrat: U-Boote mit dem Finger auf Linien setzen, umsetzen und zurücklegen ----------
 let hand = null; // { boot: fahrendes U-Boot oder null (aus dem Vorrat), id, x, y, weit, gewaehlt, ziel }
 function bootZeichen(typ, hoch, farbe = '#dfe9ea') {
-  const B = BOOTE[typ], l = B.l + 12, b = B.b * 2 + 6, k = hoch ? Math.min(34 / b, 74 / l, 1.25) : 1.25 * mass * gross * BOOTGROESSE;
+  const B = BOOTE[typ], l = B.l + 12, b = B.b * 2 + 6, k = hoch === 'vorrat' ? Math.min(24 / b, 46 / l) : hoch ? Math.min(34 / b, 74 / l, 1.25) : 1.25 * mass * gross * BOOTGROESSE; if (hoch === 'vorrat') hoch = false;
   return `<svg width="${(hoch ? b : l) * k}" height="${(hoch ? l : b) * k}" viewBox="${hoch ? `${-b / 2} ${-B.l / 2 - 2} ${b} ${l}` : `${-B.l / 2 - 10} ${-b / 2} ${l} ${b}`}" aria-hidden="true"><g ${hoch ? 'transform="rotate(-90)"' : ''} stroke="#07222e" stroke-width="2" stroke-linejoin="round"><path d="M${-B.l / 2 + 2} ${-B.b * .72}L${-B.l / 2 - 6} ${-B.b * .5}V${B.b * .5}L${-B.l / 2 + 2} ${B.b * .72}Z" fill="${farbe}"/><path d="${rumpf(B)}" fill="#fffaf0"/></g></svg>`;
 }
 function linieBei(p, r = 30) { // nächste Stelle auf einer Linie: { li, k, t }
   let best = null, d = r / mass; G.linien.forEach((l, li) => strecken(l).forEach(([a, b], k) => { for (let t = .04; t < .97; t += .04) { const q = abst(punkt(li, a, b, t), p); if (q < d) { d = q; best = { li, k, t }; } } })); return best;
 }
 function bootBei(p, r = 19) { let best = null, d = r / mass; for (const s of G.boote) { const l = lagen.get(s), q = l ? abst(l, p) : 1e9; if (q < d) { d = q; best = s; } } return best; }
-function greife(e, boot) { hand = { boot, id: e.pointerId, x: e.clientX, y: e.clientY, weit: false }; $('menue').hidden = true; }
+function greife(e, boot) { const z = zeiger(e); hand = { boot, id: e.pointerId, x: z.x, y: z.y, weit: false }; $('menue').hidden = true; }
 function zeigeHand(e) {
   const l = hand.boot && G.linien[hand.boot.linie] ? LINIEN[hand.boot.linie] : '#dfe9ea', farbe = hand.ziel ? LINIEN[hand.ziel.li] : l; if (hand.farbe !== farbe) { hand.farbe = farbe; $('hand').innerHTML = bootZeichen(K.boot, false, farbe); }
-  $('hand').hidden = false; const r = $('hand').getBoundingClientRect(); $('hand').style.transform = `translate(${e.clientX - r.width / 2}px,${e.clientY - r.height - 16}px)`; // über dem Finger, damit man es sieht
+  $('hand').hidden = false; const r = kasten($('hand')), z = zeiger(e); $('hand').style.transform = `translate(${z.x - r.width / 2}px,${z.y - r.height - 16}px)`; // über dem Finger, damit man es sieht
 }
 function handLeer() { hand = null; $('hand').hidden = true; $('hand').innerHTML = ''; $('vorrat').classList.remove('an'); leiste(); speichern(); }
 function setzeBoot(ziel) { // ziel: Stelle auf einer Linie oder 'vorrat'
@@ -624,39 +907,40 @@ function setzeBoot(ziel) { // ziel: Stelle auf einer Linie oder 'vorrat'
   if (!s) { if (!G.frei) return handLeer(); G.frei--; s = { linie: ziel.li, dir: 1, ladung: [] }; G.boote.push(s); }
   Object.assign(s, { i: ziel.k, dir: 1, t: ziel.t, halt: 0 }); lagen.delete(s); wahlLinie = ziel.li; merke('kenntVorrat', true); Klang.spiele('setzen'); netz(); handLeer();
 }
-const ueberVorrat = e => { const r = $('vorrat').getBoundingClientRect(); return e.clientX < r.right + 4 && e.clientY > r.top && e.clientY < r.bottom; };
+const ueberVorrat = e => { const r = kasten($('vorrat')), z = zeiger(e); return z.x < r.right + 4 && z.y > r.top && z.y < r.bottom; };
 $('vorrat').addEventListener('pointerdown', e => {
   if (!laeuft || zug) return; e.preventDefault(); if (hand && hand.gewaehlt) { const b = hand.boot; return b ? setzeBoot('vorrat') : handLeer(); }
   if (!G.frei) return sag('Kein U-Boot frei. Du kannst ein fahrendes U-Boot antippen und umsetzen.', 5); greife(e, null); $('vorrat').classList.add('an');
 });
-document.addEventListener('pointermove', e => { if (!hand || hand.id !== e.pointerId) return; if (Math.hypot(e.clientX - hand.x, e.clientY - hand.y) > 9) hand.weit = true; if (!hand.weit) return; hand.ziel = ueberVorrat(e) ? null : linieBei(welt(e)); $('vorrat').classList.toggle('an', ueberVorrat(e)); zeigeHand(e); });
+document.addEventListener('pointermove', e => { if (!hand || hand.id !== e.pointerId) return; const w = zeiger(e); if (Math.hypot(w.x - hand.x, w.y - hand.y) > 9) hand.weit = true; if (!hand.weit) return; hand.ziel = ueberVorrat(e) ? null : linieBei(welt(e)); $('vorrat').classList.toggle('an', ueberVorrat(e)); zeigeHand(e); });
 document.addEventListener('pointerup', e => {
   if (!hand || hand.id !== e.pointerId) return;
-  if (!hand.weit) { hand.id = null; hand.gewaehlt = true; $('vorrat').classList.add('an'); return sag(hand.boot ? 'Tipp auf eine andere Linie, um das U-Boot umzusetzen, oder links auf den Vorrat.' : 'Tipp jetzt auf eine Linie.', 5); }
+  if (!hand.weit) { hand.id = null; hand.gewaehlt = true; $('vorrat').classList.add('an'); return sag(hand.boot ? 'Tipp auf eine andere Linie, um das U-Boot umzusetzen, oder unten links auf den Vorrat.' : 'Tipp jetzt auf eine Linie.', 5); }
   if (ueberVorrat(e)) return setzeBoot('vorrat'); const z = linieBei(welt(e)); z ? setzeBoot(z) : handLeer();
 });
 document.addEventListener('pointercancel', e => { if (hand && hand.id === e.pointerId) handLeer(); });
 
 function leiste() {
   const frei = G.tunnel - tunnelBelegt();
-  $('mittel').textContent = `${Math.max(0, frei)} Tunnel`; const zeig = Math.min(G.frei, K.boot === 'winzling' ? 7 : K.boot === 'kutter' ? 5 : 3);
-  $('vorrat').innerHTML = `<div><b>${G.frei}</b>frei</div>` + bootZeichen(K.boot, true).repeat(zeig);
-  $('unten').innerHTML = G.linien.map((l, i) => { const n = G.boote.filter(s => s.linie === i).length;
-    return `<button data-l="${i}" class="${l.weg.length ? '' : 'frei'} ${i === wahlLinie ? 'an' : ''}" style="background:${LINIEN[i]};border-color:${LINIEN[i]}" aria-label="Linie ${i + 1}, ${n} U-Boote">${l.weg.length ? n : ''}</button>`; }).join('');
+  $('mittel').innerHTML = K.felsen.length ? `${Math.max(0, frei)} Tunnel` : ''; $('vorrat').classList.toggle('leer', !G.frei);
+  $('vorrat').innerHTML = bootZeichen(K.boot, 'vorrat') + `<b>${G.frei}</b>`;
+  $('linien').innerHTML = G.linien.map((l, i) => { const n = G.boote.filter(s => s.linie === i).length;
+    return `<button data-l="${i}" class="${l.weg.length ? '' : 'frei'} ${i === wahlLinie ? 'an' : ''}" aria-label="Linie ${i + 1}, ${n} U-Boote"><i style="background:${LINIEN[i]};border-color:${LINIEN[i]}"></i></button>`; }).join('');
 }
 $('unten').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.l, zu = !$('menue').hidden && i === wahlLinie; wahlLinie = i; leiste(); zu ? $('menue').hidden = true : menue();
+  const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.l, zu = !$('menue').hidden && i === wahlLinie; wahlLinie = i; hell = !zu && G.linien[i].weg.length > 1; leiste(); zu ? $('menue').hidden = true : menue();
 });
 let menueOrt = null;
 function menue(ort = null) { // ort: angetippter Ort, der aus der Linie genommen werden kann
   menueOrt = ort;
   const l = G.linien[wahlLinie];
   if (!l.weg.length) { $('menue').hidden = true; return sag('Diese Linie ist frei. Zieh von einem Ort zum nächsten.'); }
-  $('menue').innerHTML = `${ort === null ? '<button data-m="kurz">Kürzen</button>' : '<button data-m="raus">Ort raus</button>'}<button data-m="weg">Löschen</button>`;
+  $('menue').innerHTML = `${ort === null ? '<button data-m="kurz">Kürzen</button>' : '<button data-m="raus">Ort raus</button>'}${K.baender && l.ring ? '<button data-m="dreh">Umdrehen</button>' : ''}<button data-m="weg">Löschen</button>`;
   $('menue').hidden = false;
 }
 $('menue').addEventListener('click', e => {
   const m = e.target.dataset.m, li = wahlLinie; if (!m) return;
+  if (m === 'dreh') umdrehen(li);
   if (m === 'kurz') aendere(li, l => l.ring ? l.ring = false : l.weg.pop());
   if (m === 'raus') aendere(li, l => { l.weg = l.weg.filter(o => o !== menueOrt); if (l.weg.length < 3) l.ring = false; });
   if (m === 'weg') aendere(li, l => { l.weg = []; l.ring = false; });
@@ -665,12 +949,24 @@ $('menue').addEventListener('click', e => {
 
 // ---------- Hinweise ----------
 let hinweisZeit = 0;
-function sag(t, s = 3.5) { $('hinweis').textContent = t; $('hinweis').hidden = false; clearTimeout(hinweisZeit); hinweisZeit = setTimeout(() => { $('hinweis').hidden = true; tipps(); }, s * 1000); }
+// Rang: 0 = entfällt, wenn schon etwas dasteht. 1 = wartet, bis Platz ist. 2 = Antwort auf eine Berührung, kommt sofort. 3 = wichtig, geht vor
+let jetztDa = null, wartend = [];
+function sag(t, s = 3.5, rang = 2, extra = {}) {
+  const m = { t, s, rang, ...extra }; if (!jetztDa) return zeigeMeldung(m); if (jetztDa.t === t) return rang === 2 ? zeigeMeldung(m) : undefined;
+  if (rang === 2 || rang > jetztDa.rang) { if (jetztDa.rang === 3 || rang === 3 && jetztDa.rang === 1) wartend.unshift(jetztDa); return zeigeMeldung(m); }
+  if (rang && !wartend.some(x => x.t === t)) { wartend.push(m); wartend.sort((a, b) => b.rang - a.rang); wartend.length = Math.min(3, wartend.length); }
+}
+function zeigeMeldung(m) {
+  jetztDa = m; $('hinweis').textContent = m.t; $('hinweis').classList.toggle('gold', !!m.gold); $('hinweis').hidden = false; if (m.gold && !m.klang) { m.klang = true; Klang.spiele('lohn'); }
+  clearTimeout(hinweisZeit); hinweisZeit = setTimeout(naechsteMeldung, m.s * 1000);
+}
+function naechsteMeldung() { jetztDa = null; let m; while ((m = wartend.shift()) && m.gilt && !m.gilt()); if (m) return zeigeMeldung(m); $('hinweis').hidden = true; tipps(); }
+function leereMeldungen() { clearTimeout(hinweisZeit); jetztDa = null; wartend = []; $('hinweis').hidden = true; }
 function tipps() {
-  if (lies('kannEs', false) || !G) return;
+  if (lies('kannEs', false) || !G || jetztDa) return;
   const n = G.linien.reduce((m, l) => m + strecken(l).length, 0);
-  if (n === 0) { $('hinweis').textContent = 'Zieh mit dem Finger von einem Ort zum nächsten.'; $('hinweis').hidden = false; clearTimeout(hinweisZeit); }
-  else if (n === 1) { $('hinweis').textContent = 'Gut! Fass die Boje am Linienende an und zieh sie zum dritten Ort.'; $('hinweis').hidden = false; clearTimeout(hinweisZeit); }
+  if (n === 0) { $('hinweis').textContent = 'Zieh mit dem Finger von einem Ort zum nächsten.'; $('hinweis').classList.remove('gold'); $('hinweis').hidden = false; }
+  else if (n === 1) { $('hinweis').textContent = 'Gut! Fass die Boje am Linienende an und zieh sie zum dritten Ort.'; $('hinweis').classList.remove('gold'); $('hinweis').hidden = false; }
   else { merke('kannEs', true); sag('Die Formen neben den Orten sind Ladung. Jede will zu einem Ort mit derselben Form.', 8); }
 }
 
@@ -695,7 +991,7 @@ const LESEPAUSE = { falsch: 8, richtig: 3 };
 // „Tipp“ erscheint je Aufgabe nach einer zufälligen Zeit in Sekunden, ohne Ankündigung. Hier leicht zu ändern.
 const TIPPZEIT = { von: 30, bis: 60 };
 let pausenUhr = 0, tippUhr = 0;
-function lernblock(fuer) { // ohne Angabe: Strömung in Tiefgang. fuer = { id, alle, eine, fertig(geschafft) }: Aufgaben für ein anderes Spiel, eine = nur eine leichte vor dem Start
+function lernblock(fuer) { // ohne Angabe: gestörte Strecke in Tiefgang. fuer = { id, alle, eine, fertig(geschafft) }: Aufgaben für ein anderes Spiel, eine = nur eine leichte vor dem Start
   const nr = lies('block', 0), gesamt = lies('bloecke', nr), wieder = lies('wieder', []), eine = !!(fuer && fuer.eine), ziel = eine ? 1 : 3, faellig = !eine && wieder.find(w => w.ab <= gesamt && (!fuer || fuer.alle.includes(w.id))); // Themen mit Fehlern kommen später noch einmal
   const id = faellig ? faellig.id : fuer ? fuer.id : REIHE[nr % REIHE.length], th = THEMEN[id], koennen = lies('koennen', {}), stufeT = eine ? 1 : koennen[id] || 2; // 1 leicht, 2 normal, 3 schwer
   let richtig = 0, gestellt = 0, vorige = null; const hier = []; // vorige: letzte Aufgabe, wenn sie falsch war
@@ -808,12 +1104,12 @@ function lernblock(fuer) { // ohne Angabe: Strömung in Tiefgang. fuer = { id, a
     merke('wieder', [...wieder.filter(w => w.id !== id), ...(fehler ? [{ id, ab: gesamt + 4 }] : [])]); merke('bloecke', gesamt + 1); if (!faellig && !fuer) merke('block', nr + 1);
     if (fuer) return fuer.fertig(alle);
     G.strom = null; G.stromIn = Math.max(45, 68 - stufe() * 3); netz();
-    if (!alle) { sag('Die Strecke ist wieder frei. Beim nächsten Mal gibt es auch eine Belohnung.', 5); return speichern(); }
+    if (!alle) { sag('Die Strecke ist wieder frei. Beim nächsten Mal gibt es auch eine Belohnung.', 5, 1); return speichern(); }
     Klang.spiele('lohn');
-    const w = { boot: ['Ein weiteres U-Boot', () => { G.frei++; sag('Du hast ein weiteres U-Boot. Zieh es links aus dem Vorrat auf eine Linie.', 6); }] };
-    if (G.linien.length < 6) w.linie = ['Eine neue Linie', () => { G.linien.push({ weg: [], ring: false }); wahlLinie = G.linien.length - 1; sag('Du hast eine neue Linie. Zieh sie gleich von Ort zu Ort.', 5); }];
-    w.tunnel = ['Zwei Tunnel durch den Fels', () => { G.tunnel += 2; sag('Du hast zwei Tunnel mehr. Damit kommen Linien durch den Fels.', 5); }];
-    if (G.platz < 10) w.platz = ['Mehr Platz an allen Orten', () => { G.platz += 2; sag('An jedem Ort ist jetzt Platz für 2 Ladungen mehr.', 5); }];
+    const w = { boot: ['Ein weiteres U-Boot', () => { G.frei++; sag('Du hast ein weiteres U-Boot. Zieh es unten links aus dem Vorrat auf eine Linie.', 6, 1); }] };
+    if (G.linien.length < 6) w.linie = ['Eine neue Linie', () => { G.linien.push({ weg: [], ring: false }); wahlLinie = G.linien.length - 1; sag('Du hast eine neue Linie. Zieh sie gleich von Ort zu Ort.', 5, 1); }];
+    if (K.felsen.length) w.tunnel = ['Zwei Tunnel durch den Fels', () => { G.tunnel += 2; sag('Du hast zwei Tunnel mehr. Damit kommen Linien durch den Fels.', 5, 1); }];
+    if (G.platz < 10) w.platz = ['Mehr Platz an allen Orten', () => { G.platz += 2; sag('An jedem Ort ist jetzt Platz für 2 Ladungen mehr.', 5, 1); }];
     blatt(`<h2>Strecke frei!</h2><p class="klein">Such dir eine Belohnung aus.</p><div class="antw">${Object.keys(w).map(k => `<button data-a="${k}">${w[k][0]}</button>`).join('')}</div>`,
       Object.fromEntries(Object.entries(w).map(([k, v]) => [k, () => { v[1](); leiste(); speichern(); }])));
   };
@@ -821,10 +1117,14 @@ function lernblock(fuer) { // ohne Angabe: Strömung in Tiefgang. fuer = { id, a
 }
 
 // ---------- Zeichnen ----------
+function messe() { // die Welt ist etwas kleiner als der Bildschirm, damit ringsum Platz bleibt
+  drehe(); const r = kasten($('feld')); if (!r.width || !r.height) return; feldB = r.width; feldH = r.height;
+  const frei = feldH - RAND.oben - RAND.unten; const breit = feldB - RAND.links; basis = Math.min(breit / 430, frei / (flach ? 360 : 450)); HX = breit / basis / 2; HY = frei / basis / 2;
+}
 function groesse() { // Hintergrund einmal für den größten Ausschnitt malen
-  if (!G) return; const r = $('feld').getBoundingClientRect(), d = Math.min(r.width > 700 ? 1.5 : 2, devicePixelRatio || 1); if (!r.width || !r.height) return;
-  cv.width = r.width * d; cv.height = r.height * d; feldB = r.width; feldH = r.height; basis = Math.min(r.width / W, r.height / H); sicht = sichtZiel(); ausschnitt();
-  const max = Math.max(K.sicht[1], sicht), wb = r.width / basis * max, wh = r.height / basis * max, x0 = W / 2 - wb / 2, y0 = H / 2 - wh / 2;
+  if (!G) return; drehe(); const r = kasten($('feld')), d = Math.min(r.width > 700 ? 1.5 : 2, devicePixelRatio || 1); if (!r.width || !r.height) return;
+  cv.width = r.width * d; cv.height = r.height * d; feldB = r.width; feldH = r.height; messe(); sicht = sichtZiel(); ausschnitt();
+  const max = Math.max(K.sicht[1], sicht), wb = r.width / basis * max, wh = r.height / basis * max, x0 = W / 2 - (RAND.links + feldB) / 2 / basis * max, y0 = H / 2 - (RAND.oben + (feldH - RAND.oben - RAND.unten) / 2) / basis * max;
   grund = document.createElement('canvas'); grund.width = cv.width * max; grund.height = cv.height * max; grund.welt = [x0, y0, wb, wh];
   const g = grund.getContext('2d'), w = Math.ceil(r.width * max / 1.7), h = Math.ceil(r.height * max / 1.7), klein = document.createElement('canvas'); klein.width = w; klein.height = h;
   const kg = klein.getContext('2d'), bild = kg.createImageData(w, h), f = K.farben.map(c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16))), s = K.id.length * 1.7;
@@ -837,7 +1137,10 @@ function groesse() { // Hintergrund einmal für den größten Ausschnitt malen
   kg.putImageData(bild, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(klein, 0, 0, grund.width, grund.height);
   const m = grund.width / wb; g.setTransform(m, 0, 0, m, -x0 * m, -y0 * m); g.lineCap = g.lineJoin = 'round';
   let saat = K.id.length * 97; const wurf = (a, b) => { saat = (saat * 16807) % 2147483647; return a + saat / 2147483647 * (b - a); };
-  for (let i = 0; i < 60; i++) { const x = wurf(x0, x0 + wb), y = wurf(y0, y0 + wh); if (!imFels({ x, y }, 12)) { g.save(); g.translate(x, y); deko[K.id](g, wurf); g.restore(); } }
+  for (let i = 0; i < 60; i++) { const x = wurf(x0, x0 + wb), y = wurf(y0, y0 + wh); if (!imFels({ x, y }, 12)) { g.save(); g.translate(x, y); deko[K.deko || K.id](g, wurf); g.restore(); } }
+  for (const [pts, br] of K.baender || []) { // helle Bänder, die Pfeile darauf bewegen sich
+    for (const [b, c] of [[br * 2, 'rgba(190,255,245,.13)'], [br * 1.5, 'rgba(190,255,245,.12)']]) { g.beginPath(); pts.forEach(p => g.lineTo(p[0], p[1])); g.lineWidth = b; g.strokeStyle = c; g.stroke(); }
+  }
   for (const [pts, br] of K.felsen) {
     const zug = (dy, b, c) => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1] + dy) : g.moveTo(p[0], p[1] + dy)); g.lineWidth = b; g.strokeStyle = c; g.stroke(); };
     zug(6, br * 2 + 3, 'rgba(0,0,0,.32)'); zug(0, br * 2, K.fels); // Felsrücken aus einzelnen Brocken
@@ -850,6 +1153,10 @@ function groesse() { // Hintergrund einmal für den größten Ausschnitt malen
 }
 // Kleine, blasse Dinge am Meeresgrund. Bewusst unauffällig, damit die Orte vorne bleiben.
 const deko = {
+  meerstrom(g, w) { deko.bucht(g, w); },
+  watt(g, w) { g.globalAlpha = .35; g.strokeStyle = '#e8d6a6'; g.lineWidth = 1.4; const l = w(6, 13); for (const y of [0, 4, 8]) { g.beginPath(); g.moveTo(-l, y); g.quadraticCurveTo(-l / 2, y - 3, 0, y); g.quadraticCurveTo(l / 2, y + 3, l, y); g.stroke(); } },
+  werft(g, w) { g.globalAlpha = .32; if (w(0, 1) < .5) { g.fillStyle = '#c98a55'; g.save(); g.rotate(w(0, 3)); g.fillRect(-11, -2, 22, 4); g.fillRect(-11, -5, 4, 10); g.restore(); } else { g.strokeStyle = '#c98a55'; g.lineWidth = 2.5; for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse(i * 6 - 6, i % 2 * 3, 4, 2.6, 0, 0, 7); g.stroke(); } } },
+  finster(g, w) { g.globalAlpha = .5; g.fillStyle = '#0a1830'; const h = w(8, 18); g.beginPath(); g.moveTo(-8, 4); g.lineTo(-3, 4 - h); g.lineTo(2, -1); g.lineTo(6, 3 - h * .6); g.lineTo(11, 4); g.fill(); },
   bucht(g, w) { g.globalAlpha = .4; if (w(0, 1) < .5) { g.strokeStyle = '#3fae8c'; g.lineWidth = 2; for (let i = -2; i < 3; i++) { g.beginPath(); g.moveTo(i * 2.5, 0); g.quadraticCurveTo(i * 3 + 3, -6, i * 4, w(-15, -9)); g.stroke(); } } else for (let i = 0; i < 4; i++) { g.fillStyle = i % 2 ? '#d8c39a' : '#8fb5ac'; g.beginPath(); g.ellipse(w(-10, 10), w(-5, 5), w(2, 4.5), w(1.5, 3), 0, 0, 7); g.fill(); } },
   graben(g, w) { g.globalAlpha = .3; if (w(0, 1) < .6) { g.strokeStyle = '#a9c4ff'; g.lineWidth = 1.5; const l = w(12, 26); for (const y of [0, 5]) { g.beginPath(); g.moveTo(-l, y); g.quadraticCurveTo(0, y - 5, l, y); g.stroke(); } } else { g.fillStyle = '#0c1838'; g.beginPath(); g.moveTo(-11, 5); g.lineTo(-4, -8); g.lineTo(3, -3); g.lineTo(11, 5); g.fill(); } },
   eis(g, w) { const e = w(8, 19); g.globalAlpha = .42; g.fillStyle = '#17475e'; const form = d => { g.beginPath(); [[-1, .1], [-.4, -.6], [.5, -.5], [1, .2], [.3, .6], [-.6, .6]].forEach(([x, y]) => g.lineTo(x * e, y * e + d)); g.fill(); }; form(4); g.fillStyle = '#e4f4f8'; form(0); g.globalAlpha = .5; g.strokeStyle = '#7fb4c6'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(-e * .4, -e * .5); g.lineTo(0, 0); g.lineTo(e * .4, e * .5); g.stroke(); },
@@ -866,6 +1173,7 @@ function szene(art) {
   if (art === 'wrack') { g.strokeStyle = '#5e4027'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(-6, 8); g.lineTo(-15, -36); g.moveTo(-23, -21); g.lineTo(-3, -26); g.stroke(); f('rgba(240,230,200,.55)', [-22, -20], [-5, -24], [-6, -9], [-17, -12]); f('#8a5f38', [-38, -2], [-28, 4], [30, 8], [39, -5], [28, 23], [-26, 23]); f('#6b4728', [-33, 11], [33, 13], [28, 23], [-26, 23]); }
   if (art === 'station') { g.strokeStyle = '#33505a'; g.lineWidth = 4; g.beginPath(); for (const x of [-24, 24]) { g.moveTo(x, 10); g.lineTo(x * 1.25, 25); } g.moveTo(17, -14); g.lineTo(17, -34); g.stroke(); rund('#ff5a4a', 17, -36, 3); g.beginPath(); g.arc(0, 11, 31, Math.PI, 0); g.closePath(); g.fillStyle = '#c4d8d8'; g.fill(); f('#7f9ba0', [-35, 9], [35, 9], [31, 18], [-31, 18]); for (const x of [-24, 24]) rund('#ffe37a', x, 4, 3.4); }
   if (art === 'grotte') { [[-25, 20, 9, 33, '#8b67d6'], [24, 20, 10, 38, '#a585ec'], [-13, 21, 7, 24, '#c3a8ff'], [35, 21, 6, 20, '#8b67d6'], [12, 21, 7, 25, '#7650c4']].forEach(([x, y, b, h, c]) => { f(c, [x - b, y], [x - b * .8, y - h * .65], [x, y - h], [x + b * .8, y - h * .65], [x + b, y]); f('rgba(255,255,255,.3)', [x - b, y], [x - b * .8, y - h * .65], [x, y - h], [x - b * .1, y]); }); }
+  if (art === 'muschel') { f('#4c5f63', [-40, 24], [-40, -8], [-24, -20], [-24, -8], [-8, -20], [-8, -8], [8, -20], [8, -8], [40, -8], [40, 24]); f('#c98a55', [22, -8], [22, -36], [32, -36], [32, -8]); for (const x of [-28, 26]) f('#ffd75e', [x - 5, 6], [x + 5, 6], [x + 5, 15], [x - 5, 15]); }
   ganz.width = ganz.height = 220; const z = ganz.getContext('2d'); z.globalAlpha = .5; z.drawImage(c, 0, 0); return szenen[art] = ganz; // blass, das Zeichen zählt
 }
 function endstueck(farbe, o, p, an, ring) { // kurze Leine mit Boje, der weiße Querstreifen zeigt: hier anfassen
@@ -878,11 +1186,11 @@ function anzahl(n, x, y, h) { cx.fillStyle = '#07222e'; cx.font = `700 ${h}px "B
 // Wartende Ladung: Jeder Ort bekommt eine Tafel an der Seite, an der am meisten Platz ist
 let tafeln = [], tafelZeit = 0;
 function ordne() {
-  const alt = tafeln, br = feldB / mass / 2, ho = feldH / mass / 2, r = 18 * gross, st = 16.5 * gross; tafeln = [];
+  const alt = tafeln, br = (feldB - RAND.links) / mass / 2, ho = (feldH - RAND.oben - RAND.unten) / mass / 2, st = 16.5 * gross; let r = 18 * gross; tafeln = [];
   const schnitt = (a, b) => Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]));
   const belegt = [...G.orte.map(o => [o.x - r, o.y - r, 2 * r, 2 * r]), ...griffe.map(g => { const p = griffOrt(g), k = 9 * gross; return [p.x - k, p.y - k, 2 * k, 2 * k]; })]; if (G.strom) { const p = stromPunkt(); belegt.push([p.x - 20, p.y - 20, 40, 40]); }
   G.orte.forEach((o, i) => {
-    if (!o.wartet.length) return; const gold = o.wartet.filter(sonder), rest = o.wartet.filter(a => !sonder(a)), teile = gold.length ? [{ a: zielArt(gold[0]), n: gold.length, gold: true }] : [];
+    if (!o.wartet.length) return; r = (o.art === 'muschel' ? 28 : 18) * gross; const gold = o.wartet.filter(sonder), rest = o.wartet.filter(a => !sonder(a)), teile = gold.length ? [{ a: zielArt(gold[0]), n: gold.length, gold: true }] : [];
     if (rest.length > 6) for (const a of new Set(rest)) teile.push({ a, n: rest.filter(x => x === a).length }); else teile.push(...rest.map(a => ({ a, n: 1 }))); // ab 7 Form und Anzahl
     const summe = teile.reduce((n, t) => n + (t.n > 1 ? 2 : 1), 0), breit = Math.max(...teile.map(t => t.n > 1 ? 2 : 1));
     let best = null; for (const sp of new Set([Math.min(6, summe), Math.min(4, summe), Math.min(3, summe), breit].filter(n => n >= breit))) {
@@ -891,21 +1199,22 @@ function ordne() {
       [[r, -h / 2], [-r - b, -h / 2], [-b / 2, r], [-b / 2, -r - h], [r * .75, r * .6], [-r * .75 - b, r * .6], [r * .75, -r * .6 - h], [-r * .75 - b, -r * .6 - h]].forEach(([dx, dy], lage) => {
         const k = [o.x + dx, o.y + dy, b, h], drin = schnitt(k, [W / 2 - br, H / 2 - ho, 2 * br, 2 * ho]);
         const minus = (b * h - drin) * 3 + belegt.reduce((s, q) => s + schnitt(k, q), 0) + lage * 3 + y * 9 - (alt[i] && alt[i].lage === lage && alt[i].sp === sp ? 60 : 0);
-        if (!best || minus < best.minus) best = { minus, k, lage, sp, felder, st, voll: rest.length > G.platz };
+        if (!best || minus < best.minus) best = { minus, k, lage, sp, felder, st, voll: rest.length > platzVon(o) };
       });
     }
     tafeln[i] = best; belegt.push(best.k);
   });
 }
-function ausschnitt() { mass = basis / sicht; gross = Math.max(1, sicht) ** .9; ox = feldB / 2 - W / 2 * mass; oy = feldH / 2 - H / 2 * mass; }
+function ausschnitt() { mass = basis / sicht; gross = GROESSE * Math.max(1, sicht) ** .9; ox = (RAND.links + feldB) / 2 - W / 2 * mass; oy = RAND.oben + (feldH - RAND.oben - RAND.unten) / 2 - H / 2 * mass; }
 function zeichen(art, x, y, r, farbe) { cx.save(); cx.translate(x, y); cx.scale(r, r); cx.fillStyle = farbe; cx.fill(P[art]); cx.restore(); }
 function boot(typ, x, y, w, farbe, last, phase = .5) {
-  const { l, b, platz, mitte } = BOOTE[typ], dunkel = '#07222e'; cx.save(); cx.translate(x, y); cx.rotate(w); cx.scale(gross * BOOTGROESSE, gross * BOOTGROESSE);
+  const { l, b, platz, mitte, kammern } = BOOTE[typ], dunkel = '#07222e'; if (kammern) { const m = last.filter(a => a === 'muschel'), x = last.filter(a => a !== 'muschel'); last = [m[0], m[1], x[0], x[1], m[2], m[3], x[2], x[3]]; } cx.save(); cx.translate(x, y); cx.rotate(w); cx.scale(gross * BOOTGROESSE, gross * BOOTGROESSE);
   cx.fillStyle = 'rgba(255,244,190,.16)'; cx.beginPath(); cx.moveTo(l / 2 - 2, -2); cx.lineTo(l / 2 + 20, -11); cx.lineTo(l / 2 + 20, 11); cx.lineTo(l / 2 - 2, 2); cx.fill(); // Scheinwerfer
   const heck = -l / 2 - 7.5; cx.fillStyle = '#dfe9ea'; cx.strokeStyle = dunkel; cx.lineWidth = 1.2; // Schraube, von der Seite gesehen: Blätter werden beim Drehen lang und kurz
   for (const p of [phase, phase + Math.PI / 2]) { const h = b * .85 * Math.abs(Math.cos(p)); if (h > .8) { cx.beginPath(); cx.ellipse(heck, 0, 2.1, h, 0, 0, 7); cx.fill(); cx.stroke(); } }
   cx.fillStyle = farbe; cx.lineWidth = 1.8; cx.beginPath(); cx.moveTo(-l / 2 + 2, -b * .72); cx.lineTo(-l / 2 - 5.5, -b * .5); cx.lineTo(-l / 2 - 5.5, b * .5); cx.lineTo(-l / 2 + 2, b * .72); cx.closePath(); cx.fill(); cx.stroke(); // Heck in Linienfarbe
   cx.fillStyle = '#fffaf0'; cx.fill(RUMPF[typ]); cx.lineWidth = 2; cx.stroke(RUMPF[typ]);
+  if (kammern) { cx.fillStyle = '#d5dcdd'; cx.fillRect(1, -b + 1.5, l / 2 - 3.5, b * 2 - 3); cx.beginPath(); cx.moveTo(0, -b); cx.lineTo(0, b); cx.lineWidth = 2; cx.stroke(); }
   const setze = (px, py, tu) => { cx.save(); cx.translate(px, py); cx.rotate(-w); tu(); cx.restore(); }; // Zeichen bleiben aufrecht
   if (!platz) { // Riese: Form und Anzahl
     const kopf = Math.cos(w) < 0 ? -1 : 1, arten = [...new Set(last.map(zielArt))], n = arten.length, eng = n > 3, gold = last.some(sonder);
@@ -933,32 +1242,70 @@ function ruheHof() {
   if (hofArt === K.id) return hof; hofArt = K.id; hof = document.createElement('canvas'); hof.width = hof.height = 128; const g = hof.getContext('2d'), v = g.createRadialGradient(64, 64, 12, 64, 64, 64);
   v.addColorStop(0, K.farben[3] + 'e0'); v.addColorStop(.6, K.farben[3] + 'a0'); v.addColorStop(1, K.farben[3] + '00'); g.fillStyle = v; g.fillRect(0, 0, 128, 128); return hof;
 }
+let ebbeSicht = 0, nacht = null;
+function maleGrund(jetzt) { // Pfeile der Strömung, Sandbänke, Dunkelheit
+  if (K.baender) for (const [pts, r] of K.baender) { // Pfeile wandern mit dem Strom
+    const l = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1])), ganz = l.reduce((a, b) => a + b); cx.lineWidth = 3.4; cx.lineCap = cx.lineJoin = 'round'; cx.strokeStyle = 'rgba(225,255,250,.55)';
+    for (let w = ruhig ? 20 : jetzt / 1000 * 38 % 46; w < ganz; w += 46) { let i = 0, d = w; while (d > l[i] && i < l.length - 1) d -= l[i++]; const [x, y] = pts[i], ux = (pts[i + 1][0] - x) / l[i], uy = (pts[i + 1][1] - y) / l[i], px = x + ux * d, py = y + uy * d;
+      cx.beginPath(); for (const v of [-11, 11]) { cx.moveTo(px - ux * 7 - uy * v, py - uy * 7 + ux * v); cx.lineTo(px, py); } cx.stroke(); }
+  }
+  if (K.baenke) {
+    ebbeSicht += ((G.ebbe ? 1 : 0) - ebbeSicht) * .05; const zieh = (b, c) => { cx.lineCap = cx.lineJoin = 'round'; for (const [pts, r] of K.baenke) { cx.beginPath(); pts.forEach(p => cx.lineTo(p[0], p[1])); cx.lineWidth = r * 2 * b; cx.strokeStyle = c; cx.stroke(); } };
+    zieh(1.12, `rgba(236,214,160,${.16 + ebbeSicht * .3})`); zieh(1, `rgba(232,207,150,${.24 + ebbeSicht * .7})`); zieh(.6, `rgba(248,232,190,${.12 + ebbeSicht * .7})`);
+  }
+  if (K.dunkel) { // kleine Dunkelkarte mit Lichtlöchern, wird vergrößert darübergelegt
+    if (!nacht) nacht = document.createElement('canvas'); const b = Math.ceil(feldB / 4), h = Math.ceil(feldH / 4), m = mass / 4; if (nacht.width !== b || nacht.height !== h) { nacht.width = b; nacht.height = h; }
+    const g = nacht.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, b, h); g.fillStyle = 'rgba(2,6,18,.8)'; g.fillRect(0, 0, b, h); g.globalCompositeOperation = 'destination-out'; g.setTransform(m, 0, 0, m, ox / 4, oy / 4);
+    const licht = (x, y, r, s) => { const v = g.createRadialGradient(x, y, r * .25, x, y, r); v.addColorStop(0, `rgba(0,0,0,${s})`); v.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = v; g.fillRect(x - r, y - r, r * 2, r * 2); };
+    for (const o of G.orte) if (!o.dunkel) licht(o.x, o.y, 78 * gross, .95); for (const s of G.boote) { const q = lagen.get(s); if (q) licht(q.x + Math.cos(q.w) * 22, q.y + Math.sin(q.w) * 22, 58 * gross, .8); }
+    g.lineCap = 'round'; G.linien.forEach((l, li) => strecken(l).forEach(([a, c]) => { for (const [w, s] of [[46, .25], [24, .35]]) { g.beginPath(); for (const p of bahnen[li + ':' + paar(a, c)] || []) g.lineTo(p.x, p.y); g.lineWidth = w; g.strokeStyle = `rgba(0,0,0,${s})`; g.stroke(); } }));
+    cx.drawImage(nacht, -ox / mass, -oy / mass, feldB / mass, feldH / mass);
+    for (let i = 0; i < 16; i++) { const x = W / 2 + Math.sin(i * 12.99) * 250, y = H / 2 + Math.sin(i * 78.2) * 300, p = ruhig ? .4 : .3 + Math.sin(jetzt / 900 + i * 2) * .25; cx.fillStyle = `rgba(120,240,230,${p})`; cx.beginPath(); cx.arc(x, y, 1.8, 0, 7); cx.fill(); }
+  }
+}
 function male(jetzt) {
   const d = +cv.dataset.d, ziel = sichtZiel(); if (Math.abs(ziel - sicht) > .001) { sicht += (ziel - sicht) * .04; ausschnitt(); }
   cx.setTransform(d * mass, 0, 0, d * mass, ox * d, oy * d); cx.drawImage(grund, ...grund.welt);
-  for (const o of G.orte) cx.drawImage(ruheHof(), o.x - 62 * gross, o.y - 62 * gross, 124 * gross, 124 * gross);
-  for (const o of G.orte) { const g = 100 * gross * Math.min(1, .3 + o.alter * 1.6); cx.drawImage(szene(o.art), o.x - g / 2, o.y - g / 2, g, g); }
+  maleGrund(jetzt);
+  for (const o of G.orte) if (!o.dunkel) cx.drawImage(ruheHof(), o.x - 62 * gross, o.y - 62 * gross, 124 * gross, 124 * gross);
+  for (const o of G.orte) if (!o.dunkel) { const g = (o.art === 'muschel' ? 122 : 100) * gross * Math.min(1, .3 + o.alter * 1.6); cx.drawImage(szene(o.art), o.x - g / 2, o.y - g / 2, g, g); }
   cx.lineCap = cx.lineJoin = 'round';
-  const bahn = (li, a, b) => { cx.beginPath(); for (let t = 0; t <= 1.001; t += .0625) { const p = punkt(li, a, b, t); cx.lineTo(p.x, p.y); } };
+  const bahn = (li, a, b) => { cx.beginPath(); for (const p of bahnen[li + ':' + paar(a, b)] || [G.orte[a], G.orte[b]]) cx.lineTo(p.x, p.y); };
   const gezogen = (li, i) => zug && zug.li === li && zug.einfuegen === i && zug.drin === undefined;
-  G.linien.forEach((l, li) => strecken(l).forEach(([a, b]) => { bahn(li, a, b); cx.lineWidth = 8.5 * gross; cx.strokeStyle = 'rgba(4,20,28,.5)'; cx.stroke(); }));
+  G.linien.forEach((l, li) => strecken(l).forEach(([a, b]) => { bahn(li, a, b); cx.lineWidth = 8.5 * gross; cx.strokeStyle = `rgba(4,20,28,${blass(li) ? .15 : .5})`; cx.stroke(); }));
   if (hand) G.linien.forEach((l, li) => { if (hand.gewaehlt || hand.ziel && hand.ziel.li === li) strecken(l).forEach(([a, b]) => { bahn(li, a, b); cx.lineWidth = 12 * gross; cx.strokeStyle = '#fff'; cx.globalAlpha = hand.gewaehlt ? .5 : .85; cx.stroke(); cx.globalAlpha = 1; }); }); // hier kann das U-Boot hin
   G.linien.forEach((l, li) => strecken(l).forEach(([a, b], i) => {
-    bahn(li, a, b); cx.lineWidth = 5 * gross; cx.strokeStyle = LINIEN[li]; cx.globalAlpha = gezogen(li, i) ? .3 : 1; cx.setLineDash(gesperrt(a, b) ? [2, 11] : []); cx.stroke(); cx.setLineDash([]); cx.globalAlpha = 1;
-    for (const t of felsKanten(a, b)) { const p = punkt(li, a, b, a < b ? t : 1 - t); cx.beginPath(); cx.arc(p.x, p.y, 5.2 * gross, 0, 7); cx.fillStyle = '#07222e'; cx.fill(); cx.lineWidth = 2.2 * gross; cx.strokeStyle = LINIEN[li]; cx.stroke(); } // Tunnelportale
+    bahn(li, a, b); cx.lineWidth = 5 * gross; cx.strokeStyle = LINIEN[li]; cx.globalAlpha = gezogen(li, i) ? .3 : blass(li) ? .22 : 1; if (K.baenke && !G.ebbe && G.rest <= 3 && ueberBank(a, b)) cx.globalAlpha = ruhig ? .6 : .55 + Math.sin(jetzt / 130) * .4; cx.setLineDash(gesperrt(a, b) ? [2, 11] : []); cx.stroke(); cx.setLineDash([]); cx.globalAlpha = 1;
+    if (!blass(li)) for (const t of felsKanten(a, b)) { const p = punkt(li, a, b, a < b ? t : 1 - t); cx.beginPath(); cx.arc(p.x, p.y, 5.2 * gross, 0, 7); cx.fillStyle = '#07222e'; cx.fill(); cx.lineWidth = 2.2 * gross; cx.strokeStyle = LINIEN[li]; cx.stroke(); } // Tunnelportale
   }));
+  if (K.baender) G.linien.forEach((l, li) => { if (l.ring) strecken(l).forEach(([a, b]) => { // Fahrtrichtung der Ringe
+    if ((l.dreh || 1) < 0) [a, b] = [b, a]; const p = punkt(li, a, b, .5), q = punkt(li, a, b, .56); cx.save(); cx.translate(p.x, p.y); cx.rotate(Math.atan2(q.y - p.y, q.x - p.x)); cx.scale(gross, gross); cx.beginPath(); cx.moveTo(-6, -8); cx.lineTo(8, 0); cx.lineTo(-6, 8); cx.closePath(); cx.fillStyle = LINIEN[li]; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = '#07222e'; cx.stroke(); cx.restore(); }); });
   for (const g of griffe) if (!(zug && zug.griff && zug.weit && zug.li === g.li && (zug.seite === g.seite || g.seite === 'ring'))) endstueck(LINIEN[g.li], G.orte[g.o], griffOrt(g), g.li === wahlLinie, g.seite === 'ring');
   if (!tafelZeit--) { tafelZeit = 12; ordne(); }
   if (zug && !zug.nurTipp) {
     const l = G.linien[zug.li], von = zug.einfuegen !== undefined ? (zug.drin === undefined ? strecken(l)[zug.einfuegen] : null) : [zug.seite === 'hinten' ? l.weg[l.weg.length - 1] : l.weg[0]];
-    if (von && !l.ring || zug.einfuegen !== undefined) for (const o of von || []) { cx.beginPath(); cx.moveTo(G.orte[o].x, G.orte[o].y); cx.lineTo(zug.p.x, zug.p.y); cx.lineWidth = 5 * gross; cx.strokeStyle = LINIEN[zug.li]; cx.stroke(); }
+    if (von && !l.ring || zug.einfuegen !== undefined) for (const o of von || []) { cx.beginPath(); for (const q of runden(ecken(G.orte[o], zug.p, 0))) cx.lineTo(q.x, q.y); cx.lineWidth = 5 * gross; cx.strokeStyle = LINIEN[zug.li]; cx.stroke(); }
     if (zug.weit && zug.einfuegen === undefined && !l.ring && von[0] !== undefined) endstueck(LINIEN[zug.li], G.orte[von[0]], zug.p, true, false);
   }
+  for (const s of G.boote) { // U-Boote fahren in die Orte hinein und auf der anderen Seite weiter
+    const l = G.linien[s.linie]; if (l.weg.length < 2) continue; let j = naechster(l, s.i, s.dir); if (j === null) j = naechster(l, s.i, -s.dir);
+    const a = l.weg[s.i], b = l.weg[j], t = s.halt > 0 ? 0 : Math.min(1, s.t), p = punkt(s.linie, a, b, t), v = punkt(s.linie, a, b, Math.max(0, t - .03)), q = punkt(s.linie, a, b, Math.min(1, t + .03));
+    let w = Math.atan2(q.y - v.y, q.x - v.x), n = p; const z = lagen.get(s);
+    if (z && abst(z, p) < 60 * gross) { n = { x: z.x + (p.x - z.x) * .5, y: z.y + (p.y - z.y) * .5 }; w = z.w + Math.atan2(Math.sin(w - z.w), Math.cos(w - z.w)) * .2; } // weich einlenken
+    const faehrt = s.halt <= 0 && laeuft && !pausiert && $('blatt').hidden && !ruhig, phase = (z ? z.phase : .5) + (faehrt ? .16 : 0); // Schraube dreht nur in Fahrt
+    lagen.set(s, { x: n.x, y: n.y, w, phase }); cx.globalAlpha = hand && hand.boot === s && hand.weit ? .3 : blass(s.linie) ? .3 : 1; if (hand && hand.boot === s && !hand.weit) { cx.beginPath(); cx.arc(n.x, n.y, 25 * gross, 0, 7); cx.fillStyle = 'rgba(255,255,255,.55)'; cx.fill(); } boot(K.boot, n.x, n.y, w, LINIEN[s.linie], s.ladung, phase); cx.globalAlpha = 1;
+  }
   for (const o of G.orte) {
-    const r = 16 * gross * Math.min(1, .3 + o.alter * 1.6);
+    if (o.dunkel) { // unbekannter Ort: schwaches Leuchten
+      const h = ruhig ? .5 : .5 + Math.sin(jetzt / 500 + o.x) * .3, v = cx.createRadialGradient(o.x, o.y, 2, o.x, o.y, 30 * gross); v.addColorStop(0, `rgba(150,215,255,${.35 + h * .35})`); v.addColorStop(1, 'rgba(150,215,255,0)');
+      cx.fillStyle = v; cx.beginPath(); cx.arc(o.x, o.y, 30 * gross, 0, 7); cx.fill(); cx.beginPath(); cx.arc(o.x, o.y, 14 * gross, 0, 7); cx.fillStyle = '#0b1c33'; cx.fill(); cx.setLineDash([5, 4]); cx.lineWidth = 2.4 * gross; cx.strokeStyle = '#a9dcff'; cx.stroke(); cx.setLineDash([]);
+      cx.fillStyle = '#d6efff'; for (const x of [-5.5, 0, 5.5]) { cx.beginPath(); cx.arc(o.x + x * gross, o.y, 1.7 * gross, 0, 7); cx.fill(); } continue;
+    }
+    const r = (o.art === 'muschel' ? 20 : 16) * gross * Math.min(1, .3 + o.alter * 1.6);
+    if (o.art === 'muschel') { cx.save(); cx.translate(o.x, o.y); if (!ruhig) cx.rotate(G.zeit * .5); cx.fillStyle = '#c98a55'; cx.strokeStyle = '#07222e'; cx.lineWidth = 2 * gross; for (let i = 0; i < 8; i++) { cx.rotate(Math.PI / 4); cx.beginPath(); cx.rect(-4.5 * gross, -r - 6.5 * gross, 9 * gross, 9 * gross); cx.fill(); cx.stroke(); } cx.restore(); }
     cx.beginPath(); cx.arc(o.x, o.y + 2.5, r, 0, 7); cx.fillStyle = 'rgba(4,20,28,.45)'; cx.fill();
     cx.beginPath(); cx.arc(o.x, o.y, r, 0, 7); cx.fillStyle = '#fffaf0'; cx.fill(); cx.lineWidth = 2.6 * gross; cx.strokeStyle = '#07222e'; cx.stroke(); marke(o.art, o.x, o.y, r * .6);
-    if (o.voll > 0) { cx.beginPath(); cx.arc(o.x, o.y, 20.5 * gross, -Math.PI / 2, -Math.PI / 2 + o.voll * Math.PI * 2); cx.lineWidth = 5; cx.strokeStyle = '#ff3b2f'; cx.stroke(); }
+    if (o.voll > 0) { cx.beginPath(); cx.arc(o.x, o.y, (o.art === 'muschel' ? 25 : 20.5) * gross, -Math.PI / 2, -Math.PI / 2 + o.voll * Math.PI * 2); cx.lineWidth = 5; cx.strokeStyle = '#ff3b2f'; cx.stroke(); }
   }
   tafeln.forEach(q => { // Ladetafeln, deckend, damit sich nie zwei Ladungen vermischen
     if (!q) return; const [x, y, b, h] = q.k, st = q.st; cx.beginPath(); cx.moveTo(x + 7, y); cx.arcTo(x + b, y, x + b, y + h, 7); cx.arcTo(x + b, y + h, x, y + h, 7); cx.arcTo(x, y + h, x, y, 7); cx.arcTo(x, y, x + b, y, 7); cx.closePath(); cx.fillStyle = '#fffaf0'; cx.fill(); cx.lineWidth = (q.voll ? 3 : 1.6) * gross; cx.strokeStyle = q.voll ? '#e03131' : '#07222e'; cx.stroke(); // roter Rand: überfüllt
@@ -968,18 +1315,11 @@ function male(jetzt) {
       marke(f.a, px, py, 6.5 * gross); if (f.n > 1) anzahl(f.n, px + st * .55, py, 14.5 * gross);
     }
   });
-  for (const s of G.boote) { // U-Boote fahren in die Orte hinein und auf der anderen Seite weiter
-    const l = G.linien[s.linie]; if (l.weg.length < 2) continue; let j = naechster(l, s.i, s.dir); if (j === null) j = naechster(l, s.i, -s.dir);
-    const a = l.weg[s.i], b = l.weg[j], t = s.halt > 0 ? 0 : Math.min(1, s.t), p = punkt(s.linie, a, b, t), v = punkt(s.linie, a, b, Math.max(0, t - .03)), q = punkt(s.linie, a, b, Math.min(1, t + .03));
-    let w = Math.atan2(q.y - v.y, q.x - v.x), n = p; const z = lagen.get(s);
-    if (z && abst(z, p) < 60 * gross) { n = { x: z.x + (p.x - z.x) * .5, y: z.y + (p.y - z.y) * .5 }; w = z.w + Math.atan2(Math.sin(w - z.w), Math.cos(w - z.w)) * .2; } // weich einlenken
-    const faehrt = s.halt <= 0 && laeuft && !pausiert && $('blatt').hidden && !ruhig, phase = (z ? z.phase : .5) + (faehrt ? .16 : 0); // Schraube dreht nur in Fahrt
-    lagen.set(s, { x: n.x, y: n.y, w, phase }); cx.globalAlpha = hand && hand.boot === s && hand.weit ? .3 : 1; if (hand && hand.boot === s && !hand.weit) { cx.beginPath(); cx.arc(n.x, n.y, 25 * gross, 0, 7); cx.fillStyle = 'rgba(255,255,255,.55)'; cx.fill(); } boot(K.boot, n.x, n.y, w, LINIEN[s.linie], s.ladung, phase); cx.globalAlpha = 1;
-  }
+  maleFehler();
   if (G.strom) {
     const p = stromPunkt(), puls = ruhig ? 0 : Math.sin(jetzt / 220) * 2;
     cx.strokeStyle = '#fff'; cx.lineWidth = 2.5; for (const r of [22, 28]) { cx.beginPath(); cx.arc(p.x, p.y, r + puls, jetzt / 500 * !ruhig, jetzt / 500 * !ruhig + 2.2); cx.stroke(); cx.beginPath(); cx.arc(p.x, p.y, r + puls, jetzt / 500 * !ruhig + 3.14, jetzt / 500 * !ruhig + 5.3); cx.stroke(); }
-    cx.beginPath(); cx.arc(p.x, p.y, 16, 0, 7); cx.fillStyle = '#ff6a3d'; cx.fill(); cx.fillStyle = '#07222e'; cx.font = '700 23px "Barlow Semi Condensed",sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('?', p.x, p.y + 1);
+    cx.beginPath(); cx.arc(p.x, p.y, 16, 0, 7); cx.fillStyle = '#ff6a3d'; cx.fill(); cx.fillStyle = '#07222e'; cx.font = '700 23px "Barlow Semi Condensed",sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('!', p.x, p.y + 1);
   }
 }
 let lagen = new WeakMap(); // geglättete Bildposition je U-Boot
@@ -992,24 +1332,25 @@ function takt(t) {
   if (!G || $('spiel').hidden || !grund) return;
   if (laeuft && !pausiert && $('blatt').hidden) for (let i = 0; i < (schnell ? 2 : 1) && laeuft; i++) schritt(dt);
   if (zug && zug.warte && performance.now() - zug.warte.seit > 280) loese();
-  Klang.leise(pausiert || !$('blatt').hidden || !laeuft); male(t); zeigeAuftrag(); if ($('punkte').textContent !== String(G.punkte)) { if (G.punkte > +$('punkte').textContent && !rekord()) Klang.spiele('liefern'); $('punkte').textContent = G.punkte; }
+  Klang.leise(pausiert || !$('blatt').hidden || !laeuft); male(t); zeigeAuftrag(); zeigeLage(); if ($('punkte').textContent !== String(G.punkte)) { rang(); if (G.punkte > +$('punkte').textContent) rekord(); $('punkte').textContent = G.punkte; }
   if (t - gespeichert > 5000) { gespeichert = t; speichern(); }
 }
 
 // ---------- Startseite ----------
 function bootBild(typ) { // dieselben U-Boote wie im Spiel, für die Kartenauswahl
-  const B = BOOTE[typ], { l, b, platz, mitte } = B, orte = typ === 'winzling' ? [[70, 45], [118, 91]] : [[96, 70]], k = { kutter: 2.1, pfeil: 1.75, riese: 1.75, winzling: 2.3 }[typ];
+  const B = BOOTE[typ], { l, b, platz, mitte } = B, orte = typ === 'winzling' ? [[70, 45], [118, 91]] : [[96, 70]], k = { kutter: 2.1, pfeil: 1.75, riese: 1.75, winzling: 2.3, laterne: 1.75 }[typ] || 1.95;
   const form = (a, x, y, r) => `<path d="${ORTE[a].d}" fill="${ORTE[a].farbe}" transform="translate(${x} ${y}) scale(${r})"/>`;
-  const inhalt = v => platz ? Array.from({ length: platz[0] * platz[1] }, (_, i) => { const x = ((platz[0] - 1) / 2 - i % platz[0]) * 11 + mitte, y = ((i / platz[0] | 0) - (platz[1] - 1) / 2) * 11; return i === 5 ? `<circle cx="${x}" cy="${y}" r="1.5" fill="#b9b6a8"/>` : form(ARTEN[(i + v) % 5], x, y, 4.4); }).join('')
+  const inhalt = v => platz ? Array.from({ length: platz[0] * platz[1] }, (_, i) => { const x = ((platz[0] - 1) / 2 - i % platz[0]) * 11 + mitte, y = ((i / platz[0] | 0) - (platz[1] - 1) / 2) * 11; return i === 5 ? `<circle cx="${x}" cy="${y}" r="1.5" fill="#b9b6a8"/>` : form(B.kammern && i % 4 < 2 ? 'muschel' : ARTEN[(i + v) % 5], x, y, 4.4); }).join('')
     : ARTEN.slice(0, 3).map((a, i) => form(a, (i - 1) * 18.5 - 4.4, 0, 4.9) + `<text x="${(i - 1) * 18.5 + 1.4}" y="4.1" font-size="11.5" font-weight="700" fill="#07222e">${[5, 3, 2][i]}</text>`).join('');
   return `<svg viewBox="0 18 170 104" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">${orte.map(([x, y], v) => `<g transform="translate(${x} ${y}) scale(${k})" stroke-linejoin="round"><ellipse cy="${b + 5}" rx="${l * .42}" ry="2.2" fill="#000" opacity=".25"/><ellipse class="schraube" cx="${-l / 2 - 7.5}" rx="2.1" ry="${b * .8}" fill="#dfe9ea" stroke="#07222e" stroke-width="1.2"/><path d="M${-l / 2 + 2} ${-b * .72}L${-l / 2 - 5.5} ${-b * .5}V${b * .5}L${-l / 2 + 2} ${b * .72}Z" fill="${LINIEN[v]}" stroke="#07222e" stroke-width="1.8"/><path d="${rumpf(B)}" fill="#fffaf0" stroke="#07222e" stroke-width="2"/>${inhalt(v)}</g>`).join('')}</svg>`;
 }
-const kartenName = id => KARTEN.find(k => k.id === id).name, istFrei = (k, best = lies('best', {})) => !k.frei || (best[k.frei[0]] || 0) >= k.frei[1];
+const kartenName = id => KARTEN.find(k => k.id === id).name, schluessel = k => ERFOLGE.find(e => e.oeffnet === k.id), istFrei = (k, best = lies('best', {})) => { const e = schluessel(k); return e ? !!hatErfolg()[e.id] : !k.frei || (best[k.frei[0]] || 0) >= k.frei[1]; };
 function startseite() {
-  speichern(); laeuft = false; Klang.musik(null); Klang.ruhe(); $('spiel').hidden = true; $('start').hidden = false; $('weiter').hidden = !lies('lauf', null); const best = lies('best', {});
-  $('karten').innerHTML = KARTEN.map(k => `<button class="karte${istFrei(k, best) ? '' : ' zu'}" data-k="${k.id}" style="background:${k.farben[2]}">${bootBild(k.boot)}<span><b>${k.name}</b>${istFrei(k, best) ? k.text : `Schaff ${k.frei[1]} Punkte in der Karte „${kartenName(k.frei[0])}“, dann geht es hier los.`}${best[k.id] ? `<i>Rekord: ${best[k.id]}</i>` : ''}</span></button>`).join('');
+  speichern(); laeuft = false; Klang.musik(null); Klang.ruhe(); $('spiel').hidden = true; $('start').hidden = false; drehe(); $('weiter').hidden = !lies('lauf', null); const best = lies('best', {}); $('erfolgKnopf').textContent = `Erfolge: ${Object.keys(hatErfolg()).length} von ${ERFOLGE.length}`;
+  $('karten').innerHTML = KARTEN.map(k => `<button class="karte${istFrei(k, best) ? '' : ' zu'}" data-k="${k.id}" style="background:${k.farben[2]}">${bootBild(k.boot)}<span><b>${k.name}</b>${istFrei(k, best) ? k.text : schluessel(k) ? `Schaff den Erfolg „${schluessel(k).name}“ in der Karte „${kartenName(schluessel(k).karte)}“, dann geht es hier los.` : `Schaff ${k.frei[1]} Punkte in der Karte „${kartenName(k.frei[0])}“, dann geht es hier los.`}${best[k.id] ? `<i>Rekord: ${best[k.id]}</i>` : ''}</span></button>`).join('');
 }
 $('karten').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = KARTEN.find(k => k.id === b.dataset.k);
+  if (!istFrei(k) && schluessel(k)) { const e = schluessel(k); return blatt(`<h2>${k.name} ist noch zu</h2><p class="klein">Dafür brauchst du den Erfolg „${e.name}“ in der Karte „${kartenName(e.karte)}“.</p><button class="haupt" data-a="zeig">Erfolg ansehen</button><button class="zweit" data-a="ok">Zurück</button>`, { ok() {}, zeig: () => erfolgBlatt(e) }); }
   if (!istFrei(k)) return blatt(`<h2>${k.name} ist noch zu</h2><p class="klein">Dafür brauchst du ${k.frei[1]} Punkte in der Karte „${kartenName(k.frei[0])}“. Dein Rekord dort: ${lies('best', {})[k.frei[0]] || 0}.</p><button class="haupt" data-a="ok">Alles klar</button>`, { ok() {} });
   if (lies('lauf', null)) return blatt('<h2>Neue Fahrt starten?</h2><p class="klein">Die angefangene Fahrt wird dabei gelöscht.</p><button class="haupt" data-a="neu">Neu starten</button><button class="zweit" data-a="nein">Abbrechen</button>', { neu: () => beginne(b.dataset.k), nein() {} });
   beginne(b.dataset.k); });
@@ -1020,9 +1361,9 @@ $('pause').addEventListener('click', () => { pausiert = !pausiert; knopf(); if (
 $('tempo').addEventListener('click', () => { schnell = !schnell; knopf(); });
 $('standKnopf').addEventListener('click', () => {
   const st = lies('stand', {}), z = Object.keys(THEMEN).filter(k => st[k]);
-  blatt(`<h2>Lernstand</h2><p class="klein">${z.length ? 'So viele Aufgaben waren beim ersten Versuch richtig.' : 'Noch keine Aufgaben gelöst. Sie kommen, wenn du neue Level freischaltest oder in Tiefgang eine Strömung löst.'}</p><div id="stand">${[...new Set(z.map(k => THEMEN[k].fach))].map(f => `<h3>${f}</h3>` + z.filter(k => THEMEN[k].fach === f).map(k => `<div><span>${THEMEN[k].name}</span><u style="--w:${st[k][0] / st[k][1] * 100}%"></u><span>${st[k][0]} / ${st[k][1]}</span></div>`).join('')).join('')}</div><button class="haupt" data-a="ok">Schließen</button>`, { ok() {} });
+  blatt(`<h2>Lernstand</h2><p class="klein">${z.length ? 'So viele Aufgaben waren beim ersten Versuch richtig.' : 'Noch keine Aufgaben gelöst. Sie kommen, wenn du neue Level freischaltest oder in Tiefgang eine gestörte Strecke frei machst.'}</p><div id="stand">${[...new Set(z.map(k => THEMEN[k].fach))].map(f => `<h3>${f}</h3>` + z.filter(k => THEMEN[k].fach === f).map(k => `<div><span>${THEMEN[k].name}</span><u style="--w:${st[k][0] / st[k][1] * 100}%"></u><span>${st[k][0]} / ${st[k][1]}</span></div>`).join('')).join('')}</div><button class="haupt" data-a="ok">Schließen</button>`, { ok() {} });
 });
-$('hilfeKnopf').addEventListener('click', () => blatt(`<h2>So geht’s</h2><p class="klein">Zieh Linien von Ort zu Ort. U-Boote fahren darauf hin und her.</p>
+$('hilfeKnopf').addEventListener('click', () => blatt(`<h2>So geht’s</h2><p class="klein">Zieh Linien von Ort zu Ort. U-Boote fahren darauf hin und her. Die besondere Regel einer Karte zeigt dir der Knopf „?“ unten links.</p>
   <div class="antw">${ARTEN.map(a => `<div style="display:flex;gap:12px;align-items:center"><svg width="34" height="34" viewBox="-1.9 -1.9 3.8 3.8"><circle r="1.7" fill="#fffaf0" stroke="#07222e" stroke-width=".26"/><path d="${ORTE[a].d}" fill="${ORTE[a].farbe}"/></svg>${ORTE[a].name}</div>`).join('')}</div>
   <p style="margin-top:12px">Ladung will zu einem Ort mit derselben Form und steigt unterwegs auch um. Wartet an einem Ort zu viel Ladung, füllt sich ein roter Ring. Ist er voll, endet die Fahrt.</p>
   <p style="margin-top:8px"><b>Aufträge:</b> In der gelben Zeile steht, was zu tun ist. Goldene Ladung gehört zum Auftrag und zählt nicht für die Überfüllung. Du hast so viel Zeit, wie du willst. Passt ein Auftrag nicht, tipp auf „Tauschen“. Jeder Auftrag bringt 10 Punkte, jeder dritte auch ein U-Boot.</p>
@@ -1034,7 +1375,7 @@ for (const art of ['pointerup', 'click']) document.addEventListener(art, () => {
 addEventListener('pagehide', speichern); new ResizeObserver(groesse).observe($('feld'));
 
 if (location.hash === '#test') LESEPAUSE.falsch = LESEPAUSE.richtig = .02;
-if (location.hash === '#test') window.TG = { LESEPAUSE, TIPPZEIT, blatt, get G() { return G; }, get K() { return K; }, KARTEN, beginne, schritt, aendere, bootDazu, netz, strecken, durchFels, tunnelBelegt, get laeuft() { return laeuft; }, get griffe() { return griffe.map(g => ({ ...g, ...(q => ({ x: q.x * mass + ox, y: q.y * mass + oy }))(griffOrt(g)) })); }, mitte: (li, a, b, t = .5) => { const q = punkt(li, a, b, t); return { x: q.x * mass + ox, y: q.y * mass + oy }; }, AUFTRAEGE, tafeln: () => tafeln, ordne, lage: i => lagen.get(G.boote[i]), fertigSicht() { sicht = sichtZiel(); ausschnitt(); }, stufe, punktAuf: i => ({ x: G.orte[i].x * mass + ox, y: G.orte[i].y * mass + oy }), lernblock, lage2: i => { const q = lagen.get(G.boote[i]); return { x: q.x * mass + ox, y: q.y * mass + oy }; }, lauf: v => { laeuft = v; } };
+if (location.hash === '#test') window.TG = { leiste, mitteAuf: (a, b) => { const p = mitteVon(a, b); return { x: p.x * mass + ox, y: p.y * mass + oy }; }, get bahnen() { return bahnen; }, get tafeln() { return tafeln; }, kruemmung, verlauf, sag, leereMeldungen, get meldung() { return jetztDa; }, get wartend() { return wartend; }, ERFOLGE, erfolgBlatt, jagdText, get dist() { return dist; }, erfolgListe, ueberBank, LESEPAUSE, TIPPZEIT, umdrehen, wende, imZug, faktor, blatt, get G() { return G; }, get K() { return K; }, KARTEN, beginne, schritt, aendere, bootDazu, netz, strecken, durchFels, tunnelBelegt, get laeuft() { return laeuft; }, get griffe() { return griffe.map(g => ({ ...g, ...(q => ({ x: q.x * mass + ox, y: q.y * mass + oy }))(griffOrt(g)) })); }, mitte: (li, a, b, t = .5) => { const q = punkt(li, a, b, t); return { x: q.x * mass + ox, y: q.y * mass + oy }; }, AUFTRAEGE, tafeln: () => tafeln, ordne, lage: i => lagen.get(G.boote[i]), fertigSicht() { sicht = sichtZiel(); ausschnitt(); }, stufe, punktAuf: i => ({ x: G.orte[i].x * mass + ox, y: G.orte[i].y * mass + oy }), lernblock, lage2: i => { const q = lagen.get(G.boote[i]); return { x: q.x * mass + ox, y: q.y * mass + oy }; }, lauf: v => { laeuft = v; } };
 startseite(); const hub = starteHub({ $, blatt, lies, merke, lernblock, startseite, bootBild, eins }); if (window.TG) window.TG.hub = hub; requestAnimationFrame(takt);
 }
 </script>

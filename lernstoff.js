@@ -5,8 +5,10 @@
 // tipp = nur der erste Schritt, nie die Lösung (Knopf vor der Antwort). trick = geschickter Weg, steht nach jeder Antwort.
 // typ (nur Deutsch): finden = Wörter antippen, sortieren, fehler = Fehler im Satz antippen, lesen = Text genau lesen. Aufbau der Fragen steht am jeweiligen Thema.
 // *Wort* in einer Frage wird hervorgehoben. Die richtige Antwort steht immer zuerst, gemischt wird im Spiel.
-const zufall = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-const eins = a => a[Math.floor(Math.random() * a.length)];
+// Beim gezielten Versuch (G.saat) sind Orte, Ladung und Aufträge bei jedem Mal gleich. Jeder Topf (o.z) hat seine eigene feste Zahlenfolge
+let topf = null; const wuerfel = () => topf ? ((topf.z = topf.z * 16807 % 2147483647) - 1) / 2147483646 : Math.random();
+const zufall = (a, b) => a + Math.floor(wuerfel() * (b - a + 1));
+const eins = a => a[Math.floor(wuerfel() * a.length)];
 function mische(a) { for (let i = a.length - 1; i > 0; i--) { const j = zufall(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const zahl = n => n.toLocaleString('de-DE');
 const WA = r => [r, ...mische(['Nomen', 'Verb', 'Adjektiv', 'Pronomen', 'Artikel', 'Präposition'].filter(x => x !== r)).slice(0, 3)];

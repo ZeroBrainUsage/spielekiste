@@ -192,7 +192,8 @@ function Krimi(w) {
     w.klang('richtig'); w.fest('', 'Wer war der Mörder?', () => frage()); frage();
   }
   return {
-    id: 'krimi', name: 'Fall gelöst', musik: 'krimi', anzahl: FAELLE.length, faecher: 'Deutsch', liste: i => FAELLE[i - 1].name,
+    id: 'krimi', name: 'Fall gelöst', musik: 'krimi', anzahl: FAELLE.length, tippNach: i => FAELLE[i - 1].raum.split(' ').length > 6 ? 8 : 5, // Minuten
+    faecher: 'Deutsch', liste: i => FAELLE[i - 1].name,
     text: 'Lies die Hinweise genau und finde heraus, wer der Mörder war.',
     themen: ['lesen', 'finden', 'lesen', 'fehler', 'lesen', 'sortieren', 'satzglieder', 'lesen', 'zeiten', 'wortarten', 'bausteine', 'satzarten'],
     hilfe: `<p>Finde heraus, wo jede Person stand. In jeder Reihe und in jeder Spalte steht genau eine.</p><p>Der Mörder war mit dem Opfer <b>allein in einem Raum</b>.</p><p><b>Neben</b> heißt direkt links, rechts, darüber oder darunter, und zwar im selben Raum. Schräg und durch die Wand zählt nicht. Auf Teppichen, Falltüren und in Pfützen kann man stehen, auf anderen Gegenständen nicht.</p><p>Tipp unten auf eine Person, dann steht ihr Hinweis da. Tipp danach auf ein Feld, um sie hinzustellen. Mit ✕ merkst du dir Felder, die nicht gehen.</p>`,
