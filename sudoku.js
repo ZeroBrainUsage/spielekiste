@@ -24,10 +24,26 @@ const Zahlen = {
     return best;
   }
 };
+// Zahlenschloss nach dem Lösen: vier zufällige Felder tragen Zeichen, am Schloss stehen dieselben Zeichen in anderer Reihenfolge.
+const ZEICHEN = [['Kreis', '#1f78c8', '<circle cx="50" cy="50" r="43"/>'], ['Dreieck', '#d4521d', '<path d="M50 5L95 91H5z"/>'], ['Quadrat', '#2b8a57', '<path d="M9 9h82v82H9z"/>'], ['Raute', '#8a3fc0', '<path d="M50 3l47 47-47 47L3 50z"/>']];
+const zeichenBild = i => `<svg viewBox="0 0 100 100" fill="#fff" stroke="${ZEICHEN[i][1]}" stroke-width="7" stroke-linejoin="round" aria-hidden="true">${ZEICHEN[i][2]}</svg>`;
 function Sudoku(w) {
   const { $, sag } = w; let n, S, z, an, notiz, nah, h, b, hell = [];
   const wert = c => S.raetsel[c] || z.werte[c], sichere = () => w.merkeLauf(z);
+  const mischeEcht = a => { a = [...a]; for (let i = a.length; i-- > 1;) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function schliesseAb() { // Felder und Reihenfolge sind jedes Mal zufällig, mindestens drei verschiedene Ziffern
+    let felder, folge; do felder = mischeEcht(S.loesung.map((_, c) => c)).slice(0, 4); while (new Set(felder.map(c => S.loesung[c])).size < 3); do folge = mischeEcht([0, 1, 2, 3]); while (folge.every((x, i) => x === i));
+    z.schloss = { felder, folge, ein: [] }; an = -1; hell = []; notiz = false; w.klang('richtig'); zeichne(); sichere(); schlossText();
+  }
+  const schlossText = () => w.fest('Gelöst! Such die vier Zeichen im Gitter und öffne das Schloss.');
+  function stelle(x) { // Ziffer am Schloss eintippen, ohne Begrenzung der Versuche
+    const q = z.schloss; if (x === 'weg') q.ein.pop(); else if (typeof x === 'number' && q.ein.length < 4) { q.ein.push(x); w.klang('setzen'); } else return;
+    if (q.ein.length < 4) { zeichne(); return sichere(); }
+    if (q.ein.every((v, i) => v === S.loesung[q.felder[q.folge[i]]])) return w.geschafft('Das Schloss ist offen.');
+    q.ein = []; zeichne(); sichere(); $('schloss').classList.add('falsch'); w.klang('falsch'); w.fest('Das war noch nicht der Code. Vergleich die Zeichen und probier es noch einmal.');
+  }
   function zeichne() {
+    $('sudoku').classList.toggle('imSchloss', !!z.schloss); if (z.schloss) return zeichneSchloss();
     const v = an >= 0 ? wert(an) : 0; let t = '';
     for (let c = 0; c < n * n; c++) {
       const x = wert(c), doppelt = x && nah[c].some(o => wert(o) === x), s = c % n, y = c / n | 0;
@@ -36,7 +52,12 @@ function Sudoku(w) {
     $('gitter').innerHTML = t;
     $('ziffern').innerHTML = Array.from({ length: n }, (_, i) => { let q = 0; for (let c = 0; c < n * n; c++) if (wert(c) === i + 1) q++; return `<button data-z="${i + 1}" ${q >= n ? 'class="voll"' : ''}>${i + 1}</button>`; }).join('') + `<button data-z="weg" class="wort">Löschen</button><button data-z="notiz" class="wort" aria-pressed="${notiz}">Notiz</button><button data-z="zurueck" class="wort" ${z.verlauf.length ? '' : 'disabled'}>Zurück</button>`;
   }
+  function zeichneSchloss() {
+    const q = z.schloss; $('gitter').innerHTML = S.loesung.map((x, c) => { const i = q.felder.indexOf(c), s = c % n, y = c / n | 0; return `<button data-c="${c}" class="${[i >= 0 && 'code', (s + 1) % b === 0 && s < n - 1 && 'r', (y + 1) % h === 0 && y < n - 1 && 'u'].filter(Boolean).join(' ')}" aria-label="Reihe ${y + 1}, Spalte ${s + 1}, ${x}${i >= 0 ? ', ' + ZEICHEN[i][0] : ''}">${x}${i >= 0 ? zeichenBild(i) : ''}</button>`; }).join('');
+    $('ziffern').innerHTML = `<div id="schloss" role="group" aria-label="Zahlenschloss">${q.folge.map((i, k) => `<div class="${k === q.ein.length ? 'dran' : ''}" aria-label="${ZEICHEN[i][0]}: ${q.ein[k] || 'leer'}">${zeichenBild(i)}${q.ein[k] || ''}</div>`).join('')}</div>` + Array.from({ length: n }, (_, i) => `<button data-z="${i + 1}">${i + 1}</button>`).join('') + '<button data-z="weg" aria-label="Letzte Ziffer löschen">←</button>';
+  }
   function setze(x) {
+    if (z.schloss) return stelle(x);
     if (x === 'notiz') { notiz = !notiz; return zeichne(); }
     if (x === 'zurueck') { const v = z.verlauf.pop(); if (v) { z.werte[v[0]] = v[1]; z.notizen = v[2]; an = v[0]; } zeichne(); return sichere(); }
     if (an < 0) return sag('Tipp zuerst auf ein leeres Feld.', 3); if (S.raetsel[an]) return sag('Diese Zahl ist vorgegeben.', 2);
@@ -46,23 +67,25 @@ function Sudoku(w) {
     else { z.werte[an] = z.werte[an] === x ? 0 : x; delete z.notizen[an]; if (z.werte[an]) for (const c of nah[an]) if (z.notizen[c]) z.notizen[c] = z.notizen[c].filter(q => q !== x); w.klang('setzen'); }
     zeichne(); sichere();
     for (let c = 0; c < n * n; c++) if (wert(c) !== S.loesung[c]) { if (S.raetsel.every((_, i) => wert(i)) ) return w.fest('Noch nicht gelöst: Die roten Zahlen kommen doppelt vor.'); return w.fest(''); }
-    w.geschafft('Alle Zahlen stehen richtig.');
+    schliesseAb();
   }
-  const taste = e => { if ($('brett').hidden || !$('gitter') || !$('blatt').hidden) return; const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -n, ArrowDown: n }[e.key]; if (d) { an = Math.max(0, Math.min(n * n - 1, an + d)); zeichne(); e.preventDefault(); } else if (+e.key >= 1 && +e.key <= n) setze(+e.key); else if (e.key === 'Backspace' || e.key === 'Delete') setze('weg'); };
+  const taste = e => { if ($('brett').hidden || !$('gitter') || !$('blatt').hidden) return; const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -n, ArrowDown: n }[e.key]; if (d && z.schloss) return; if (d) { an = Math.max(0, Math.min(n * n - 1, an + d)); zeichne(); e.preventDefault(); } else if (+e.key >= 1 && +e.key <= n) setze(+e.key); else if (e.key === 'Backspace' || e.key === 'Delete') setze('weg'); };
   document.addEventListener('keydown', taste);
   return {
     id: 'sudoku', name: 'Sudoku', musik: 'sudoku', musikWahl: true, anzahl: SUDOKU.length, tippNach: i => SUDOKU[i - 1][0] > 6 ? 8 : 5, // Minuten
     faecher: 'Mathe', text: 'Ruhig knobeln. Es beginnt klein mit 4 Zahlen und wächst bis 9.', unter: i => SUDOKU[i - 1][0] + ' × ' + SUDOKU[i - 1][0],
     themen: ['rechnen', 'runden', 'einheiten', 'flaeche', 'quadrate'],
-    hilfe: '<p>In jeder Reihe, in jeder Spalte und in jedem dick umrandeten Block kommt jede Zahl genau einmal vor.</p><p>Tipp auf ein leeres Feld und dann unten auf eine Zahl. Kommt eine Zahl doppelt vor, wird sie rot.</p><p>Mit <b>Notiz</b> schreibst du kleine Zahlen in ein Feld, wenn du noch nicht sicher bist.</p><p>Du musst nie raten. Such eine Reihe, eine Spalte oder einen Block, in dem nur noch wenig fehlt.</p>',
+    hilfe: '<p>In jeder Reihe, in jeder Spalte und in jedem dick umrandeten Block kommt jede Zahl genau einmal vor.</p><p>Tipp auf ein leeres Feld und dann unten auf eine Zahl. Kommt eine Zahl doppelt vor, wird sie rot.</p><p>Mit <b>Notiz</b> schreibst du kleine Zahlen in ein Feld, wenn du noch nicht sicher bist.</p><p>Du musst nie raten. Such eine Reihe, eine Spalte oder einen Block, in dem nur noch wenig fehlt.</p><p><b>Zahlenschloss:</b> Ist alles gelöst, erscheinen im Gitter vier Zeichen. Tipp ihre Zahlen in der Reihenfolge ein, die das Schloss zeigt.</p>',
     starte(stufe, feld, lauf) {
       const saat = lauf ? lauf.saat : stufe * 100 + w.runde(stufe); n = SUDOKU[stufe - 1][0]; S = Zahlen.baue(n, SUDOKU[stufe - 1][1], saat); ({ nah, h, b } = Zahlen.haeuser(n)); an = -1; notiz = false; hell = [];
       z = lauf || { saat, werte: Array(n * n).fill(0), notizen: {}, verlauf: [] };
       feld.innerHTML = `<div id="sudoku" class="n${n}" style="--n:${n}"><div id="gitter"></div><div id="ziffern"></div></div>`; zeichne();
-      $('gitter').onclick = e => { const f = e.target.closest('button'); if (f) { an = +f.dataset.c; zeichne(); } };
+      $('gitter').onclick = e => { const f = e.target.closest('button'); if (f && !z.schloss) { an = +f.dataset.c; zeichne(); } };
       $('ziffern').onclick = e => { const f = e.target.closest('button'); if (f) setze(+f.dataset.z || f.dataset.z); };
+      if (z.schloss) schlossText();
     },
     tipp() {
+      if (z.schloss) return 'Schau auf das erste Zeichen am Schloss und such es im Gitter. Die Zahl darin ist die erste Ziffer.';
       const falsch = z.werte.findIndex((x, c) => x && x !== S.loesung[c]); if (falsch >= 0) { an = falsch; hell = []; zeichne(); return 'Die Zahl im markierten Feld stimmt noch nicht.'; }
       const s = Zahlen.naechstes(n, S.raetsel.map((_, c) => wert(c))); if (!s) return ''; hell = s[2] || []; an = s[2] ? -1 : s[0]; zeichne();
       return s[2] ? `Schau auf den hellen Bereich. Die ${s[1]} passt dort nur in ein Feld.` : 'Im markierten Feld ist nur noch eine Zahl möglich.';
