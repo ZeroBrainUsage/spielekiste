@@ -51,7 +51,7 @@ function Sudoku(w) {
   const taste = e => { if ($('brett').hidden || !$('gitter') || !$('blatt').hidden) return; const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -n, ArrowDown: n }[e.key]; if (d) { an = Math.max(0, Math.min(n * n - 1, an + d)); zeichne(); e.preventDefault(); } else if (+e.key >= 1 && +e.key <= n) setze(+e.key); else if (e.key === 'Backspace' || e.key === 'Delete') setze('weg'); };
   document.addEventListener('keydown', taste);
   return {
-    id: 'sudoku', name: 'Sudoku', musik: null, anzahl: SUDOKU.length, tippNach: i => SUDOKU[i - 1][0] > 6 ? 8 : 5, // Minuten
+    id: 'sudoku', name: 'Sudoku', musik: 'sudoku', musikWahl: true, anzahl: SUDOKU.length, tippNach: i => SUDOKU[i - 1][0] > 6 ? 8 : 5, // Minuten
     faecher: 'Mathe', text: 'Ruhig knobeln. Es beginnt klein mit 4 Zahlen und wächst bis 9.', unter: i => SUDOKU[i - 1][0] + ' × ' + SUDOKU[i - 1][0],
     themen: ['rechnen', 'runden', 'einheiten', 'flaeche', 'quadrate'],
     hilfe: '<p>In jeder Reihe, in jeder Spalte und in jedem dick umrandeten Block kommt jede Zahl genau einmal vor.</p><p>Tipp auf ein leeres Feld und dann unten auf eine Zahl. Kommt eine Zahl doppelt vor, wird sie rot.</p><p>Mit <b>Notiz</b> schreibst du kleine Zahlen in ein Feld, wenn du noch nicht sicher bist.</p><p>Du musst nie raten. Such eine Reihe, eine Spalte oder einen Block, in dem nur noch wenig fehlt.</p>',
