@@ -2,9 +2,9 @@
 function starteHub({ $, blatt, lies, merke, lernblock, startseite, bootBild, eins }) {
   let spiel = null, stufe = 0, tippUhr = 0, sagUhr = 0; const spiele = [];
   const stand = id => ({ offen: 1, sterne: {}, runden: {}, ...lies('sp-' + id, {}) }), sichere = (id, s) => merke('sp-' + id, s);
-  let bleibt = null; // { text, knopf, tu }: steht so lange oben, bis das Spiel es ändert
-  const zeigeFest = () => { $('zeile').textContent = bleibt ? bleibt.text : ''; if (bleibt && bleibt.knopf) $('zeile').innerHTML = `<button id="festKnopf">${bleibt.knopf}</button>`; tippBereit(); };
-  const sag = (t, s = 4) => { $('zeile').textContent = t; clearTimeout(sagUhr); sagUhr = setTimeout(zeigeFest, s * 1000); };
+  let bleibt = null, spricht = false; // { text, knopf, tu }: steht so lange oben, bis das Spiel es ändert
+  const zeigeFest = () => { spricht = false; $('zeile').textContent = bleibt ? bleibt.text : ''; if (bleibt && bleibt.knopf) $('zeile').innerHTML = `<button id="festKnopf">${bleibt.knopf}</button>`; tippBereit(); };
+  const sag = (t, s = 4) => { spricht = true; $('zeile').textContent = t; clearTimeout(sagUhr); sagUhr = setTimeout(zeigeFest, s * 1000); };
   const fest = (text, knopf, tu) => { clearTimeout(sagUhr); bleibt = text || knopf ? { text, knopf, tu } : null; zeigeFest(); };
   const zeige = welche => { for (const id of ['hub', 'start', 'stufen', 'brett']) $(id).hidden = id !== welche; $('spiel').hidden = true; };
   function werkzeug(id) { return { $, blatt, sag, fest, klang: n => Klang.spiele(n), wasser: v => Klang.wasser(v), runde: n => stand(id).runden[n] || 0, merkeLauf: z => merke('lauf-' + id, { stufe, z }), geschafft, lerne: fertig => lerne(fertig), vorher }; }
@@ -56,21 +56,26 @@ function starteHub({ $, blatt, lies, merke, lernblock, startseite, bootBild, ein
   // ---------- Spielfeld ----------
   function spiele_(n, lauf) {
     stufe = n; zeige('brett'); $('brett').className = spiel.id; $('titel').textContent = `Level ${n}`; fest(''); $('extra').hidden = !(spiel.alle || spiel.neu); $('extra').textContent = spiel.alle ? 'Hinweise' : 'Neu';
-    spiel.starte(n, $('platz'), lauf && lauf.stufe === n ? lauf.z : null); spiel.sichern(); Klang.musik(spiel.musik); Klang.wecken(); tippPlan();
+    spiel.starte(n, $('platz'), lauf && lauf.stufe === n ? lauf.z : null); spiel.sichern(); Klang.musik(spiel.musik); Klang.wecken(); uhrAn();
   }
-  let bereit = false, rest = 0; const tippBereit = () => { if (bereit && !$('tippKnopf') && !$('festKnopf') && (!$('zeile').textContent || bleibt && $('zeile').textContent === bleibt.text)) $('zeile').insertAdjacentHTML('beforeend', '<button id="tippKnopf">Tipp</button>'); };
-  // Wartezeit bis zum Tipp zählt nur, solange das Level zu sehen ist, und beginnt nach jedem Tipp neu. tippNach = Minuten je Level, sonst 30 bis 60 Sekunden
-  function tippPlan() { bereit = false; clearInterval(tippUhr); rest = spiel.tippNach ? spiel.tippNach(stufe) * 60 : 30 + Math.random() * 30; tippUhr = setInterval(() => { if ($('brett').hidden || document.hidden || !$('blatt').hidden || --rest > 0) return; clearInterval(tippUhr); bereit = true; tippBereit(); }, 1000); } // wie beim Rechnen: erst selbst nachdenken
-  $('zeile').addEventListener('click', e => { if (e.target.closest('#festKnopf')) return bleibt.tu(); if (!e.target.closest('#tippKnopf')) return; const t = spiel.tipp(); tippPlan(); zeigeFest(); if (t) sag(t, 9); });
+  let bereit = false, rest = 0, stossBereit = false, stossRest = 0;
+  const tippBereit = () => { if (spricht || $('festKnopf')) return; for (const [ist, id, name] of [[stossBereit, 'stossKnopf', 'Denkanstoß'], [bereit, 'tippKnopf', 'Tipp']]) if (ist && !$(id)) $('zeile').insertAdjacentHTML('beforeend', `<button id="${id}">${name}</button>`); };
+  // Wartezeit zählt nur, solange das Level zu sehen ist, und beginnt nach jedem Tipp neu. tippNach = Minuten je Level, sonst 30 bis 60 Sekunden. stossNach = Minuten bis zum ersten Denkanstoß (nur Mord-Rätsel)
+  const tippPlan = () => { bereit = false; rest = spiel.tippNach ? spiel.tippNach(stufe) * 60 : 30 + Math.random() * 30; }, stossPlan = min => { stossBereit = false; stossRest = min * 60; };
+  function uhrAn() { clearInterval(tippUhr); tippPlan(); stossPlan(spiel.stossNach || 0); tippUhr = setInterval(() => { if ($('brett').hidden || document.hidden || !$('blatt').hidden) return;
+    if (!bereit && --rest <= 0) { bereit = true; tippBereit(); } if (spiel.denkanstoss && !stossBereit && --stossRest <= 0) { stossBereit = true; tippBereit(); } }, 1000); } // wie beim Rechnen: erst selbst nachdenken
+  $('zeile').addEventListener('click', e => { if (e.target.closest('#festKnopf')) return bleibt.tu();
+    if (e.target.closest('#stossKnopf')) { const t = spiel.denkanstoss(); stossPlan(spiel.stossWeiter); zeigeFest(); return sag(t, 30); }
+    if (!e.target.closest('#tippKnopf')) return; const t = spiel.tipp(); tippPlan(); zeigeFest(); if (t) sag(t, 9); });
   function geschafft(text, sterne = 3) {
-    const s = stand(spiel.id), n = stufe; s.sterne[n] = Math.max(s.sterne[n] || 0, sterne); s.runden[n] = (s.runden[n] || 0) + 1; sichere(spiel.id, s); merke('lauf-' + spiel.id, null); clearInterval(tippUhr); bereit = false; Klang.spiele('lohn');
+    const s = stand(spiel.id), n = stufe; s.sterne[n] = Math.max(s.sterne[n] || 0, sterne); s.runden[n] = (s.runden[n] || 0) + 1; sichere(spiel.id, s); merke('lauf-' + spiel.id, null); clearInterval(tippUhr); bereit = stossBereit = false; Klang.spiele('lohn');
     const weiter = n < s.offen ? [`Level ${n + 1} spielen`, () => vorher(() => spiele_(n + 1))] : n < spiel.anzahl ? [`Level ${n + 1} freischalten`, freischalten] : null;
     blatt(`<h2>${weiter ? 'Geschafft!' : 'Alle Level geschafft!'}</h2>${spiel.sterne ? `<div class="gross">${sternBild(sterne)}</div>` : ''}<p id="frage" style="margin-top:8px">${text}</p>${weiter ? `<button class="haupt" data-a="weiter">${weiter[0]}</button>` : ''}<button class="zweit" data-a="nochmal">Neues Rätsel in diesem Level</button><button class="zweit" data-a="level">Zur Level-Auswahl</button>`, { weiter: weiter && weiter[1], nochmal: () => vorher(() => spiele_(n)), level: auswahl });
   }
   $('zuLevel').addEventListener('click', auswahl); $('extra').addEventListener('click', () => (spiel.alle || spiel.neu)()); for (const b of document.querySelectorAll('.zuHub')) b.addEventListener('click', hub);
   $('regeln').addEventListener('click', () => $('hilfe2').click());
-  $('hilfe2').addEventListener('click', () => blatt(`<h2>So geht’s</h2><div class="liste">${spiel.hilfe}<p>Hast du ein Level geschafft, schaltest du das nächste mit 3 Aufgaben frei. Vor jedem neuen Start kommt eine kleine Aufgabe. Kommst du lange nicht weiter, erscheint irgendwann ein Knopf für einen Tipp.</p></div><button class="haupt" data-a="ok">Alles klar</button>`, { ok() {} }));
+  $('hilfe2').addEventListener('click', () => blatt(`<h2>So geht’s</h2><div class="liste">${spiel.hilfe}<p>Hast du ein Level geschafft, schaltest du das nächste mit 3 Aufgaben frei. Vor jedem neuen Start kommt eine kleine Aufgabe. Kommst du lange nicht weiter, erscheint irgendwann ein Knopf für ${spiel.denkanstoss ? 'einen Denkanstoß und später einer für einen Tipp' : 'einen Tipp'}.</p></div><button class="haupt" data-a="ok">Alles klar</button>`, { ok() {} }));
   $('standHub').addEventListener('click', () => $('standKnopf').click());
   hub();
-  return { spiele, spiele_, stand, sichere, get spiel() { return spiel; }, set spiel(id) { spiel = spiele.find(s => s.id === id); }, tippJetzt() { bereit = true; tippBereit(); }, hub, auswahl, tippRest: v => { if (v) rest = v; return rest; } };
+  return { spiele, spiele_, stand, sichere, get spiel() { return spiel; }, set spiel(id) { spiel = spiele.find(s => s.id === id); }, tippJetzt() { bereit = true; tippBereit(); }, stossJetzt() { stossBereit = true; tippBereit(); }, hub, auswahl, tippRest: v => { if (v) rest = v; return rest; } };
 }

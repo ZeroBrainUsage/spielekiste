@@ -130,6 +130,14 @@ const Fahnder = {
     }
     return null;
   },
+  // Leichtester nächster Schritt: Für wen bleibt nur ein Feld, und welche Hinweise braucht man dafür mindestens?
+  naechster(P, hinweise, fest) {
+    const O = P.n - 1, leer = hinweise.map(() => []), offen = [...Array(P.n).keys()].filter(p => fest[p] === undefined); let best = null;
+    for (const p of offen) { let S = [...Array(O).keys()]; const reicht = T => this.folgere(P, leer.map((x, q) => T.includes(q) ? hinweise[q] : x), fest, undefined, true)[p].length === 1;
+      if (!reicht(S)) continue; for (const q of [...S].sort((a, b) => (a === p) - (b === p))) { const T = S.filter(x => x !== q); if (reicht(T)) S = T; } if (!best || S.length < best.mit.length) best = { p, mit: S }; }
+    if (best) { const zahl = q => this.folgere(P, leer.map((x, i) => i === q ? hinweise[i] : x), fest, undefined, true)[q].length; best.zuerst = best.mit.filter(q => fest[q] === undefined).sort((a, b) => zahl(a) - zahl(b)); } // engster Hinweis zuerst
+    return best;
+  },
   RANG: ['raum', 'allein', 'auf', 'neben', 'nichtneben', 'rand', 'mit', 'links', 'rechts', 'hoch', 'tief'],
   text(P, H, p) { return p === P.n - 1 ? `${P.opfer} ist das Opfer. Genau eine Person war im selben Raum: der Mörder.` : `${VERDACHT[p][0]} stand ${[...H[p]].sort((a, b) => this.RANG.indexOf(a[0]) - this.RANG.indexOf(b[0])).map(h => this.satz(P, h)).join(' und ')}.`; }
 };
@@ -191,7 +199,31 @@ function Krimi(w) {
       <button class="zweit" data-a="plan">Plan ansehen</button>`, { plan() {}, ...Object.fromEntries(VERDACHT.slice(0, O).map((l, p) => [p, () => p === F.taeter ? w.geschafft(`Es war ${l[0]}! Nur ${l[0]} und ${P.opfer} waren ${P.orte[P.raum[F.ort[O]]][1]}.`) : (w.klang('falsch'), frage(l[0]))])) });
     w.klang('richtig'); w.fest('', 'Wer war der Mörder?', () => frage()); frage();
   }
+  // ---------- Denkanstoß: drei Stufen, nennt nie ein Feld ----------
+  let stoss = { ziel: '', stufe: 0 };
+  const und = a => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} und ${a[a.length - 1]}`;
+  const methode = p => { const A = wer(p)[0], hs = [...F.hinweise[p]].sort((a, b) => WEG.indexOf(a[0]) - WEG.indexOf(b[0])), [art, w] = hs[0], N = typeof w === 'number' ? wer(w)[0] : '', D = TATDINGE[w] && TATDINGE[w][0];
+    return { hoch: `Die Reihen von ${A} und ${N} liegen direkt übereinander. Welche zwei Reihen sind dafür noch frei?`, tief: `Die Reihen von ${A} und ${N} liegen direkt übereinander. Welche zwei Reihen sind dafür noch frei?`,
+      auf: `Such auf dem Plan: ${D}. Kreuz bei ${A} alle anderen Felder in Gedanken weg.`, neben: `Such auf dem Plan: ${D}. Nur die Felder direkt daneben und im selben Raum kommen für ${A} infrage.`,
+      allein: `${A} war allein. Räume, in denen schon jemand steht oder stehen muss, fallen für ${A} weg.`, mit: `${A} und ${N} waren im selben Raum. In welchem Raum haben beide noch Platz, ohne sich Reihe oder Spalte zu teilen?`,
+      raum: `Geh im Raum von ${A} Feld für Feld durch: Ist die Reihe oder die Spalte schon besetzt? Dann mach ein ✕.`, rand: `Für ${A} zählt nur dieser eine Rand. Auf welchen Feldern dort kann man stehen?`,
+      links: `Wer weiter links steht als ${N}, kann nie ganz rechts stehen. Welche Spalten bleiben für beide?`, rechts: `Wer weiter rechts steht als ${N}, kann nie ganz links stehen. Welche Spalten bleiben für beide?`, nichtneben: `Streich für ${A} alle Felder neben: ${D}. Was bleibt übrig?` }[art]; };
+  const WEG = ['auf', 'neben', 'rand', 'hoch', 'tief', 'raum', 'mit', 'allein', 'links', 'rechts', 'nichtneben'];
+  function denkanstoss() {
+    const falsch = z.ort.findIndex((c, p) => c !== null && c !== F.ort[p]), fest = {}; z.ort.forEach((c, p) => { if (c !== null) fest[p] = c; });
+    const b = falsch < 0 && Fahnder.naechster(P, F.hinweise, fest), ziel = falsch >= 0 ? 'falsch' + falsch : 'p' + (b ? b.p : '');
+    stoss = { ziel, stufe: stoss.ziel === ziel ? Math.min(3, stoss.stufe + 1) : 1 }; const s = stoss.stufe; kreuz = false;
+    if (falsch >= 0) { const A = wer(falsch)[0]; if (s > 1) an = falsch; zeichne();
+      return s === 1 ? 'Eine Person steht noch nicht richtig. Vergleich jede mit ihrem Hinweis, Wort für Wort.' : s === 2 ? falsch === O ? 'Schau noch einmal auf das Opfer. Welche Reihe und welche Spalte bleiben am Ende übrig?' : `Lies den Hinweis von ${A} noch einmal. Gibt es noch ein anderes Feld, das dazu passt?` : `Nimm ${A} wieder vom Plan und such alle Felder, die zu den Hinweisen passen.`; }
+    if (!b) return 'Lies alle Hinweise noch einmal der Reihe nach.';
+    const erst = b.mit.length > 3 && b.zuerst.length > 1 ? b.zuerst[0] : b.mit.length ? b.mit.includes(b.p) ? b.p : b.mit.find(p => z.ort[p] === null) ?? b.mit[0] : b.p, A = wer(erst)[0], X = wer(b.p)[0]; an = erst; zeichne();
+    if (!b.mit.length) return s === 1 ? 'Du brauchst gerade keinen Hinweis. Schau nur auf die Reihen und Spalten.' : s === 2 ? `Achte auf ${X}: In jeder Reihe und jeder Spalte steht genau eine Person.` : `Welche Reihe und welche Spalte sind noch leer? Kreuz für ${X} alle anderen Felder weg.`;
+    if (s === 1) return `Lies jetzt den Hinweis von ${A} ganz genau.`;
+    if (s === 2) return b.mit.length > 3 && b.zuerst.length > 1 ? `Fang mit ${A} an und merk dir mit ✕, was nicht geht. Nimm danach den Hinweis von ${wer(b.zuerst[1])[0]} dazu.` : b.mit.length > 1 ? `Verbinde die Hinweise von ${und(b.mit.map(p => wer(p)[0]))}. Zusammen verraten sie mehr als einzeln.` : `Der Hinweis von ${A} reicht, zusammen mit den Reihen und Spalten, die schon besetzt sind.`;
+    return z.ort[erst] !== null ? `${A} steht schon. Was verrät der Hinweis von ${A} über ${X}?` : methode(erst);
+  }
   return {
+    denkanstoss, stossNach: 3, stossWeiter: 2, // Minuten bis zum ersten Denkanstoß und bis zum nächsten
     id: 'krimi', name: 'Fall gelöst', musik: 'krimi', anzahl: FAELLE.length, tippNach: i => FAELLE[i - 1].raum.split(' ').length > 6 ? 8 : 5, // Minuten
     faecher: 'Deutsch', liste: i => FAELLE[i - 1].name,
     text: 'Lies die Hinweise genau und finde heraus, wer der Mörder war.',
@@ -199,7 +231,7 @@ function Krimi(w) {
     hilfe: `<p>Finde heraus, wo jede Person stand. In jeder Reihe und in jeder Spalte steht genau eine.</p><p>Der Mörder war mit dem Opfer <b>allein in einem Raum</b>.</p><p><b>Neben</b> heißt direkt links, rechts, darüber oder darunter, und zwar im selben Raum. Schräg und durch die Wand zählt nicht. Auf Teppichen, Falltüren und in Pfützen kann man stehen, auf anderen Gegenständen nicht.</p><p>Tipp unten auf eine Person, dann steht ihr Hinweis da. Tipp danach auf ein Feld, um sie hinzustellen. Mit ✕ merkst du dir Felder, die nicht gehen.</p>`,
     starte(stufe, feld, lauf) {
       if (lauf && lauf.v !== 3 && !(lauf.v === 2 && stufe <= 3)) lauf = null; // Fälle von vor der Umstellung passen nicht mehr
-      const saat = lauf ? lauf.saat : stufe * 100 + w.runde(stufe); F = Fahnder.baue(stufe - 1, saat); P = F.P; n = P.n; O = n - 1; an = 0; kreuz = false;
+      stoss = { ziel: '', stufe: 0 }; const saat = lauf ? lauf.saat : stufe * 100 + w.runde(stufe); F = Fahnder.baue(stufe - 1, saat); P = F.P; n = P.n; O = n - 1; an = 0; kreuz = false;
       z = lauf || { v: 3, saat, ort: Array(n).fill(null), kreuz: [] };
       feld.innerHTML = '<div id="krimi"><div id="plan"></div><div id="akte"><div id="leute"></div><div id="hinweise"></div></div></div>'; zeichne();
       $('plan').onclick = e => { const f = e.target.closest('[data-c]'); if (!f) return; const c = +f.dataset.c, da = z.ort.indexOf(c);

@@ -69,7 +69,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 #auftrag{position:absolute;left:6px;top:51px;z-index:2;height:28px;border-radius:14px;font-size:15px;gap:8px;padding:0 12px;pointer-events:none;max-width:calc(100% - 12px)}#auftrag:empty{display:none}#auftrag span,#auftrag b{pointer-events:auto}#auftrag.fertig{background:#7ee0a1}#auftrag button{position:relative;min-height:28px;padding:0 4px;margin-left:-4px}#auftrag button:before{content:"";position:absolute;inset:-8px -8px -8px -12px}
 #unten{bottom:0;gap:0;padding:0 2px 2px}#linien{display:flex}
 #unten #linien button{width:42px;height:44px;border:0;border-radius:0;background:none;padding:0;display:flex;align-items:center;justify-content:center}
-#linien i{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px rgba(7,34,46,.75);transition:transform .15s}#linien .frei i{background:none!important;border:3px dotted;box-shadow:0 0 0 2px rgba(7,34,46,.45)}#unten #linien button.an{box-shadow:none}#linien .an i{transform:scale(1.2);outline:2.5px solid #fffaf0;outline-offset:2px}
+#linien i{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px rgba(7,34,46,.75);transition:transform .15s}#linien .frei i{background:none!important;border:3px dotted;box-shadow:0 0 0 2px rgba(7,34,46,.45)}#unten #linien button.an{box-shadow:none}#linien i{box-shadow:0 0 0 6px rgba(7,34,46,.85)}#linien .frei i{background:rgba(7,34,46,.85)!important;box-shadow:0 0 0 5px rgba(7,34,46,.85)}#linien .an i{transform:scale(1.2);outline:2.5px solid #fffaf0;outline-offset:2px}
 #unten #vorrat{width:auto;min-width:74px;height:44px;flex-direction:row;gap:5px;padding:0 6px;background:none;border-radius:12px;overflow:visible}#unten #vorrat.an{background:rgba(28,85,104,.9)}#vorrat b{font-size:21px;text-shadow:0 1px 4px #07222e,0 0 3px #07222e}#vorrat.leer{opacity:.55}
 #menue{left:8px!important;bottom:50px!important}#unterLinks{bottom:50px!important}#jagd{max-width:calc(100vw - 16px)!important}#karteFrei{left:20px!important;right:20px!important;bottom:130px!important}
 #hinweis.gold{background:#ffd75e;color:#08202e;font-weight:700}#hinweis{position:absolute;left:6px;top:85px;width:fit-content;max-width:min(calc(100% - 46px),560px);font-size:16px;line-height:1.3;background:var(--deep);padding:9px 13px;border-radius:10px;pointer-events:none}
@@ -93,6 +93,13 @@ body.gedreht{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden}
 #frage{font-size:21px;line-height:1.3;margin:0 0 14px;font-weight:600}
 mark{background:#ffc93c;color:inherit;padding:0 4px;border-radius:4px}
 .antw{display:grid;gap:8px}
+#wort{background:#fff;border:2px solid #b9c4c2;border-radius:10px;padding:4px 14px;font-size:26px;min-height:46px;overflow-wrap:anywhere}#wort::after{content:"";display:inline-block;width:2px;height:1em;background:var(--hot);vertical-align:-.12em;margin-left:2px}
+#wortZeile{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0;min-height:44px}#wortHinweis{font-size:17px;line-height:1.25}#passe{flex:none;padding:0 4px;font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:3px}#wortHinweis.fast{font-weight:700;color:#a32c14}
+#abc{margin:0 -12px;display:grid;gap:5px;touch-action:manipulation}#abc div{display:flex;gap:4px;justify-content:center}#abc button{flex:1 1 0;max-width:46px;min-width:0;min-height:0;height:44px;padding:0;border-radius:7px;background:#dfe6df;font-size:22px;font-weight:600}#abc button:active{background:#b9c4c2}#abc .leer{flex:5 1 0;max-width:none;font-size:16px}#abc .weg_{flex:1.6 1 0;max-width:70px}#abc .ok{flex:2.4 1 0;max-width:none;background:var(--hot);font-weight:700}#abc button:disabled{opacity:.45}
+@media (max-height:400px){.blatt h2{font-size:20px}.blatt .klein{font-size:14px;margin:0 0 4px}#abc{gap:4px}#abc button{height:35px}#wort{min-height:36px;font-size:22px;padding:0 12px}#wortZeile{margin:0;min-height:36px}#passe{min-height:36px}}
+#paare{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}#paare button,#folge button,#vorratFolge button{background:#fff;border:2px solid #b9c4c2;font-weight:600;font-size:17px;line-height:1.15;padding:5px 9px;min-height:46px}#paare button{width:100%;text-align:left;display:flex;align-items:center;gap:8px}#paare div{display:grid;gap:8px;align-content:start}#paare [aria-pressed=true]{border-color:#07222e;box-shadow:inset 0 0 0 2px #07222e}#paare i{font-style:normal;font-weight:700;flex:none;width:24px;height:24px;line-height:24px;border-radius:50%;text-align:center;background:#07222e;color:#fff;font-size:15px}#paare .p0{background:#ffe08a}#paare .p1{background:#bfe6da}#paare .p2{background:#f7c9b8}#paare .p3{background:#cdd6f5}
+#folge{display:flex;flex-wrap:wrap;gap:7px;min-height:62px;padding:8px;border-radius:10px;border:2px dashed #8a989c;margin-bottom:10px;box-sizing:border-box}#folge button{background:#ffe08a;border-color:#07222e}#vorratFolge{display:flex;flex-wrap:wrap;gap:7px;min-height:46px}
+#tage{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;margin:4px 0 8px}#tage th,#tage td{text-align:right;padding:5px 4px;border-bottom:1px solid #d5cfbd}#tage th:first-child{text-align:left}#tage tr:first-child th{font-weight:600;font-size:15px}
 #satz{display:flex;flex-wrap:wrap;gap:7px}#satz button{background:#fff;border:2px solid #b9c4c2;min-height:46px;padding:6px 11px;font-size:20px;font-weight:600}#satz [aria-pressed=true]{background:#ffc93c;border-color:#07222e}
 #satz button:disabled{opacity:1;color:#5b6b70}#satz button.richtig{background:#1b7f62;border-color:#1b7f62;color:#fff}#pruefen:disabled{opacity:.45}#zaehler{margin:10px 0;font-size:18px}#regel{font-size:19px;line-height:1.3;min-height:50px}
 #karte{background:#fff;border:2px solid #07222e;border-radius:10px;padding:12px;font-size:30px;font-weight:700;text-align:center;margin:0}#lesetext{background:#fff;border-radius:10px;padding:12px 14px;margin:0 0 12px!important;font-size:19px;line-height:1.4}#nochmal{font-weight:700;margin:0 0 10px;color:#a32c14}
@@ -224,6 +231,8 @@ h1{font-size:46px;line-height:1;font-weight:700}
 </div>
 <div class="blatt" id="blatt" hidden role="dialog" aria-modal="true"><div id="inhalt"></div></div>
 <script src="lernstoff.js"></script>
+<script src="uebungen.js"></script>
+<script src="statistik.js"></script>
 <script src="klang.js"></script>
 <script src="krimi.js"></script>
 <script src="sudoku.js"></script>
@@ -308,7 +317,7 @@ function rumpf({ l, b, rund: r, bug, vorn: v = r }) {
   const x = l / 2; if (bug) return `M${-x + r} ${-b}H${x - bug}L${x} 0L${x - bug} ${b}H${-x + r}Q${-x} ${b} ${-x} ${b - r}V${-b + r}Q${-x} ${-b} ${-x + r} ${-b}Z`;
   return `M${-x + r} ${-b}H${x - v}Q${x} ${-b} ${x} ${-b + v}V${b - v}Q${x} ${b} ${x - v} ${b}H${-x + r}Q${-x} ${b} ${-x} ${b - r}V${-b + r}Q${-x} ${-b} ${-x + r} ${-b}Z`;
 }
-const GROESSE = 1.1; // Orte, Ladung und U-Boote zusammen
+const GROESSE = 1.265; // Orte, Ladung und U-Boote zusammen
 const BOOTGROESSE = .82; // U-Boote auf der Karte, 1 = frühere Größe
 const RUMPF = {}; for (const k in BOOTE) RUMPF[k] = new Path2D(rumpf(BOOTE[k]));
 
@@ -322,6 +331,7 @@ function sichtZiel(hx = HX, hy = HY) { // wächst mit jeder Stufe, zeigt aber im
 const lies = (k, s) => { try { return JSON.parse(localStorage.getItem('tiefgang-' + k)) ?? s; } catch { return s; } };
 const merke = (k, v) => { try { v === null ? localStorage.removeItem('tiefgang-' + k) : localStorage.setItem('tiefgang-' + k, JSON.stringify(v)); } catch {} };
 
+const statistik = Statistik({ lies, merke, lernt: () => lerntGerade && !$('blatt').hidden, spielt: () => $('blatt').hidden && (!$('spiel').hidden && laeuft && !pausiert || !$('brett').hidden) });
 let G = null, K = null, laeuft = false, pausiert = false, schnell = false, wahlLinie = 0, hell = false, dist = {}; // hell: nur die gewählte Linie leuchtet, bis man die Karte antippt
 const blass = li => hell && li !== wahlLinie;
 const cv = $('c'), cx = cv.getContext('2d');
@@ -988,7 +998,8 @@ function tipps() {
 }
 
 // ---------- Lernblock ----------
-let taste = {}, tippe = null; // tippe: Zifferneingabe der offenen Rechenaufgabe
+let taste = {}, tippe = null, schreibe = null, lerntGerade = false; // tippe: Zifferneingabe der offenen Rechenaufgabe
+document.addEventListener('keydown', e => { if (!schreibe || $('blatt').hidden || !$('abc') || e.ctrlKey || e.metaKey || e.altKey) return; const z = e.key === 'Backspace' ? 'zurueck' : e.key === 'Enter' ? 'ok' : /^[a-zäöüß 0-9]$/i.test(e.key) ? e.key.toLowerCase() : ''; if (z) { e.preventDefault(); schreibe(z); } });
 document.addEventListener('keydown', e => { if (!tippe || $('blatt').hidden || !$('tasten')) return; const z = /^\d$/.test(e.key) ? e.key : { Backspace: 'zurueck', Enter: 'ok' }[e.key]; if (z) { e.preventDefault(); tippe(z); } });
 function blatt(html, tasten) { $('inhalt').innerHTML = html; $('inhalt').scrollTop = 0; $('blatt').hidden = false; taste = tasten; sperre(RUHE); }
 // Tippschutz: Nach dem Öffnen eines Fensters zählt nur ein neuer Tipp, der nach kurzer Ruhe beginnt. So wählt der Tipp, der es geöffnet hat, oder ein Doppeltipp nichts aus.
@@ -1011,7 +1022,9 @@ let pausenUhr = 0, tippUhr = 0;
 function lernblock(fuer) { // ohne Angabe: gestörte Strecke in Tiefgang. fuer = { id, alle, eine, fertig(geschafft) }: Aufgaben für ein anderes Spiel, eine = nur eine leichte vor dem Start
   const nr = lies('block', 0), gesamt = lies('bloecke', nr), wieder = lies('wieder', []), eine = !!(fuer && fuer.eine), ziel = eine ? 1 : 3, faellig = !eine && wieder.find(w => w.ab <= gesamt && (!fuer || fuer.alle.includes(w.id))); // Themen mit Fehlern kommen später noch einmal
   const id = faellig ? faellig.id : fuer ? fuer.id : REIHE[nr % REIHE.length], th = THEMEN[id], koennen = lies('koennen', {}), stufeT = eine ? 1 : koennen[id] || 2; // 1 leicht, 2 normal, 3 schwer
-  let richtig = 0, gestellt = 0, vorige = null; const hier = []; // vorige: letzte Aufgabe, wenn sie falsch war
+  let richtig = 0, gestellt = 0, vorige = null, seit = 0, erstNach = 0, lang = 2; const hier = []; lerntGerade = true;
+  const los = (leseZeit = 2) => { seit = Date.now(); erstNach = 0; lang = leseZeit; }, erste_ = () => { erstNach = erstNach || Date.now() - seit; }; // geraten = falsch und schneller als leseZeit Sekunden
+  // vorige: letzte Aufgabe, wenn sie falsch war
   const hole = () => {
     const alle = lies('gefragt', {}), war = alle[id] || [], wacklig = lies('falsch', {})[id] || []; // war: älteste zuerst
     const schwer = th.schwer || [], passt = i => !hier.includes(i) && (stufeT > 1 || !schwer.includes(i)), alleI = th.fragen.map((_, i) => i).filter(passt);
@@ -1030,7 +1043,7 @@ function lernblock(fuer) { // ohne Angabe: gestörte Strecke in Tiefgang. fuer =
     const alt = lies('gebaut', []); let a, key; for (let n = 0; n < 400; n++) { a = th.bau(stufeT); key = JSON.stringify(a.q.slice(0, 2)); if (!alt.includes(key) && (!vorige || a.art === vorige.art) && !th.fragen.some(f => f[0] === a.q[0] && !th.typ)) break; }
     merke('gebaut', [...alt, key].slice(-120)); return { q: a.q, nr: { art: a.art } };
   };
-  const zaehle = gut => { const st = lies('stand', {}), s = st[id] || [0, 0]; s[0] += gut; s[1]++; st[id] = s; merke('stand', st); };
+  const zaehle = gut => { const st = lies('stand', {}), s = st[id] || [0, 0]; s[0] += gut; s[1]++; st[id] = s; merke('stand', st); erste_(); statistik.aufgabe(gut, !gut && erstNach < lang * 1000); };
   const buche = (gut, nummer) => { // Ergebnis einer Deutsch-, Sach- oder Englischfrage merken
     vorige = gut ? null : nummer; Klang.spiele(gut ? 'richtig' : 'falsch'); if (gut) richtig++; zaehle(gut);
     if (typeof nummer !== 'number') return; const w = lies('falsch', {}), m = new Set(w[id] || []); gut ? m.delete(nummer) : m.add(nummer); w[id] = [...m]; merke('falsch', w);
@@ -1039,9 +1052,9 @@ function lernblock(fuer) { // ohne Angabe: gestörte Strecke in Tiefgang. fuer =
   const aufloesung = (gut, f, deine, loesung, inhalt, kopf) => { blatt(`<div id="urteil" class="${gut ? 'gut' : 'schlecht'}" role="status"><span>${kopf || (gut ? 'Richtig!' : 'Noch nicht. Richtig ist:')}</span><strong>${text(loesung)}</strong></div>
     <p id="rueckblick">${text(f)}${gut || !deine ? '' : `<br>Deine Antwort: ${text(deine)}`}</p><div id="erkl">${inhalt}</div><div id="fuss"><button class="haupt lesen" data-a="weiter" disabled style="--dauer:${LESEPAUSE[gut ? 'richtig' : 'falsch']}s"><span>Weiter</span></button></div>`, { weiter: danach });
     clearTimeout(pausenUhr); pausenUhr = setTimeout(() => { const b = $('inhalt').querySelector('.lesen'); if (b) { b.disabled = false; b.classList.remove('lesen'); } }, LESEPAUSE[gut ? 'richtig' : 'falsch'] * 1000); };
-  const rechne = () => { // Zahl selbst eintippen, ohne Auswahl
-    const alt = lies('gerechnet', []); let auf = th.gen(stufeT); for (let n = 0; n < 90 && (alt.includes(auf.frage) || (vorige !== null && auf.art !== vorige)); n++) auf = th.gen(stufeT);
-    merke('gerechnet', [...alt, auf.frage].slice(-60));
+  const rechne = sach => { // Zahl selbst eintippen, ohne Auswahl. sach = { q, nr, zahl }: Sachfrage mit einer Zahl als Antwort
+    los(); const alt = lies('gerechnet', []); let auf = sach ? { frage: sach.q[0], loesung: sach.zahl[0], einheit: sach.zahl[1], tipp: th.ansatz, weg: [], trick: [] } : th.gen(stufeT); if (!sach) for (let n = 0; n < 90 && (alt.includes(auf.frage) || (vorige !== null && auf.art !== vorige)); n++) auf = th.gen(stufeT);
+    if (!sach) merke('gerechnet', [...alt, auf.frage].slice(-60));
     const { frage: f, loesung, einheit = '', weg, tipp, trick } = auf, liste = a => a.map(w => `<li>${text(w)}</li>`).join(''); let ein = ''; gestellt++;
     blatt(`<h2>${th.name}</h2><p class="klein">${eine ? `${th.fach}, eine kleine Aufgabe vor dem Start` : `${th.fach}, ${richtig} von 3 gelöst`}</p><p id="frage">${text(f)}</p><div id="tipp" aria-live="polite"></div><p id="eingabe" aria-live="polite"></p><div id="tasten">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-z="${n}">${n}</button>`).join('')}<button data-z="zurueck" aria-label="Letzte Ziffer löschen">←</button><button data-z="0">0</button><button data-z="ok">OK</button></div>`, {});
     const zeige = () => { $('eingabe').innerHTML = `<b>${ein ? zahl(+ein) : '&nbsp;'}</b> ${einheit}`; $('tasten').querySelector('[data-z=ok]').disabled = !ein; };
@@ -1049,7 +1062,7 @@ function lernblock(fuer) { // ohne Angabe: gestörte Strecke in Tiefgang. fuer =
       if (!$('tasten')) return;
       if (z === 'zurueck') ein = ein.slice(0, -1); else if (z !== 'ok') { if (ein.length < 7) ein = String(+(ein + z)); }
       else if (ein) {
-        const gut = +ein === loesung; vorige = gut ? null : auf.art; if (gut) richtig++; zaehle(gut); Klang.spiele(gut ? 'richtig' : 'falsch');
+        const gut = +ein === loesung; if (sach) { buche(gut, sach.nr); return aufloesung(gut, f, `${zahl(+ein)} ${einheit}`, `${zahl(loesung)} ${einheit}`, `<p>${text(sach.q[2])}</p>` + ansatz(gut)); } vorige = gut ? null : auf.art; if (gut) richtig++; zaehle(gut); Klang.spiele(gut ? 'richtig' : 'falsch');
         const mit = n => zahl(n) + (einheit && ' ' + einheit);
         return aufloesung(gut, f, mit(+ein), mit(loesung), (gut ? '' : `<h3>So rechnest du es</h3><ol class="weg">${liste(weg)}</ol>`) + `<h3>${gut ? 'So geht es geschickt' : 'Mit einem Trick geht es leichter'}</h3><ol class="weg trick">${liste(trick)}</ol>`);
       }
@@ -1067,16 +1080,16 @@ function lernblock(fuer) { // ohne Angabe: gestörte Strecke in Tiefgang. fuer =
   const kopfzeile = f => `<h2>${th.name}</h2><p class="klein">${eine ? `${th.fach}, eine kleine Aufgabe vor dem Start` : `${th.fach}, ${richtig} von 3 gelöst`}</p><p id="frage">${text(f)}</p>`, ansatz = gut => gut ? '' : `<h3>So findest du es</h3><p>${text(th.ansatz)}</p>`;
   const nackt = w => w.replace(/[*.,!?]/g, ''), gross = w => w.toLocaleUpperCase('de-DE');
   const satzKnoepfe = (woerter, zeige = w => w) => `<div id="satz">${woerter.map((w, i) => `<button data-n="${i}" aria-pressed="false">${text(zeige(w.replace(/\*/g, '')))}</button>`).join('')}</div>`;
-  const finden = ({ q, nr }) => { // alle Wörter einer Wortart antippen, die Anzahl steht dabei
-    const [art, [satz], e] = q, woerter = satz.split(' '), ziel = woerter.map(w => w.includes('*')), n = ziel.filter(Boolean).length, wahl = new Set(); gestellt++;
-    blatt(kopfzeile(`Tippe alle ${n} ${art} an.`) + satzKnoepfe(woerter, art === 'Nomen' ? gross : undefined) + `<p id="zaehler" aria-live="polite"></p><button class="haupt" id="pruefen">Prüfen</button>`, {});
+  const finden = ({ q, nr, titel }) => { // alle Wörter einer Wortart antippen, die Anzahl steht dabei
+    const [art, [satz], e] = q, woerter = satz.split(' '), ziel = woerter.map(w => w.includes('*')), n = ziel.filter(Boolean).length, wahl = new Set(); gestellt++; los(2.5);
+    blatt(kopfzeile(titel || `Tippe alle ${n} ${art} an.`) + satzKnoepfe(woerter, art === 'Nomen' ? gross : undefined) + `<p id="zaehler" aria-live="polite"></p><button class="haupt" id="pruefen">Prüfen</button>`, {});
     const zeige = () => { $('zaehler').textContent = `${wahl.size} von ${n} ausgewählt`; $('pruefen').disabled = wahl.size !== n; }; zeige();
-    $('satz').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; const i = +b.dataset.n; if (!wahl.delete(i)) { if (wahl.size >= n) return; wahl.add(i); } b.setAttribute('aria-pressed', wahl.has(i)); zeige(); });
+    $('satz').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; const i = +b.dataset.n; if (!wahl.delete(i)) { if (n === 1 && wahl.size) { wahl.clear(); $('satz').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', false)); } if (wahl.size >= n) return; wahl.add(i); } b.setAttribute('aria-pressed', wahl.has(i)); zeige(); });
     $('pruefen').addEventListener('click', () => { const gut = [...wahl].every(i => ziel[i]), nenne = f => woerter.filter((_, i) => f(i)).map(nackt).join(', '); buche(gut, nr);
       aufloesung(gut, satz, nenne(i => wahl.has(i)), nenne(i => ziel[i]), `<p>${text(e)}</p>` + ansatz(gut)); });
   };
   const sortieren = ({ q, nr }) => { // Wörter in Großbuchstaben nacheinander zuordnen, danach die richtige Schreibung
-    const FACH = ['Nomen', 'Verb', 'Adjektiv'], [, gruppen, e] = q; let karten = gruppen.flatMap((g, i) => mische([...g]).map((w, j) => ({ w, i, j }))); if (stufeT === 1) karten = karten.filter(k => !k.j); mische(karten); gestellt++; let p = 0;
+    const FACH = ['Nomen', 'Verb', 'Adjektiv'], [, gruppen, e] = q; let karten = gruppen.flatMap((g, i) => mische([...g]).map((w, j) => ({ w, i, j }))); if (stufeT === 1) karten = karten.filter(k => !k.j); mische(karten); gestellt++; let p = 0; los(karten.length * .8);
     blatt(kopfzeile('Nomen, Verb oder Adjektiv?') + `<p id="karte" aria-live="polite"></p><p id="zaehler"></p><div class="antw" id="faecher">${FACH.map((f, i) => `<button data-n="${i}">${f}</button>`).join('')}</div>`, {});
     const zeige = () => { $('karte').textContent = gross(karten[p].w.replace(/^(der|die|das) /, '')); $('zaehler').textContent = `Wort ${p + 1} von ${karten.length}`; }; zeige();
     $('faecher').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b || p >= karten.length) return; karten[p++].wahl = +b.dataset.n; if (p < karten.length) { sperre(250); return zeige(); }
@@ -1084,7 +1097,7 @@ function lernblock(fuer) { // ohne Angabe: gestörte Strecke in Tiefgang. fuer =
       aufloesung(gut, gut ? 'So schreibt man sie:' : 'So gehören sie zusammen. Gelb markiert ist, was woanders lag:', '', `${ok} von ${karten.length} richtig`, FACH.map((f, i) => `<p><b>${f}:</b> ${karten.filter(k => k.i === i).map(k => k.wahl === i ? text(k.w) : `<mark>${text(k.w)}</mark>`).join(', ')}</p>`).join('') + `<p style="margin-top:8px">${text(e)} Von diesen Wörtern schreibt man nur die Nomen groß.</p>` + ansatz(gut), gut ? '' : 'Noch nicht ganz'); });
   };
   const fehlerSuchen = ({ q, nr }) => { // Fehler antippen, die richtige Form ersetzt ihn sofort
-    const [art, [satz, falsch]] = q, woerter = satz.split(' '), n = Object.keys(falsch).length, gefunden = new Set(); let daneben = 0; gestellt++;
+    const [art, [satz, falsch]] = q, woerter = satz.split(' '), n = Object.keys(falsch).length, gefunden = new Set(); let daneben = 0; gestellt++; los(3);
     blatt(kopfzeile(`Finde ${n === 1 ? 'einen' : n} ${art}.`) + satzKnoepfe(woerter) + `<p id="zaehler" aria-live="polite">0 von ${n} gefunden</p><div id="regel" aria-live="polite"></div>`, {});
     const fertig = () => { const gut = daneben < 2 && gefunden.size === n; buche(gut, nr);
       aufloesung(gut, woerter.map(w => { const k = nackt(w); return falsch[k] ? w.replace(k, `*${falsch[k][0]}*`) : w; }).join(' '), '', Object.values(falsch).map(x => x[0]).join(', '), Object.values(falsch).map(([w, regel]) => `<p><b>${text(w)}:</b> ${text(regel)}</p>`).join('') + ansatz(gut)); };
@@ -1094,18 +1107,77 @@ function lernblock(fuer) { // ohne Angabe: gestörte Strecke in Tiefgang. fuer =
       if (gefunden.size === n || daneben > 2) { $('satz').querySelectorAll('button').forEach(x => { x.disabled = true; }); fertig(); } });
   };
   const lesen = ({ q, nr }) => { // beim ersten Fehler die entscheidende Stelle markieren und noch einmal lesen lassen
-    const [f, a, e, t] = q, ohne = x => x.replace(/\*/g, ''), misch = mische([...(stufeT === 1 ? a.slice(0, 3) : a)]); let erste = null; gestellt++;
+    const [f, a, e, t] = q, ohne = x => x.replace(/\*/g, ''), misch = mische([...(stufeT === 1 ? a.slice(0, 3) : a)]); let erste = null; gestellt++; los(t ? 4.5 : 2);
+    const zusatz = TIPPEN.lesen[nr]; if (t && zusatz && Math.random() < .7) return schreiben({ q: [f, a, e], nr, zusatz, lesetext: t });
     const zeige = () => {
       blatt(kopfzeile(erste ? (t ? ohne(f) : f) : ohne(f)) + (t ? `<p id="lesetext">${text(erste ? t : ohne(t))}</p>` : '') + (erste ? `<p id="nochmal" role="status">„${text(erste)}“ stimmt nicht. Lies die markierte Stelle noch einmal genau.</p>` : '') + `<div class="antw">${misch.map((x, i) => x === erste ? '' : `<button data-n="${i}">${text(x)}</button>`).join('')}</div>`, {});
       document.querySelector('.antw').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; const w = misch[b.dataset.n], gut = w === a[0];
-        if (!gut && !erste) { erste = w; Klang.spiele('falsch'); return zeige(); }
+        erste_(); if (!gut && !erste) { erste = w; Klang.spiele('falsch'); return zeige(); }
         buche(gut && !erste, nr); aufloesung(gut, t ? ohne(f) : f, w, a[0], (t ? `<p id="lesetext">${text(t)}</p>` : '') + `<p>${text(e)}</p>` + ansatz(gut && !erste), gut && erste ? 'Beim zweiten Lesen richtig!' : ''); });
     }; zeige();
+  };
+  const schreiben = ({ q: [f, a, e], nr, zusatz, lesetext }) => { // Antwort selbst schreiben, eigene Tastatur ohne Wortvorschläge
+    const gf = (GRUNDFORM[id] || {})[nr], ff = gf ? `${f} (${gf})` : f, genau = formZaehlt(id, f), ohne = x => x.replace(/\*/g, ''); let ein = '', versuch = 0; if (!lesetext) { gestellt++; los(); }
+    const reihen = ['qwertzuiopü', 'asdfghjklöä', 'yxcvbnmß'], loesung = a[0], muster = ohne(loesung.replace(/ \([^)]*\)/, ''));
+    const zeige = (hinweis, warnung) => {
+      blatt(kopfzeile(ff) + (lesetext ? `<p id="lesetext">${text(versuch ? lesetext : ohne(lesetext))}</p>` : '') + `<p id="wort" aria-live="polite"></p><div id="wortZeile"><p id="wortHinweis" class="${warnung ? 'fast' : ''}">${text(hinweis)}</p><button id="passe">Weiß ich nicht</button></div><div id="abc">${reihen.map((r, i) => `<div>${[...r].map(b => `<button data-z="${b}">${b}</button>`).join('')}${i === 2 ? '<button class="weg_" data-z="zurueck" aria-label="Löschen">←</button>' : ''}</div>`).join('')}<div><button class="leer" data-z=" ">Leerzeichen</button><button class="ok" data-ok>OK</button></div></div>`, {});
+      $('abc').addEventListener('pointerdown', ev => { const b = ev.target.closest('[data-z]'); if (b) druck(b.dataset.z); }); $('abc').querySelector('[data-ok]').addEventListener('click', () => druck('ok'));
+      $('passe').addEventListener('click', () => ende('falsch', '')); schreibe = druck; male_();
+    };
+    const male_ = () => { $('wort').textContent = ein; $('abc').querySelector('[data-ok]').disabled = !ein.trim(); };
+    const ende = (wie, deine) => { schreibe = null; const gut = wie !== 'falsch'; buche(gut && !(lesetext && versuch), nr);
+      aufloesung(gut, lesetext ? ohne(f) : ff, deine, loesung, (lesetext ? `<p id="lesetext">${text(lesetext)}</p>` : '') + `<p>${text(e)}</p>` + ansatz(gut), wie === 'fast' ? 'Richtig! Geschrieben wird es so:' : gut && lesetext && versuch ? 'Beim zweiten Lesen richtig!' : ''); };
+    const druck = z => {
+      if (!$('abc')) return; if (z === 'zurueck') ein = ein.slice(0, -1); else if (z !== 'ok') { if (ein.length < 34 && !(z === ' ' && (!ein || ein.endsWith(' ')))) ein += z; }
+      else if (ein.trim()) { erste_(); const wie = bewerte(ein, id, f, a, zusatz);
+        if (wie === 'fast' && genau) { if (versuch) return ende('falsch', ein); versuch = 1; Klang.spiele('falsch'); return zeige('Fast! Schau dir jeden Buchstaben noch einmal an.', true); }
+        if (wie === 'falsch' && lesetext && !versuch) { const war = ein; versuch = 1; ein = ''; Klang.spiele('falsch'); return zeige(`„${war}“ stimmt nicht. Lies die markierte Stelle noch einmal genau.`, true); }
+        return ende(wie, ein); }
+      male_();
+    };
+    zeige('Groß und klein ist hier egal.');
+    let rest = TIPPZEIT.von + Math.random() * (TIPPZEIT.bis - TIPPZEIT.von); clearInterval(tippUhr); const an = gestellt; // Tipp wie beim Rechnen erst nach einer Weile
+    tippUhr = setInterval(() => { if (!$('abc') || an !== gestellt || $('blatt').hidden) return clearInterval(tippUhr); if (document.hidden || (rest -= .5) > 0) return; clearInterval(tippUhr);
+      $('wortHinweis').className = ''; $('wortHinweis').innerHTML = '<button class="zweit" style="width:auto;margin:0">Tipp</button>'; $('wortHinweis').firstChild.addEventListener('click', () => { $('wortHinweis').textContent = `Die Antwort beginnt mit „${muster[0]}“ und hat ${muster.length} Zeichen.`; }); }, 500);
+  };
+  const paare = ([f, alle, e]) => { // links und rechts antippen, rechts bleibt eins übrig
+    const topf = [], frisch = lies('paare', []), nimmt = mische([...alle]).sort((x, y) => frisch.includes(x[0]) - frisch.includes(y[0])); for (const p of nimmt) if (!topf.some(q => q[1] === p[1])) topf.push(p);
+    const n = Math.min(stufeT === 1 ? 3 : 4, topf.length - 1), hierher = topf.slice(0, n), rechts = mische([...hierher.map(p => p[1]), topf[n][1]]), wahl = Array(n).fill(null); let l = null, rr = null; gestellt++; los(n);
+    merke('paare', [...frisch, ...hierher.map(p => p[0])].slice(-40));
+    blatt(kopfzeile(f) + `<p class="klein">Tippe links und dann rechts an, was zusammengehört. Rechts bleibt eins übrig.</p><div id="paare"></div><button class="haupt" id="pruefen">Prüfen</button>`, {});
+    const zeige = () => { const punkt = i => i < 0 || i === null ? '' : `<i>${i + 1}</i>`;
+      $('paare').innerHTML = `<div>${hierher.map((p, i) => `<button data-l="${i}" class="${wahl[i] !== null ? 'p' + i : ''}" aria-pressed="${l === i}">${wahl[i] !== null ? punkt(i) : ''}<span>${text(p[0])}</span></button>`).join('')}</div><div>${rechts.map((t, i) => { const v = wahl.indexOf(i); return `<button data-r="${i}" class="${v >= 0 ? 'p' + v : ''}" aria-pressed="${rr === i}">${punkt(v)}<span>${text(t)}</span></button>`; }).join('')}</div>`; $('pruefen').disabled = wahl.includes(null); };
+    $('paare').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return;
+      if (b.dataset.l !== undefined) { const i = +b.dataset.l; if (wahl[i] !== null) { wahl[i] = null; l = i; } else l = l === i ? null : i; } else { const i = +b.dataset.r, v = wahl.indexOf(i); if (v >= 0) { wahl[v] = null; rr = i; } else rr = rr === i ? null : i; }
+      if (l !== null && rr !== null) { wahl[l] = rr; l = rr = null; } zeige(); });
+    $('pruefen').addEventListener('click', () => { const passt = hierher.map((p, i) => rechts[wahl[i]] === p[1]), ok = passt.filter(Boolean).length, gut = ok === n; buche(gut, { form: 'paare' });
+      aufloesung(gut, gut ? f : 'Gelb markiert ist, was woanders lag:', '', `${ok} von ${n} richtig`, hierher.map((p, i) => `<p>${text(p[0])}: <b>${passt[i] ? text(p[1]) : `<mark>${text(p[1])}</mark>`}</b></p>`).join('') + `<p style="margin-top:8px">${text(e)}</p>` + ansatz(gut), gut ? '' : 'Noch nicht ganz'); });
+    zeige();
+  };
+  const folge = alle => { // Teile der Reihe nach antippen
+    const war = lies('folge', []), [f, teile, e] = [...mische([...alle])].sort((x, y) => war.includes(x[1].join(' ')) - war.includes(y[1].join(' ')))[0], satz = f === SATZ_DE || f === SATZ_EN; let vor; do vor = mische(teile.map((_, i) => i)); while (vor.every((x, i) => x === i)); let nach = []; gestellt++; los(teile.length * .8);
+    merke('folge', [...war, teile.join(' ')].slice(-8));
+    blatt(kopfzeile(f) + `<div id="folge" aria-label="Deine Reihenfolge"></div><div id="vorratFolge"></div><button class="haupt" id="pruefen">Prüfen</button>`, {});
+    const k = i => `<button data-i="${i}">${text(teile[i])}</button>`, zeige = () => { $('folge').innerHTML = nach.map(k).join(''); $('vorratFolge').innerHTML = vor.filter(i => !nach.includes(i)).map(k).join(''); $('pruefen').disabled = nach.length < teile.length; };
+    $('vorratFolge').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { nach.push(+b.dataset.i); zeige(); } }); $('folge').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { nach = nach.filter(i => i !== +b.dataset.i); zeige(); } });
+    $('pruefen').addEventListener('click', () => { const z = satz ? ' ' : ', ', gut = nach.every((x, i) => x === i); buche(gut, { form: 'folge' }); aufloesung(gut, f, nach.map(i => teile[i]).join(z), teile.join(z), `<p>${text(e)}</p>` + ansatz(gut)); });
+    zeige();
   };
   const frage = () => {
     if (th.gen) return rechne();
     if (th.typ) return { finden, sortieren, fehler: fehlerSuchen, lesen }[th.typ](aufgabe());
-    const { q: [f, alleA, e], nr: nummer } = aufgabe(), a = stufeT === 1 ? alleA.slice(0, 3) : alleA, misch = mische(a.map((t, i) => [t, i === 0])); gestellt++;
+    const w = Math.random(), art = vorige && vorige.form, P_ = PAARE_ZU[id], F_ = FOLGEN[id]; // nach einem Fehler kommt dieselbe Art noch einmal
+    if (F_ && (art === 'folge' || !art && w < (P_ ? .15 : .25))) return folge(F_);
+    if (P_ && (art === 'paare' || !art && w < .42)) return paare(P_);
+    const auf = aufgabe(), nr = auf.nr, m = auf.q[0].match(/^Welche(?: Wortart|s Satzglied) ist markiert\? (.+)$/), fest = typeof nr === 'number', leicht = Math.random() < .5;
+    if (m && ANTIPPEN[id] && (fest ? ANTIPPEN[id].includes(nr) : true) && (id === 'satzglieder' || leicht)) { // das Wort selbst suchen statt benennen
+      const g = auf.q[1][0], satz = m[1].replace(/\*([^*]+)\*/g, (_, t) => t.split(' ').map(x => `*${x}*`).join(' ')), n = satz.split(' ').filter(x => x.includes('*')).length;
+      return finden({ q: [g, [satz], auf.q[2]], nr, titel: `Tippe ${{ Präposition: 'die', Artikel: 'den' }[g] || 'das'} ${g} an${n > 1 ? ` (${n} Wörter)` : ''}.` });
+    }
+    if (fest && ZAHLEN[id] && ZAHLEN[id][nr]) return rechne({ ...auf, zahl: ZAHLEN[id][nr] });
+    const zusatz = fest && TIPPEN[id] && TIPPEN[id][nr] || (SYNONYME[auf.q[1][0]] || !fest ? [] : null);
+    if (zusatz && (stufeT > 1 || leicht)) return schreiben({ ...auf, zusatz });
+    los(); const { q: [f, alleA, e], nr: nummer } = auf, a = stufeT === 1 ? alleA.slice(0, 3) : alleA, misch = mische(a.map((t, i) => [t, i === 0])); gestellt++;
     blatt(`<h2>${th.name}</h2><p class="klein">${eine ? `${th.fach}, eine kleine Aufgabe vor dem Start` : `${th.fach}, ${richtig} von 3 gelöst`}</p><p id="frage">${text(f)}</p><div class="antw">${misch.map(([t], i) => `<button data-n="${i}">${text(t)}</button>`).join('')}</div>`, {});
     document.querySelector('.antw').addEventListener('click', ev => {
       const b = ev.target.closest('button'); if (!b) return;
@@ -1114,6 +1186,7 @@ function lernblock(fuer) { // ohne Angabe: gestörte Strecke in Tiefgang. fuer =
     });
   };
   const geschafft = alle => {
+    lerntGerade = false;
     if (eine) return fuer.fertig(alle); // Lernstand zählt mit, Schwierigkeit und Wiederholungsplan bleiben unberührt
     const fehler = gestellt - richtig; const patzer = lies('patzer', {}), n = fehler ? (patzer[id] || 0) + 1 : 0, runter = n >= GEDULD; // fehlerfrei: schwerer. Mit Fehlern: gleiche Stufe, erst nach GEDULD Blöcken in Folge leichter
     koennen[id] = Math.max(1, Math.min(3, stufeT + (fehler ? (runter ? -1 : 0) : 1))); patzer[id] = runter ? 0 : n; merke('patzer', patzer);
@@ -1378,7 +1451,8 @@ $('pause').addEventListener('click', () => { pausiert = !pausiert; knopf(); if (
 $('tempo').addEventListener('click', () => { schnell = !schnell; knopf(); });
 $('standKnopf').addEventListener('click', () => {
   const st = lies('stand', {}), z = Object.keys(THEMEN).filter(k => st[k]);
-  blatt(`<h2>Lernstand</h2><p class="klein">${z.length ? 'So viele Aufgaben waren beim ersten Versuch richtig.' : 'Noch keine Aufgaben gelöst. Sie kommen, wenn du neue Level freischaltest oder in Tiefgang eine gestörte Strecke frei machst.'}</p><div id="stand">${[...new Set(z.map(k => THEMEN[k].fach))].map(f => `<h3>${f}</h3>` + z.filter(k => THEMEN[k].fach === f).map(k => `<div><span>${THEMEN[k].name}</span><u style="--w:${st[k][0] / st[k][1] * 100}%"></u><span>${st[k][0]} / ${st[k][1]}</span></div>`).join('')).join('')}</div><button class="haupt" data-a="ok">Schließen</button>`, { ok() {} });
+  const tafel = statistik.tafel();
+  blatt(`<h2>Lernstand</h2>${tafel}${z.length && tafel ? '<h3>Nach Themen</h3>' : ''}<p class="klein">${z.length ? 'So viele Aufgaben waren beim ersten Versuch richtig.' : 'Noch keine Aufgaben gelöst. Sie kommen, wenn du neue Level freischaltest oder in Tiefgang eine gestörte Strecke frei machst.'}</p><div id="stand">${[...new Set(z.map(k => THEMEN[k].fach))].map(f => `<h3>${f}</h3>` + z.filter(k => THEMEN[k].fach === f).map(k => `<div><span>${THEMEN[k].name}</span><u style="--w:${st[k][0] / st[k][1] * 100}%"></u><span>${st[k][0]} / ${st[k][1]}</span></div>`).join('')).join('')}</div><button class="haupt" data-a="ok">Schließen</button>`, { ok() {} });
 });
 $('hilfeKnopf').addEventListener('click', () => blatt(`<h2>So geht’s</h2><p class="klein">Zieh Linien von Ort zu Ort. U-Boote fahren darauf hin und her. Die besondere Regel einer Karte zeigt dir der Knopf „?“ unten links.</p>
   <div class="antw">${ARTEN.map(a => `<div style="display:flex;gap:12px;align-items:center"><svg width="34" height="34" viewBox="-1.9 -1.9 3.8 3.8"><circle r="1.7" fill="#fffaf0" stroke="#07222e" stroke-width=".26"/><path d="${ORTE[a].d}" fill="${ORTE[a].farbe}"/></svg>${ORTE[a].name}</div>`).join('')}</div>
