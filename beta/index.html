@@ -74,6 +74,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 #menue{left:8px!important;bottom:50px!important}#unterLinks{bottom:50px!important}#jagd{max-width:calc(100vw - 16px)!important}#karteFrei{left:20px!important;right:20px!important;bottom:130px!important}
 #hinweis.gold{background:#ffd75e;color:#08202e;font-weight:700}#hinweis{position:absolute;left:6px;top:85px;width:fit-content;max-width:min(calc(100% - 46px),560px);font-size:16px;line-height:1.3;background:var(--deep);padding:9px 13px;border-radius:10px;pointer-events:none}
 #oben{gap:4px}#oben button{min-width:40px;width:40px}#zaehler{margin-left:4px;line-height:1}#punkte{margin:0;font-size:24px;line-height:.95}#mittel{margin:0;font-size:13px;white-space:nowrap}
+#ganz{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);z-index:2;background:rgba(7,34,46,.85);min-height:40px;font-size:16px;font-weight:600;white-space:nowrap}.flach #ganz{bottom:8px}
 body.gedreht{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden}
 .flach #auftrag{left:auto;right:6px;top:11px;max-width:calc(100% - 370px);font-size:14px;overflow:hidden}.flach #auftrag [data-tausch]{font-size:0;overflow:visible}.flach #auftrag [data-tausch]:after{content:"⇄";font-size:19px;line-height:1}
 .flach #unten{top:50px;bottom:0;right:auto;width:52px;flex-direction:column;justify-content:flex-start;padding:0 0 0 2px}.flach #linien{flex-direction:column}.flach #unten #linien button{width:50px;height:37px}
@@ -192,6 +193,7 @@ h1{font-size:46px;line-height:1;font-weight:700}
     <div id="hinweis" role="status" hidden></div>
     <div id="unterLinks"><div id="jagd" hidden></div><div id="lage" role="status" hidden></div></div>
     <div id="menue" hidden></div>
+    <button id="ganz" hidden>Ganze Karte</button>
   </div></div>
   <div id="unten"><div id="vorrat" role="group" aria-label="Freie U-Boote. Zieh eins auf eine Linie."></div><div id="linien"></div></div>
 </div>
@@ -544,12 +546,12 @@ $('regelKnopf').addEventListener('click', regel);
 function oeffne() {
   G.alt ??= lies('best', {})[G.karte] || 0; G.nr ??= Date.now(); if (G.alt && !(lies('rang', {})[G.karte] || []).length) merke('rang', { ...lies('rang', {}), [G.karte]: [{ p: G.alt, d: 0, nr: 0 }] }); leereMeldungen();
   K = KARTEN.find(k => k.id === G.karte); laeuft = true; pausiert = false; schnell = false; wahlLinie = 0; hell = false;
-  $('hub').hidden = $('start').hidden = true; $('spiel').hidden = false; $('menue').hidden = true; $('punkte').textContent = G.punkte; tafeln = []; felsig = {}; sandig = {}; wege = {}; if (!G.gerade) { G.gerade = true; G.bogen = {}; } ebbeSicht = G.ebbe ? 1 : 0; hofArt = ''; lagen = new WeakMap(); sicht = sichtZiel(); ausschnitt(); tafelZeit = 0; Klang.musik(K.musik || K.id); Klang.wecken(); netz(); groesse(); leiste(); knopf(); tipps(); hand = null; $('hand').hidden = true; if (lies('kannEs', false) && !lies('kenntVorrat', false)) sag('Neu: Unten links ist dein Vorrat. Zieh U-Boote von dort auf eine Linie. Auch fahrende kannst du anfassen und umsetzen.', 10);
+  $('hub').hidden = $('start').hidden = true; $('spiel').hidden = false; $('menue').hidden = true; $('punkte').textContent = G.punkte; tafeln = []; felsig = {}; sandig = {}; wege = {}; if (!G.gerade) { G.gerade = true; G.bogen = {}; } ebbeSicht = G.ebbe ? 1 : 0; hofArt = ''; lagen = new WeakMap(); sicht = sichtZiel(); ganzeKarte(); tafelZeit = 0; Klang.musik(K.musik || K.id); Klang.wecken(); netz(); groesse(); leiste(); knopf(); tipps(); hand = null; $('hand').hidden = true; if (lies('kannEs', false) && !lies('kenntVorrat', false)) sag('Neu: Unten links ist dein Vorrat. Zieh U-Boote von dort auf eine Linie. Auch fahrende kannst du anfassen und umsetzen.', 10);
 }
 function schritt(dt) {
   G.zeit += dt; G.rate = (G.rate || 0) * (1 - dt / 40);
   const druck = 1 + (stufe() - 1) * K.mehr + Math.max(0, stufe() - 6) ** 2 * .025; // ab Stufe 7 zieht es kräftig an
-  if (stufe() > (G.stufe || 1)) { G.stufe = stufe(); if (!G.strom) sag(`Stufe ${G.stufe}: Das Gebiet wächst!`, 2.5, 0); }
+  if (stufe() > (G.stufe || 1)) { G.stufe = stufe(); if (!G.strom) G.stufe > 3 && !lies('kenntZoom', false) ? (merke('kenntZoom', true), sag('Mit zwei Fingern kannst du die Karte größer ziehen und verschieben.', 7, 1)) : sag(`Stufe ${G.stufe}: Das Gebiet wächst!`, 2.5, 0); }
   if (K.baenke) { if (G.ebbe) G.ebbeZeit += dt; if (G.rest <= 0 || G.ebbe && G.ebbeZeit > EBBE_ENDE) wende(); }
   for (const o of G.orte) {
     o.alter += dt; if (o.dunkel) continue;
@@ -761,8 +763,11 @@ function nachAenderung(li, alt) { // Boote auf den neuen Weg setzen
   }
   netz(); leiste();
 }
-function bootWeg(s, l) {
-  const o = l.weg[s.i] ?? l.weg[0]; for (const a of s.ladung) if (zielArt(a) === G.orte[o].art) abladen(a, G.orte[o]); else G.orte[o].wartet.push(a);
+function naechsterHalt(s, l) { // Ort, an den ein fahrendes U-Boot gerade unterwegs ist. Steht es, dann der Ort, an dem es steht
+  const j = s.halt > 0 || !(s.t > 0) ? null : naechster(l, s.i, s.dir); return j === null || G.orte[l.weg[j]].dunkel ? l.weg[s.i] : l.weg[j];
+}
+function bootWeg(s, l, o = l.weg[s.i] ?? l.weg[0]) { // Ladung kommt an den Ort o, auch wenn er dadurch überfüllt ist
+  for (const a of s.ladung) if (zielArt(a) === G.orte[o].art) abladen(a, G.orte[o]); else G.orte[o].wartet.push(a);
   G.boote.splice(G.boote.indexOf(s), 1); G.frei++;
 }
 function bootDazu(li) {
@@ -808,13 +813,39 @@ function streckeBei(p) {
   G.linien.forEach((l, li) => strecken(l).forEach(([a, b], k) => { for (let t = .1; t < .95; t += .05) { const q = abst(punkt(li, a, b, t), p) - (li === wahlLinie ? 5 / mass : 0); if (q < d) { d = q; best = { li, k }; } } }));
   return best;
 }
+// Zwei Finger: Karte zoomen und verschieben. Der zweite Finger nimmt zurück, was der erste angefangen hat
+const finger = new Map(); let zange = null, beimLos = null, vorZug = null; // beimLos: wirkt erst beim Loslassen, damit ein Zoom nichts auslöst
+const imFeld = e => { const r = kasten(cv), z = zeiger(e); return { x: z.x - r.left, y: z.y - r.top }; };
+function abbrechen() {
+  beimLos = null; if (hand && !hand.gewaehlt) handLeer(); const z = zug; zug = null; if (!z || z.nurTipp || !vorZug) return;
+  const alt = vorZug[z.li], l = G.linien[z.li]; wahlLinie = z.vorher ?? wahlLinie;
+  if (alt.ring !== l.ring || alt.weg.join() !== l.weg.join()) { aendere(z.li, l => { l.weg = [...alt.weg]; l.ring = alt.ring; }); while (l.weg.length > 1 && G.frei && G.boote.filter(s => s.linie === z.li).length < alt.boote) bootDazu(z.li); }
+  if (l.weg.length < 2) l.weg = []; netz(); leiste(); speichern();
+}
+function fasseZange() { const [a, b] = [...finger.values()]; return { d: Math.max(20, abst(a, b)), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+cv.addEventListener('pointerdown', e => {
+  if (e.isPrimary) { finger.clear(); zange = null; } if (!laeuft) return; finger.set(e.pointerId, imFeld(e));
+  if (finger.size === 1) { vorZug = G.linien.map((l, i) => ({ weg: [...l.weg], ring: l.ring, boote: G.boote.filter(s => s.linie === i).length })); return; }
+  e.preventDefault(); e.stopImmediatePropagation(); if (finger.size > 2) return finger.delete(e.pointerId);
+  abbrechen(); $('menue').hidden = true; zange = fasseZange(); merke('kenntZoom', true);
+});
+document.addEventListener('pointermove', e => {
+  if (!finger.has(e.pointerId)) return; finger.set(e.pointerId, imFeld(e)); if (!zange || finger.size < 2) return;
+  const n = fasseZange(); zoome(blick.z * n.d / zange.d, zange, n); zange = n;
+}, true);
+for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, e => {
+  if (!finger.delete(e.pointerId)) return; if (zange) { zange = null; if (blick.z < 1.06) ganzeKarte(); }
+  const tu = beimLos; beimLos = null; if (tu && t === 'pointerup' && laeuft) tu();
+});
+cv.addEventListener('wheel', e => { if (!laeuft) return; e.preventDefault(); const p = imFeld(e); zoome(blick.z * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) / 300), p, p); if (blick.z < 1.01) ganzeKarte(); }, { passive: false }); // am Rechner mit dem Mausrad
+$('ganz').addEventListener('click', ganzeKarte);
 const stromPunkt = () => mitteVon(G.strom.a, G.strom.b); // liegt immer auf der Strecke
 cv.addEventListener('pointerdown', e => {
   if (!laeuft || zug) return; hell = false; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch {}
   $('menue').hidden = true;
   const p = welt(e), o = ortBei(p, 25 / mass);
-  if (hand) { if (hand.gewaehlt) { const z = linieBei(p); z ? setzeBoot(z) : handLeer(); } return; }
-  if (G.strom && abst(stromPunkt(), p) < 22 / mass && (o < 0 || abst(G.orte[o], p) > 17)) return repariere();
+  if (hand) { if (hand.gewaehlt) beimLos = () => { if (!hand || !hand.gewaehlt) return; const z = linieBei(p); z ? setzeBoot(z) : handLeer(); }; return; }
+  if (G.strom && abst(stromPunkt(), p) < 22 / mass && (o < 0 || abst(G.orte[o], p) > 17)) { beimLos = () => { if (G.strom) repariere(); }; return; }
   const g = griffBei(p), sb = bootBei(p); if (sb && (o < 0 || abst(G.orte[o], p) > 17 * gross) && (!g || abst(griffOrt(g), p) > abst(lagen.get(sb), p))) return greife(e, sb);
   if (g && (o < 0 || abst(griffOrt(g), p) < abst(G.orte[o], p))) {
     wahlLinie = g.li; zug = { id: e.pointerId, li: g.li, seite: g.seite === 'ring' ? 'hinten' : g.seite, griff: true, oeffnen: g.seite === 'ring', p, ab: p, letzter: -1 }; return leiste();
@@ -901,8 +932,13 @@ function zeigeHand(e) {
 function handLeer() { hand = null; $('hand').hidden = true; $('hand').innerHTML = ''; $('vorrat').classList.remove('an'); leiste(); speichern(); }
 function setzeBoot(ziel) { // ziel: Stelle auf einer Linie oder 'vorrat'
   let s = hand.boot; if (s && !G.boote.includes(s)) return handLeer();
-  if (ziel === 'vorrat') { if (s) { bootWeg(s, G.linien[s.linie]); Klang.spiele('setzen'); } return handLeer(); }
-  if (s && s.linie !== ziel.li) { bootWeg(s, G.linien[s.linie]); s = null; } // Ladung bleibt am letzten Ort und steigt dort wieder ein
+  if (s) { // wie bei Mini Metro: Die ganze Ladung wird dem nächsten Ort zugebucht, das U-Boot ist danach leer
+    const q = lagen.get(s); if (ziel !== 'vorrat' && ziel.li === s.linie && q) { const [a, b] = strecken(G.linien[ziel.li])[ziel.k]; if (abst(punkt(ziel.li, a, b, ziel.t), q) < 26 / mass) return handLeer(); } // fast an derselben Stelle losgelassen: nichts ändern
+    const voll = s.ladung.length; bootWeg(s, G.linien[s.linie], naechsterHalt(s, G.linien[s.linie])); s = null;
+    if (voll && !lies('kenntAbladen', false)) { merke('kenntAbladen', true); sag('Die Ladung ist jetzt am nächsten Ort und wartet dort.', 5); }
+    if (ziel === 'vorrat') { Klang.spiele('setzen'); return handLeer(); }
+  }
+  if (ziel === 'vorrat') return handLeer();
   if (!s) { if (!G.frei) return handLeer(); G.frei--; s = { linie: ziel.li, dir: 1, ladung: [] }; G.boote.push(s); }
   Object.assign(s, { i: ziel.k, dir: 1, t: ziel.t, halt: 0 }); lagen.delete(s); wahlLinie = ziel.li; merke('kenntVorrat', true); Klang.spiele('setzen'); netz(); handLeer();
 }
@@ -1081,8 +1117,16 @@ function ordne() {
     tafeln[i] = best; belegt.push(best.k);
   });
 }
-function ausschnitt() { mass = basis / sicht; gross = 1.1 * Math.max(1, sicht) ** .9; // 10 % größer, wie in der Spielekiste
-  ox = (RAND.links + feldB) / 2 - W / 2 * mass; oy = RAND.oben + (feldH - RAND.oben - RAND.unten) / 2 - H / 2 * mass; }
+const blick = { z: 1, x: 0, y: 0 }, ZOOM = 2.6; // eigener Zoom mit zwei Fingern, liegt über dem Ausschnitt des Spiels. x, y: Verschiebung in Bildpunkten
+function ausschnitt() {
+  gross = 1.1 * Math.max(1, sicht) ** .9; const z = blick.z, m = basis / sicht; mass = m * z;
+  blick.x = Math.min(0, Math.max(feldB * (1 - z), blick.x)); blick.y = Math.min(0, Math.max(feldH * (1 - z), blick.y)); // Karte bleibt immer im Bild
+  ox = ((RAND.links + feldB) / 2 - W / 2 * m) * z + blick.x; oy = (RAND.oben + (feldH - RAND.oben - RAND.unten) / 2 - H / 2 * m) * z + blick.y;
+}
+function zoome(z, von, nach) { // was unter von lag, liegt danach unter nach
+  z = Math.min(ZOOM, Math.max(1, z)); const k = z / blick.z; blick.x = nach.x - (von.x - blick.x) * k; blick.y = nach.y - (von.y - blick.y) * k; blick.z = z; ausschnitt(); $('ganz').hidden = z === 1;
+}
+function ganzeKarte() { zoome(1, { x: 0, y: 0 }, { x: 0, y: 0 }); }
 function zeichen(art, x, y, r, farbe) { cx.save(); cx.translate(x, y); cx.scale(r, r); cx.fillStyle = farbe; cx.fill(P[art]); cx.restore(); }
 function boot(typ, x, y, w, farbe, last, phase = .5) {
   const { l, b, platz, mitte, kammern } = BOOTE[typ], dunkel = '#07222e'; if (kammern) { const m = last.filter(a => a === 'muschel'), x = last.filter(a => a !== 'muschel'); last = [m[0], m[1], x[0], x[1], m[2], m[3], x[2], x[3]]; } cx.save(); cx.translate(x, y); cx.rotate(w); cx.scale(gross * BOOTGROESSE, gross * BOOTGROESSE);
@@ -1246,7 +1290,7 @@ for (const id of ['ton']) { $(id).addEventListener('click', () => { tonAn = !ton
 for (const art of ['pointerup', 'click']) document.addEventListener(art, () => { if (!$('spiel').hidden || !$('brett').hidden) Klang.wecken(); });
 addEventListener('pagehide', speichern); new ResizeObserver(groesse).observe($('feld'));
 
-if (location.hash === '#test') window.TG = { leiste, mitteAuf: (a, b) => { const p = mitteVon(a, b); return { x: p.x * mass + ox, y: p.y * mass + oy }; }, get bahnen() { return bahnen; }, get tafeln() { return tafeln; }, kruemmung, verlauf, sag, leereMeldungen, get meldung() { return jetztDa; }, get wartend() { return wartend; }, ERFOLGE, erfolgBlatt, jagdText, get dist() { return dist; }, erfolgListe, ueberBank, umdrehen, wende, repariere, imZug, faktor, blatt, get G() { return G; }, get K() { return K; }, KARTEN, beginne, schritt, aendere, bootDazu, netz, strecken, durchFels, tunnelBelegt, get laeuft() { return laeuft; }, get griffe() { return griffe.map(g => ({ ...g, ...(q => ({ x: q.x * mass + ox, y: q.y * mass + oy }))(griffOrt(g)) })); }, mitte: (li, a, b, t = .5) => { const q = punkt(li, a, b, t); return { x: q.x * mass + ox, y: q.y * mass + oy }; }, AUFTRAEGE, tafeln: () => tafeln, ordne, lage: i => lagen.get(G.boote[i]), fertigSicht() { sicht = sichtZiel(); ausschnitt(); }, stufe, punktAuf: i => ({ x: G.orte[i].x * mass + ox, y: G.orte[i].y * mass + oy }), lage2: i => { const q = lagen.get(G.boote[i]); return { x: q.x * mass + ox, y: q.y * mass + oy }; }, lauf: v => { laeuft = v; } };
+if (location.hash === '#test') window.TG = { leiste, blick, sagHand: () => hand, get zug() { return zug; }, mitteAuf: (a, b) => { const p = mitteVon(a, b); return { x: p.x * mass + ox, y: p.y * mass + oy }; }, get bahnen() { return bahnen; }, get tafeln() { return tafeln; }, kruemmung, verlauf, sag, leereMeldungen, get meldung() { return jetztDa; }, get wartend() { return wartend; }, ERFOLGE, erfolgBlatt, jagdText, get dist() { return dist; }, erfolgListe, ueberBank, umdrehen, wende, repariere, imZug, faktor, blatt, get G() { return G; }, get K() { return K; }, KARTEN, beginne, schritt, aendere, bootDazu, netz, strecken, durchFels, tunnelBelegt, get laeuft() { return laeuft; }, get griffe() { return griffe.map(g => ({ ...g, ...(q => ({ x: q.x * mass + ox, y: q.y * mass + oy }))(griffOrt(g)) })); }, mitte: (li, a, b, t = .5) => { const q = punkt(li, a, b, t); return { x: q.x * mass + ox, y: q.y * mass + oy }; }, AUFTRAEGE, tafeln: () => tafeln, ordne, lage: i => lagen.get(G.boote[i]), fertigSicht() { sicht = sichtZiel(); ausschnitt(); }, stufe, punktAuf: i => ({ x: G.orte[i].x * mass + ox, y: G.orte[i].y * mass + oy }), lage2: i => { const q = lagen.get(G.boote[i]); return { x: q.x * mass + ox, y: q.y * mass + oy }; }, lauf: v => { laeuft = v; } };
 startseite(); requestAnimationFrame(takt); spielBereit = true;
 })();
 </script>
