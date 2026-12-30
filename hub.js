@@ -54,9 +54,11 @@ function starteHub({ $, blatt, lies, merke, lernblock, startseite, bootBild, ein
   }
 
   // ---------- Spielfeld ----------
+  function musikAn() { const an = !spiel.musikWahl || lies('musik-' + spiel.id, true); $('musikKnopf').hidden = !spiel.musikWahl; $('musikKnopf').setAttribute('aria-pressed', an); Klang.musik(an ? spiel.musik : null); }
+  $('musikKnopf').addEventListener('click', () => { merke('musik-' + spiel.id, !lies('musik-' + spiel.id, true)); musikAn(); });
   function spiele_(n, lauf) {
     stufe = n; zeige('brett'); $('brett').className = spiel.id; $('titel').textContent = `Level ${n}`; fest(''); $('extra').hidden = !(spiel.alle || spiel.neu); $('extra').textContent = spiel.alle ? 'Hinweise' : 'Neu';
-    spiel.starte(n, $('platz'), lauf && lauf.stufe === n ? lauf.z : null); spiel.sichern(); Klang.musik(spiel.musik); Klang.wecken(); uhrAn();
+    spiel.starte(n, $('platz'), lauf && lauf.stufe === n ? lauf.z : null); spiel.sichern(); musikAn(); Klang.wecken(); uhrAn();
   }
   let bereit = false, rest = 0, stossBereit = false, stossRest = 0;
   const tippBereit = () => { if (spricht || $('festKnopf')) return; for (const [ist, id, name] of [[stossBereit, 'stossKnopf', 'Denkanstoß'], [bereit, 'tippKnopf', 'Tipp']]) if (ist && !$(id)) $('zeile').insertAdjacentHTML('beforeend', `<button id="${id}">${name}</button>`); };
