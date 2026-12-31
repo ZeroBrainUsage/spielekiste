@@ -1,6 +1,6 @@
 // Zeigt, ob das Spiel schon auf dem Gerät gespeichert ist, und holt neue Fassungen, wenn gerade niemand spielt.
 (() => {
-  const start = document.getElementById('start'), blatt = document.getElementById('blatt'), NAME = 'Tiefgang Beta', MERK = 'kiste-beta-gezeigt';
+  const start = document.getElementById('hub'), blatt = document.getElementById('blatt'), NAME = 'Die Spielekiste Beta', MERK = 'kiste-beta-gezeigt';
   if (!('serviceWorker' in navigator) || !window.caches) return;
   const sw = navigator.serviceWorker, app = navigator.standalone === true || matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches;
   const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1, nurSafari = apple && !app;
