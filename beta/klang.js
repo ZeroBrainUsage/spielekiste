@@ -16,6 +16,24 @@ function Klangwerk(ac, ziel) {
   function wal(t, nr) { const p = proben[nr % 3]; if (!p) return; const s = ac.createBufferSource(), g = ac.createGain(), h = ac.createGain(); s.buffer = p; g.gain.value = .42; h.gain.value = .12; s.connect(g); g.connect(musik); s.connect(h); h.connect(echoAn); s.start(t); }
   const flaeche = (ms, t, l, laut) => ms.forEach((m, i) => ton('triangle', hz(m) * (1 + i * .0015), t, l * .4, l * .75, laut));
 
+  // Koto: gezupfte Saite, einmal je Ton berechnet (Karplus-Strong). Eigener Ausgang, damit sich die Musik sofort abschalten lässt
+  let ruhig = null; const saiten = {}, neuerAusgang = () => { if (ruhig) { const alt = ruhig; alt.gain.setTargetAtTime(0, ac.currentTime, .15); setTimeout(() => alt.disconnect(), 1500); } ruhig = null; };
+  const ausgang = () => { if (!ruhig) { ruhig = ac.createGain(); ruhig.gain.value = .55; ruhig.connect(musik); const h = ac.createGain(); h.gain.value = .22; ruhig.connect(h); h.connect(echoAn); } return ruhig; };
+  function saite(m) {
+    if (saiten[m]) return saiten[m]; const f = hz(m), n = Math.floor(RATE / f - .5), rest = RATE / f - .5 - n, b = ac.createBuffer(1, RATE * 4, RATE), d = b.getChannelData(0), ring = new Float32Array(n + 1); let v = 0, sp = 0;
+    for (let i = 0; i <= n; i++) ring[i] = v = v * .55 + (Math.random() * 2 - 1) * .45; // weicher Anschlag
+    for (let i = 0, k = 0; i < d.length; i++) { const x = ring[k % (n + 1)], y = ring[(k + 1) % (n + 1)], neu = (x * (.5 - rest * .5) + y * .5 + sp * rest * .5) * .9975; sp = x; d[i] = x * Math.min(1, (d.length - i) / RATE); ring[k % (n + 1)] = neu; k++; }
+    return saiten[m] = b;
+  }
+  function zupf(m, t, laut) { const s = ac.createBufferSource(), g = ac.createGain(), q = ac.createBiquadFilter(); s.buffer = saite(m); q.type = 'lowpass'; q.frequency.value = 2600; g.gain.value = laut; s.connect(q); q.connect(g); g.connect(ausgang()); s.start(t); }
+  function floete(m, t, l, laut) { // Bambusflöte: weicher Ansatz von unten, spätes Vibrato, etwas Atem
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), g2 = ac.createGain(), vib = ac.createOscillator(), tief = ac.createGain(), f = hz(m); g2.gain.value = .16; o2.type = 'triangle';
+    for (const [x, k] of [[o, 1], [o2, 2]]) { x.frequency.setValueAtTime(f * k * .985, t); x.frequency.linearRampToValueAtTime(f * k, t + .35); tief.connect(x.frequency); }
+    vib.frequency.value = 4.3; tief.gain.setValueAtTime(0, t); tief.gain.setValueAtTime(0, t + l * .4); tief.gain.linearRampToValueAtTime(f * .006, t + l * .8); vib.connect(tief);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(laut, t + .5); g.gain.setValueAtTime(laut, t + l * .55); g.gain.linearRampToValueAtTime(0, t + l); o.connect(g); o2.connect(g2); g2.connect(g); g.connect(ausgang()); for (const x of [o, o2, vib]) { x.start(t); x.stop(t + l + .05); }
+    zisch(t, .3, l * .7, laut * .12, 'bandpass', f * 2, 0, ausgang());
+  }
+
   // Stücke: laenge = Sekunden je Takt, akkorde wandern taktweise durch
   const STUECKE = {
     bucht: { laenge: 4, spiel(n, t) { // Leichter Elektroklang: Motorbrummen, weiche Tonfolge, Sonar, Wellen
@@ -60,6 +78,12 @@ function Klangwerk(ac, ziel) {
       const M = [[], [], [[0, 74, 1.5], [1.5, 76, .5], [2, 77, 1], [3, 76, 1], [4, 74, 2]], [[0, 72, 1], [1, 74, 1], [2, 69, 3]], [[0, 77, 1], [1, 76, 1], [2, 74, 1], [3, 72, 1.5], [4.5, 74, .5], [5, 76, 1]], [[0, 74, 4]], [[0, 69, 1], [1, 71, 1], [2, 72, 1], [3, 74, 1], [4, 72, 1], [5, 71, 1]], [[0, 69, 2], [2, 67, 1], [3, 69, 3]]][i];
       M.forEach(([x, m, l]) => { ton('square', hz(m), t + x * s, .04, l * s * .85, .028); ton('triangle', hz(m), t + x * s, .04, l * s * .9, .09); ton('triangle', hz(m - 5), t + x * s, .04, l * s * .85, .03); });
     } },
+    sudoku: { laenge: 7, spiel(n, t) { // Koto und Bambusflöte: wenige leise Töne, lange Pausen, jedes Mal anders gesetzt, kein Schlagzeug
+      const skala = [62, 64, 67, 69, 71, 74, 76]; if (n === 0) this.ort = 3; const geh = () => { this.ort = Math.max(0, Math.min(6, this.ort + wuerfel([-2, -1, -1, 1, 1, 2]))); return skala[this.ort]; };
+      if (n % 4 === 3) { const a = 2 + Math.floor(Math.random() * 2); this.ort = a; floete(skala[a], t + .8, 2.6, .032); floete(skala[a - 1 - Math.floor(Math.random() * 2)], t + 3.3, 3.2, .028); return; } // Flöte antwortet allein
+      if (n % 2 === 0) zupf([50, 55, 52, 57][(n >> 1) % 4], t + .1, .2);
+      let x = .9 + Math.random() * .5; const z = wuerfel([2, 3, 3, 4]); for (let i = 0; i < z; i++) { zupf(geh(), t + x, .17 - i * .015); x += wuerfel([.75, 1.1, 1.5]); }
+    } },
     meerstrom: { laenge: 3.2, spiel(n, t) { // helles, fließendes Auf und Ab
       const g = [48, 45, 41, 43][(n >> 1) % 4], s = this.laenge / 16, ak = [0, 7, 12, 16, 19, 24].map(x => g + 12 + (x === 16 && g === 45 ? 15 : x)); flaeche([g, g + 7], t, this.laenge, .045);
       for (let i = 0; i < 16; i++) { if (i % 4 === 3) continue; const f = hz(ak[i < 8 ? i % 6 : 5 - i % 6]); ton('triangle', f, t + i * s, .01, .3, i % 4 ? .045 : .08); if (i % 4 === 0) ton('sine', f * 2, t + i * s, .01, .3, .03, echoAn); }
@@ -100,7 +124,7 @@ function Klangwerk(ac, ziel) {
   const bach = ac.createGain(), bq = ac.createBiquadFilter(), bs = ac.createBufferSource(); bach.gain.value = 0; bq.type = 'bandpass'; bq.frequency.value = 950; bq.Q.value = .5; bs.buffer = rausch; bs.loop = true; bs.connect(bq); bq.connect(bach); bach.connect(effekt); bs.start();
   const wasser = v => bach.gain.setTargetAtTime(v * .22, ac.currentTime, v ? .12 : .3);
   const tropfen = (t, v) => { for (let i = 0; i < 1 + v * 4; i++) if (Math.random() < .75) { const f = 450 + Math.random() * 1100; ton('sine', f, t + Math.random() * .12, .004, .05 + Math.random() * .05, v * (.03 + Math.random() * .06), effekt, f * (1.3 + Math.random() * .5)); } };
-  return { STUECKE, EFFEKTE, musik, proben, wasser, tropfen };
+  return { STUECKE, EFFEKTE, neuerAusgang, musik, proben, wasser, tropfen };
 }
 
 // Steuerung im Spiel. Safari gibt Ton erst nach dem ersten Antippen frei, darum wecken() bei jeder Berührung.
@@ -124,7 +148,7 @@ const Klang = (() => {
       if (!bereit() || !karte) return; if (naechste < ac.currentTime) naechste = ac.currentTime + .08;
       while (naechste < ac.currentTime + .5) { const s = werk.STUECKE[karte]; s.spiel(nr++, naechste); naechste += s.laenge; }
     },
-    musik(k) { if (k !== karte) { karte = k; nr = 0; naechste = 0; this.lade(); } },
+    musik(k) { if (k !== karte) { karte = k; nr = 0; naechste = 0; if (werk) werk.neuerAusgang(); this.lade(); } },
     leise(an) { if (!ac || an === leiser) return; leiser = an; werk.musik.gain.setTargetAtTime(an ? .22 : .8, ac.currentTime, .25); },
     spiele(name) {
       if (!bereit()) return; const t = ac.currentTime;

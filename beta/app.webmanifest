@@ -1,8 +1,8 @@
 {
- "name": "Tiefgang Beta",
- "short_name": "Tiefgang Beta",
+ "name": "Spielekiste Beta",
+ "short_name": "Kiste Beta",
  "lang": "de",
- "id": "./",
+ "id": "/spielekiste/beta/",
  "start_url": "./",
  "scope": "./",
  "display": "fullscreen",
