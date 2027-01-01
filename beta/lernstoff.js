@@ -56,6 +56,15 @@ function teilerTrick(x, t, z) {
   return { tipp: regel, trick: [regel, t === 2 || t === 5 ? `Die nächste solche Zahl nach ${x} ist ${z}.` : `Quersumme von ${z}: ${qs(z).join(' + ')} = ${sum(z)}. Das passt${t === 6 ? ', und die Zahl ist gerade' : ''}.`] };
 }
 
+// Was in Klasse 5, erstes Halbjahr (Realschule BW), noch nicht dran war. true = ganzes Thema, sonst die Nummern der Fragen. Zum Freigeben hier einfach löschen.
+const SPAETER = {
+  aegypten: true, griechen: true, roemer: true, mittelalter: true, zeit: [2, 3, 4, 5, 8, 10, 11], // Geschichte beginnt je nach Schule erst in Klasse 6
+  trennen: true, wasser: [4, 5], landschaften: true, // Dichte, Stoffe trennen, Küste und Alpen kommen später
+  fische: [4, 7], karte: [9], kontinente: [11], // Metamorphose, Seitenlinienorgan, Höhenlinien, Längenkreise
+  vergangenheit: true, gegenwart: [7], bausteine_en: [3, 4, 6, 8, 10], // Vergangenheit, Form mit -ing, Steigerung, some/any und much/many
+  flaeche: ['Fläche'] // nur der Umfang, den kennt man aus der Grundschule
+};
+const istDran = id => SPAETER[id] !== true, frageDran = (id, x) => istDran(id) && !(SPAETER[id] || []).includes(x);
 const THEMEN = {
   wortarten: { fach: 'Deutsch', name: 'Wortarten',
     schwer: [4, 6, 7, 9, 12], ansatz: 'Frag dich: Tut jemand etwas (Verb), ist es ein Ding oder Lebewesen (Nomen), sagt es, wie etwas ist (Adjektiv), oder wo etwas ist (Präposition)?', fragen: [
@@ -235,9 +244,9 @@ const THEMEN = {
     const [g, k, f] = eins([['km', 'm', 1000], ['m', 'cm', 100], ['cm', 'mm', 10], ['kg', 'g', 1000], ['t', 'kg', 1000], ['h', 'min', 60], ['min', 's', 60]]), n = st > 2 ? zufall(11, 35) : zufall(2, 9);
     if (st > 1 && Math.random() < .4) return { ...einheitTrick(n, f, true), art: 'zurück', frage: `Wie viele ${g} sind ${zahl(n * f)} ${k}?`, loesung: n, einheit: g, weg: [`${zahl(f)} ${k} = 1 ${g}`, `Wie oft passt ${zahl(f)} in ${zahl(n * f)}?`, `${zahl(n * f)} : ${zahl(f)} = ${n}, also ${n} ${g}`] };
     return { ...einheitTrick(n, f), art: 'hin', frage: `Wie viele ${k} sind ${n} ${g}?`, loesung: n * f, einheit: k, weg: [`1 ${g} = ${zahl(f)} ${k}`, `${n} ${g} = ${n} · ${zahl(f)} ${k}`, `${n} · ${zahl(f)} = ${zahl(n * f)}, also ${zahl(n * f)} ${k}`] }; } },
-  flaeche: { fach: 'Mathe', name: 'Umfang und Fläche', gen(st = 2) {
+  flaeche: { fach: 'Mathe', name: frageDran('flaeche', 'Fläche') ? 'Umfang und Fläche' : 'Umfang', gen(st = 2) {
     const [u, o] = [0, [2, 9], [2, 12], [11, 25]][st], a = zufall(u + 1, o), b = zufall(u, a - 1), text = `Ein Rechteck ist ${a} m lang und ${b} m breit.`;
-    return Math.random() < .5
+    return !frageDran('flaeche', 'Fläche') || Math.random() < .5
       ? { tipp: `Rechne erst ${a} + ${b}. Das ist der halbe Umfang.`, trick: [`Länge und Breite sind der halbe Umfang: ${a} + ${b} = ${a + b}`, `Verdoppeln: 2 · ${a + b} = ${2 * (a + b)}`], art: 'Umfang', frage: `${text} Wie groß ist der Umfang?`, loesung: 2 * (a + b), einheit: 'm', weg: ['Umfang = 2 · Länge + 2 · Breite', `2 · ${a} m + 2 · ${b} m`, `${2 * a} m + ${2 * b} m = ${2 * (a + b)} m`] }
       : { tipp: `Fläche = Länge · Breite. ${malTrick(a, b).tipp}`, trick: malTrick(a, b).s, art: 'Fläche', frage: `${text} Wie groß ist die Fläche?`, loesung: a * b, einheit: 'm²', weg: ['Fläche = Länge · Breite', `${a} m · ${b} m = ${a * b} m²`] }; } },
   quadrate: { fach: 'Mathe', name: 'Quadratzahlen und Teilbarkeit', gen(st = 2) {
@@ -278,17 +287,17 @@ const THEMEN = {
     ['Wozu dient die dicke Fettschicht der Wale?', ['Sie hält warm', 'zum Atmen', 'zum Hören', 'zum Steuern'], 'Wale sind gleichwarm. Das Fett schützt sie im kalten Wasser.'],
     ['Wo entwickeln sich die Larven von Fröschen?', ['im Wasser', 'in der Erde', 'auf Bäumen'], 'Kaulquappen atmen zuerst mit Kiemen.'] ] },
   wasser: { fach: 'Natur', name: 'Wasser',
-    schwer: [3, 4, 5, 7], ansatz: 'Denk an die drei Zustände fest, flüssig und gasförmig. Beim Erwärmen geht es in diese Richtung, beim Abkühlen zurück. Ob etwas schwimmt, entscheidet die Dichte.', fragen: [
-    ['Bei welcher Temperatur siedet Wasser am Meer ungefähr?', ['100 °C', '0 °C', '50 °C', '200 °C'], 'Bei etwa 100 °C wird flüssiges Wasser zu Wasserdampf.'],
-    ['Wie heißt der Übergang von flüssig zu gasförmig?', ['verdampfen', 'erstarren', 'schmelzen', 'kondensieren'], 'Flüssig zu gasförmig heißt verdampfen. Der umgekehrte Weg heißt kondensieren.'],
-    ['Wie heißt der Übergang von fest zu flüssig?', ['schmelzen', 'erstarren', 'verdampfen', 'kondensieren'], 'Eis schmilzt bei 0 °C zu Wasser.'],
+    schwer: [3, 4, 5, 7], ansatz: 'Denk an die drei Zustände fest, flüssig und gasförmig. Beim Erwärmen geht es in diese Richtung, beim Abkühlen zurück.', fragen: [
+    ['Bei welcher Temperatur kocht Wasser?', ['100 °C', '0 °C', '50 °C', '200 °C'], 'Bei etwa 100 °C wird flüssiges Wasser zu Wasserdampf.'],
+    ['Wie nennt man das? Wasser wird zu Dampf.', ['verdampfen', 'erstarren', 'schmelzen', 'kondensieren'], 'Flüssig zu gasförmig heißt verdampfen. Der umgekehrte Weg heißt kondensieren.'],
+    ['Wie nennt man das? Eis wird zu Wasser.', ['schmelzen', 'erstarren', 'verdampfen', 'kondensieren'], 'Eis schmilzt bei 0 °C zu Wasser.'],
     ['Was passiert mit Wasser beim Gefrieren?', ['Es dehnt sich aus', 'Es schrumpft', 'Es wird schwerer', 'Es löst sich auf'], 'Eis braucht mehr Platz als Wasser. Darum platzen volle Flaschen im Gefrierfach.'],
     ['Warum schwimmt Eis auf Wasser?', ['Es hat eine kleinere Dichte', 'Es ist kälter', 'Es ist glatt', 'Es ist härter'], 'Ein Liter Eis wiegt weniger als ein Liter Wasser.'],
     ['Ein Körper schwebt im Wasser. Was gilt?', ['gleiche Dichte wie Wasser', 'größere Dichte als Wasser', 'kleinere Dichte als Wasser'], 'Größere Dichte: sinken. Kleinere Dichte: aufsteigen. Gleiche Dichte: schweben.'],
-['Wie heißt der Übergang von flüssig zu fest?', ['erstarren', 'schmelzen', 'verdampfen', 'kondensieren'], 'Wasser erstarrt bei 0 °C zu Eis.'],
-    ['Wie heißt der Übergang von gasförmig zu flüssig?', ['kondensieren', 'erstarren', 'schmelzen', 'verdampfen'], 'Das siehst du an der beschlagenen Fensterscheibe.'],
+['Wie nennt man das? Wasser wird zu Eis.', ['erstarren', 'schmelzen', 'verdampfen', 'kondensieren'], 'Wasser erstarrt bei 0 °C zu Eis.'],
+    ['Wie nennt man das? Dampf wird wieder zu Wasser.', ['kondensieren', 'erstarren', 'schmelzen', 'verdampfen'], 'Das siehst du an der beschlagenen Fensterscheibe.'],
     ['Bei welcher Temperatur gefriert Süßwasser?', ['0 °C', '10 °C', '−50 °C', '100 °C'], 'Bei 0 °C wird Wasser zu Eis. Salzwasser braucht es etwas kälter.'],
-    ['Was sinkt im Wasser?', ['ein Stein', 'ein Korken', 'ein Eiswürfel', 'ein Holzstück'], 'Ein Stein hat eine größere Dichte als Wasser.'],
+    ['Was sinkt im Wasser?', ['ein Stein', 'ein Korken', 'ein Eiswürfel', 'ein Holzstück'], 'Ein Stein ist schwerer als genauso viel Wasser. Darum geht er unter.'],
     ['Was löst sich gut in Wasser?', ['Zucker', 'Sand', 'Öl', 'Eisen'], 'Zucker verteilt sich so fein, dass du ihn nicht mehr siehst.'] ] },
   trennen: { fach: 'Natur', name: 'Stoffe trennen',
     schwer: [2, 4, 7], ansatz: 'Überleg, worin sich die Stoffe unterscheiden: Größe (sieben, filtrieren), Siedetemperatur (eindampfen), Dichte (absetzen lassen) oder Magnetismus.', fragen: [
@@ -302,8 +311,8 @@ const THEMEN = {
     ['Wie heißt das, was beim Filtrieren im Filter bleibt?', ['Rückstand', 'Filtrat', 'Dampf'], 'Im Filter bleibt der Rückstand. Das Filtrat läuft durch.'],
     ['Was ist Salzwasser?', ['eine Lösung', 'ein Reinstoff', 'ein Metall'], 'Das Salz ist im Wasser gelöst. Du siehst keine einzelnen Körner mehr.'],
     ['Wohin gehören leere Marmeladengläser?', ['in den Glascontainer', 'in den Biomüll', 'in die Papiertonne'], 'Getrenntes Altglas wird eingeschmolzen und wiederverwendet.'] ] },
-  zeit: { fach: 'Geschichte', name: 'Zeit und Quellen',
-    schwer: [4, 5, 8, 11], ansatz: 'Stell dir einen Zeitstrahl vor. In der Mitte steht Christi Geburt. Davor zählt man rückwärts: Je größer die Zahl vor Christus, desto länger ist es her.', fragen: [
+  zeit: { fach: 'Geschichte', name: 'Früher und heute',
+    schwer: [4, 5, 8, 11], ansatz: 'Überleg, was du schon über früher weißt, zum Beispiel aus dem Museum. Oft hilft auch das Wort selbst: In „Jahrhundert“ steckt „hundert“.', fragen: [
     ['Was bedeutet „v. Chr.“?', ['vor Christi Geburt', 'viele Jahre her', 'von Christen'], 'Unsere Zeitrechnung teilt die Jahre in „vor Christus“ und „nach Christus“.'],
     ['Wie viele Jahre hat ein Jahrhundert?', ['100', '10', '1.000', '50'], 'Im Wort steckt „hundert“. Ein Jahrtausend hat 1.000 Jahre.'],
     ['Wie nennt man alles, woraus wir etwas über die Vergangenheit erfahren?', ['Quellen', 'Märchen', 'Epochen', 'Legenden'], 'Zum Beispiel Urkunden, Bilder, Werkzeuge, Gebäude und Erzählungen von Zeitzeugen.'],
@@ -315,7 +324,14 @@ const THEMEN = {
     ['Was war in der Jungsteinzeit neu?', ['Menschen wurden sesshaft und bauten Getreide an', 'Menschen entdeckten das Feuer', 'Menschen bauten Eisenbahnen'], 'Aus Jägern und Sammlern wurden Bauern. Feuer nutzten die Menschen schon lange vorher.'],
     ['Woraus waren viele Werkzeuge in der Steinzeit?', ['aus Feuerstein', 'aus Eisen', 'aus Plastik', 'aus Stahl'], 'Feuerstein lässt sich zu scharfen Klingen schlagen. Eisen nutzte man erst viel später.'],
     ['Welche Quelle besteht nicht aus Text?', ['ein Tonkrug', 'ein Tagebuch', 'ein Brief', 'ein Vertrag'], 'Auch ein Tonkrug erzählt etwas: Form, Bilder und Reste verraten, wie die Menschen lebten.'],
-    ['Welche Reihenfolge stimmt?', ['Steinzeit, Antike, Mittelalter', 'Antike, Steinzeit, Mittelalter', 'Mittelalter, Antike, Steinzeit'], 'Zuerst kam die Steinzeit, dann die Antike mit Griechen und Römern, danach das Mittelalter.'] ] },
+    ['Welche Reihenfolge stimmt?', ['Steinzeit, Antike, Mittelalter', 'Antike, Steinzeit, Mittelalter', 'Mittelalter, Antike, Steinzeit'], 'Zuerst kam die Steinzeit, dann die Antike mit Griechen und Römern, danach das Mittelalter.'],
+    ['Wer wohnte im Mittelalter auf einer Burg?', ['Ritter', 'Piraten', 'Steinzeitmenschen', 'Cowboys'], 'Auf einer Burg lebte ein Ritter oder Adliger mit seiner Familie, dazu Mägde und Knechte.'],
+    ['Wie viele Jahre hat ein Jahrtausend?', ['1.000', '100', '10', '10.000'], 'Im Wort steckt „tausend“. Ein Jahrhundert hat 100 Jahre.'],
+    ['Womit reisten viele Menschen, bevor es Züge und Autos gab?', ['mit der Kutsche', 'mit dem Motorrad', 'mit dem Flugzeug', 'mit der U-Bahn'], 'Pferde zogen die Kutschen. Die meisten Leute gingen aber zu Fuß.'],
+    ['Wozu hatten viele Burgen einen Graben?', ['zum Schutz vor Angreifern', 'zum Baden', 'um Fische zu züchten', 'damit es schöner aussieht'], 'Angreifer kamen so schlechter an die Mauer heran. Hinein ging es nur über die Brücke.'],
+    ['Wo kannst du dir echte Dinge aus früheren Zeiten ansehen?', ['im Museum', 'im Supermarkt', 'im Schwimmbad', 'an der Tankstelle'], 'Museen sammeln alte Dinge und erklären, wozu man sie benutzt hat.'],
+    ['Welche Erfindung ist die neueste?', ['das Smartphone', 'das Rad', 'die Dampflok', 'das Buch'], 'Smartphones gibt es erst seit etwa 30 Jahren. Das Rad ist schon mehrere Tausend Jahre alt.'],
+    ['Was malten Menschen in der Steinzeit oft an Höhlenwände?', ['Tiere', 'Autos', 'Burgen', 'Landkarten'], 'Man sieht dort zum Beispiel Pferde und Stiere, also Tiere, die sie kannten.'] ] },
   aegypten: { fach: 'Geschichte', name: 'Altes Ägypten',
     schwer: [3, 7, 9, 10], ansatz: 'Denk an den Nil, denn von ihm hing alles ab: Wasser, Felder und Vorräte. An der Spitze stand der Pharao, und die Menschen glaubten an ein Leben nach dem Tod.', fragen: [
     ['Wie hieß der Herrscher im alten Ägypten?', ['Pharao', 'Kaiser', 'Konsul', 'Sultan'], 'Der Pharao herrschte über das ganze Land und galt als göttlich.'],
@@ -444,7 +460,7 @@ const THEMEN = {
     ['Was heißt „submarine“ auf Deutsch?', ['U-Boot', 'Untertasse', 'Seestern', 'Anker'], '„Sub“ bedeutet unter und „marine“ gehört zum Meer.'],
     ['Was heißt „also“ auf Deutsch?', ['auch', 'also', 'als', 'alle'], 'Das deutsche Wort „also“ heißt auf Englisch „so“.'] ] },
   gegenwart: { fach: 'Englisch', name: 'Englisch: Gegenwart',
-    schwer: [4, 7, 9, 11], ansatz: 'Schau zuerst, wer etwas tut. Bei he, she und it bekommt das Verb ein s. Passiert es gerade jetzt, brauchst du am, is oder are und die Form mit -ing.', fragen: [
+    schwer: [4, 7, 9, 11], ansatz: 'Schau zuerst, wer etwas tut. Bei he, she und it bekommt das Verb ein s. Bei „be“ heißt es I am, he is und they are.', fragen: [
     ['Was passt in die Lücke? She ___ in Stuttgart.', ['lives', 'live', 'living'], 'Bei he, she und it bekommt das Verb ein s: she lives.'],
     ['Was passt in die Lücke? I ___ eleven years old.', ['am', 'is', 'are', 'be'], 'I am, you are, he is. Auf Englisch „ist“ man elf Jahre alt.'],
     ['Was passt in die Lücke? They ___ my friends.', ['are', 'is', 'am'], 'Bei we, you und they steht „are“.'],
@@ -471,8 +487,8 @@ const THEMEN = {
     ['Wie heißt „watch“ in der Vergangenheit?', ['watched', 'watch', 'watches', 'watching'], '„Watch“ ist regelmäßig und bekommt -ed.'],
     ['Wie heißt „eat“ in der Vergangenheit?', ['ate', 'eated', 'eats', 'eating'], '„Eat“ ist unregelmäßig: eat, ate.'],
     ['Wie heißt „help“ in der Vergangenheit?', ['helped', 'holp', 'helps', 'helping'], '„Help“ ist regelmäßig und bekommt -ed.'] ] },
-  bausteine_en: { fach: 'Englisch', name: 'Englisch: Mehrzahl und Vergleiche',
-    schwer: [3, 5, 8, 10], ansatz: 'Überleg, ob es um eins oder um mehrere geht, oder ob verglichen wird. Beim Vergleich helfen -er und than, beim Höchsten the und -est.', fragen: [
+  bausteine_en: { fach: 'Englisch', name: 'Englisch: Mehrzahl und kleine Wörter',
+    schwer: [3, 5, 8, 10], ansatz: 'Überleg zuerst, ob es um eins oder um mehrere geht. Bei mehreren bekommt das Nomen meist ein s, und aus „is“ wird „are“.', fragen: [
     ['Wie heißt die Mehrzahl von „dog“?', ['dogs', 'doges', 'dogen', 'dog'], 'Die meisten Nomen bekommen einfach ein s.'],
     ['Wie heißt die Mehrzahl von „child“?', ['children', 'childs', 'childes', 'childrens'], '„Child“ hat eine besondere Mehrzahl: children.'],
     ['Was passt in die Lücke? This is ___ apple.', ['an', 'a', 'are', 'any'], 'Vor einem Vokallaut steht „an“: an apple, aber a banana.'],
@@ -579,7 +595,7 @@ function baueSortieren() { return { art: 'Wortarten', q: ['Wortarten', [nimm(GRO
 THEMEN.satzglieder.bau = baueSatzglied; THEMEN.zeiten.bau = baueZeit; THEMEN.finden.bau = baueFinden; THEMEN.sortieren.bau = baueSortieren;
 
 // Fächer im Wechsel, Deutsch-Grammatik als Schwerpunkt: jeder zweite Block ist Deutsch, dazwischen reihum die anderen Fächer.
-const themenVon = f => Object.keys(THEMEN).filter(k => THEMEN[k].fach === f);
+const themenVon = f => Object.keys(THEMEN).filter(k => THEMEN[k].fach === f && istDran(k));
 const ANDERE = []; for (let i = 0; i < 5; i++) for (const f of ['Mathe', 'Geschichte', 'Natur', 'Englisch', 'Geographie']) if (themenVon(f)[i]) ANDERE.push(themenVon(f)[i]);
 // Deutsch im Dreierschritt: Grammatik, neue Aufgabenart, Genau lesen.
 const GRAMMATIK = themenVon('Deutsch').filter(k => !THEMEN[k].typ), ARTEN_DEUTSCH = ['finden', 'fehler', 'sortieren'];
