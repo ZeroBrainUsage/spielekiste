@@ -141,7 +141,7 @@ function Aqua(w) {
   new ResizeObserver(() => { if (cv && cv.isConnected) miss(); }).observe($('brett'));
   return {
     id: 'aqua', name: 'Wasser marsch!', musik: 'aqua', anzahl: AQUA.length, faecher: 'Sachwissen und Englisch', text: 'Dreh die Teile vom Aquädukt, bis das Wasser in der Stadt ankommt.', unter: i => ROM_ZIELE[(i - 1) / 4 | 0], sterne: true,
-    themen: ['roemer', 'wasser', 'karte', 'vokabeln', 'griechen', 'landschaften', 'trennen', 'gegenwart', 'mittelalter', 'deutschland', 'wirbeltiere', 'fragen_en', 'aegypten', 'kontinente', 'fische', 'vergangenheit', 'zeit', 'bausteine_en'],
+    themen: ['roemer', 'wasser', 'karte', 'vokabeln', 'griechen', 'landschaften', 'trennen', 'gegenwart', 'mittelalter', 'deutschland', 'wirbeltiere', 'fragen_en', 'aegypten', 'kontinente', 'fische', 'vergangenheit', 'zeit', 'bausteine_en'].filter(istDran),
     hilfe: '<p>Das Wasser kommt von links. Tipp auf ein Teil, dann dreht es sich. Bring das Wasser bis zum Brunnen rechts.</p><p>Das Schild zeigt, wie viele Züge du noch hast. Je mehr übrig bleiben, desto mehr Sterne gibt es. Zeit hast du so viel, wie du willst.</p><p>Nicht jedes Teil gehört zum Weg. Blaugraue Teile stehen auf einer Drehscheibe. Tippst du eins an, drehen sich alle vier zusammen. Stehen rechts zwei Brunnen, brauchen beide Wasser.</p>',
     starte(nr, feld, lauf) {
       stufe = nr; const saat = lauf ? lauf.saat : nr * 100 + w.runde(nr); L = Rinne.baue(nr, saat); feld.innerHTML = '<div id="aqua"><canvas aria-label="Aquädukt. Tipp auf ein Teil, um es zu drehen."></canvas><div id="schild"><b id="zuege"></b> Züge</div></div>'; cv = feld.querySelector('canvas'); cx = cv.getContext('2d');
@@ -157,7 +157,7 @@ function Aqua(w) {
       const wegL = Rinne.fliesse({ ...L, zellen: L.loesung }).nass.sort((a, b) => a.tiefe - b.tiefe), gleich = i => { const a = z.zellen[i], b = L.loesung[i], q = c => JSON.stringify(Rinne.arme(c).map(x => [...x].sort()).sort()); return a && b && q(a) === q(b); };
       const n = wegL.find(q => !gleich(q.i)); if (!n) return ''; hell = n.i; return 'Schau dir das blinkende Teil an. Es steht noch nicht richtig.';
     },
-    leicht: ['roemer', 'vokabeln', 'wasser', 'karte', 'wirbeltiere', 'kontinente', 'griechen', 'gegenwart', 'deutschland', 'fische'], sichern: sichere,
+    leicht: ['roemer', 'vokabeln', 'wasser', 'karte', 'wirbeltiere', 'kontinente', 'griechen', 'gegenwart', 'deutschland', 'fische'].filter(istDran), sichern: sichere,
     test: () => ({ L, z, f, masse, dreh: i => { const x = i % L.w, y = i / L.w | 0; return [X(x), Y(y, HOCH * .5)]; } })
   };
 }
