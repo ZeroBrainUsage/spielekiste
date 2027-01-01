@@ -1062,14 +1062,14 @@ const LESEPAUSE = { falsch: 8, richtig: 3 };
 const TIPPZEIT = { von: 30, bis: 60 };
 let pausenUhr = 0, tippUhr = 0;
 function lernblock(fuer) { // ohne Angabe: gestörte Strecke in Tiefgang. fuer = { id, alle, eine, fertig(geschafft) }: Aufgaben für ein anderes Spiel, eine = nur eine leichte vor dem Start
-  const nr = lies('block', 0), gesamt = lies('bloecke', nr), wieder = lies('wieder', []), eine = !!(fuer && fuer.eine), ziel = eine ? 1 : 3, faellig = !eine && wieder.find(w => w.ab <= gesamt && (!fuer || fuer.alle.includes(w.id))); // Themen mit Fehlern kommen später noch einmal
+  const nr = lies('block', 0), gesamt = lies('bloecke', nr), wieder = lies('wieder', []), eine = !!(fuer && fuer.eine), ziel = eine ? 1 : 3, faellig = !eine && wieder.find(w => w.ab <= gesamt && istDran(w.id) && (!fuer || fuer.alle.includes(w.id))); // Themen mit Fehlern kommen später noch einmal
   const id = faellig ? faellig.id : fuer ? fuer.id : REIHE[nr % REIHE.length], th = THEMEN[id], koennen = lies('koennen', {}), stufeT = eine ? 1 : koennen[id] || 2; // 1 leicht, 2 normal, 3 schwer
   let richtig = 0, gestellt = 0, vorige = null, seit = 0, erstNach = 0, lang = 2; const hier = []; lerntGerade = true;
   const los = (leseZeit = 2) => { seit = Date.now(); erstNach = 0; lang = leseZeit; }, erste_ = () => { erstNach = erstNach || Date.now() - seit; }; // geraten = falsch und schneller als leseZeit Sekunden
   // vorige: letzte Aufgabe, wenn sie falsch war
   const hole = () => {
     const alle = lies('gefragt', {}), war = alle[id] || [], wacklig = lies('falsch', {})[id] || []; // war: älteste zuerst
-    const schwer = th.schwer || [], passt = i => !hier.includes(i) && (stufeT > 1 || !schwer.includes(i)), alleI = th.fragen.map((_, i) => i).filter(passt);
+    const schwer = th.schwer || [], passt = i => !hier.includes(i) && frageDran(id, i) && (stufeT > 1 || !schwer.includes(i)), alleI = th.fragen.map((_, i) => i).filter(passt);
     const neu = alleI.filter(i => !war.includes(i)), alt = war.filter(passt).slice(0, Math.ceil(th.fragen.length / 3)); let i;
     if (vorige !== null) { // gleich noch eine ähnliche: gleiche Frageart, möglichst mit derselben Lösung
       const v = th.fragen[vorige], kern = f => th.typ === 'lesen' ? String(!!f[3]) : f[0].split('?')[0], frisch = war.slice(-Math.floor(th.fragen.length / 2)), art = alleI.filter(x => !frisch.includes(x) && kern(th.fragen[x]) === kern(v)), // nichts, was gerade erst dran war
@@ -1078,7 +1078,7 @@ function lernblock(fuer) { // ohne Angabe: gestörte Strecke in Tiefgang. fuer =
     }
     if (i === undefined) { const topf = stufeT > 2 && neu.some(x => schwer.includes(x)) ? neu.filter(x => schwer.includes(x)) : neu; i = topf.length ? eins(topf) : alt.find(x => wacklig.includes(x)) ?? eins(alt); }
     hier.push(i); alle[id] = [...war.filter(x => x !== i), i]; merke('gefragt', alle);
-    return { q: th.fragen[i], nr: i };
+    return { q: th.fragen[i], nr: i, sicher: war.includes(i) && !wacklig.includes(i) }; // sicher = schon einmal richtig beantwortet
   };
   const aufgabe = () => { // Themen mit Baukasten mischen feste Fragen (nr = Nummer) und frisch gebaute (nr = { art })
     if (!th.bau || typeof vorige === 'number' || (vorige === null && Math.random() < .3)) return hole();
@@ -1216,9 +1216,10 @@ function lernblock(fuer) { // ohne Angabe: gestörte Strecke in Tiefgang. fuer =
       const g = auf.q[1][0], satz = m[1].replace(/\*([^*]+)\*/g, (_, t) => t.split(' ').map(x => `*${x}*`).join(' ')), n = satz.split(' ').filter(x => x.includes('*')).length;
       return finden({ q: [g, [satz], auf.q[2]], nr, titel: `Tippe ${{ Präposition: 'die', Artikel: 'den' }[g] || 'das'} ${g} an${n > 1 ? ` (${n} Wörter)` : ''}.` });
     }
-    if (fest && ZAHLEN[id] && ZAHLEN[id][nr]) return rechne({ ...auf, zahl: ZAHLEN[id][nr] });
+    const auswahl = th.fach === 'Geschichte' || th.fach !== 'Deutsch' && (eine || !auf.sicher); // Geschichte nie selbst schreiben. Sachfächer und Englisch: neue Fragen erst zum Auswählen, selbst schreiben erst, wenn die Antwort schon einmal saß
+    if (!auswahl && fest && ZAHLEN[id] && ZAHLEN[id][nr]) return rechne({ ...auf, zahl: ZAHLEN[id][nr] });
     const zusatz = fest && TIPPEN[id] && TIPPEN[id][nr] || (SYNONYME[auf.q[1][0]] || !fest ? [] : null);
-    if (zusatz && (stufeT > 1 || leicht)) return schreiben({ ...auf, zusatz });
+    if (!auswahl && zusatz && (stufeT > 1 || leicht)) return schreiben({ ...auf, zusatz });
     los(); const { q: [f, alleA, e], nr: nummer } = auf, a = stufeT === 1 ? alleA.slice(0, 3) : alleA, misch = mische(a.map((t, i) => [t, i === 0])); gestellt++;
     blatt(`<h2>${th.name}</h2><p class="klein">${eine ? `${th.fach}, eine kleine Aufgabe vor dem Start` : `${th.fach}, ${richtig} von 3 gelöst`}</p><p id="frage">${text(f)}</p><div class="antw">${misch.map(([t], i) => `<button data-n="${i}">${text(t)}</button>`).join('')}</div>`, {});
     document.querySelector('.antw').addEventListener('click', ev => {
